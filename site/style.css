@@ -135,6 +135,12 @@ nav .on{color:#fff}
   .linha-chips{flex-wrap:wrap;overflow:visible}
   #feed{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
   article{border:1px solid var(--borda);border-radius:14px;margin:14px 7px 0;overflow:hidden;background:#050505}
+  /* abas sem barra lateral (Salvos/Curtidos/Fontes): uma coluna só, com
+     cartões de largura sã — um item sozinho não estica nem espreme */
+  .layout.sem-lateral{grid-template-columns:minmax(0,1fr)}
+  .layout.sem-lateral #feed{grid-template-columns:repeat(2,minmax(0,500px));justify-content:center}
+  .layout.sem-lateral #cabecalho-aba{width:min(1000px,100%);margin-inline:auto}
+  .layout.sem-lateral .lista-fontes{width:min(860px,100%);margin-inline:auto}
   .lista-fontes{grid-column:1/-1}
   .vazio{grid-column:1/-1}
   #proposta{text-align:center}
@@ -142,4 +148,6 @@ nav .on{color:#fff}
 @media (min-width:1500px){
   .layout{max-width:1560px}
   #feed{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .layout.sem-lateral #feed{grid-template-columns:repeat(3,minmax(0,500px))}
+  .layout.sem-lateral #cabecalho-aba{width:min(1500px,100%)}
 }
