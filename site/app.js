@@ -19,6 +19,9 @@ const PAISES_NOMES = { BR: "Brasil", US: "EUA", CN: "China", RU: "Rússia", UA: 
 const nomePais = cod => PAISES_NOMES[cod] || cod;
 
 let dados = { itens: [], fontes: [], atualizado: null };
+let dossies = [];  // camada editorial (dossies.json), separada do feed
+// vista: null = abas normais; {tipo:"leitura",id} | {tipo:"dossie",slug}
+let vista = null, rolagemSalva = 0;
 let aba = "inicio", tema = "todos", lang = "todos", fonte = "", categoria = "", pais = "", busca = "", limite = 15;
 let salvos = ler("fl-salvos", []), curtidos = ler("fl-curtidos", []);
 let curtidosItens = ler("fl-curtidos-itens", []);
@@ -67,6 +70,32 @@ function quando(iso) {
 const porId = id => [...dados.itens, ...salvos, ...curtidosItens].find(x => x.id === id);
 const outras = i => (i.relacionadas || []).map(porId).filter(Boolean);
 
+// --- v0.4: selos de transparência e associação notícia <-> dossiê ---
+// Dois selos aprovados + estado honesto de espera de revisão. Dossiê e
+// contexto geopolítico sensível nunca usam o selo 100% IA.
+const SELOS = {
+  "revisado": { classe: "selo-revisado", icone: "🛡", texto: "Contexto assistido por IA · revisado por humano" },
+  "em-revisao": { classe: "selo-ia", icone: "🤖", texto: "Contexto assistido por IA · aguardando revisão humana" },
+  "ia": { classe: "selo-ia", icone: "🤖", texto: "Resumo gerado por IA · sem revisão humana" },
+};
+const seloHtml = tipo => { const s = SELOS[tipo] || SELOS["em-revisao"];
+  return `<span class="selo ${s.classe}"><span aria-hidden="true">${s.icone}</span> ${esc(s.texto)}</span>`; };
+// Associação simples e revisável: palavra-chave (sem acento, palavra inteira)
+// no título/resumo. Sem dossiê correspondente, a camada de contexto não aparece.
+const dossieDaNoticia = i => {
+  const texto = semAcento(`${i.titulo || ""} ${i.resumo || ""}`);
+  return dossies.find(d => (d.palavras_chave || []).some(p => {
+    const termo = semAcento(p).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    return new RegExp(`(^|[^a-z0-9])${termo}([^a-z0-9]|$)`).test(texto);
+  })) || null;
+};
+const noticiasDoDossie = d => dados.itens.filter(i => dossieDaNoticia(i)?.slug === d.slug);
+function marcarLido(id) {
+  if (lidos.includes(id)) return;
+  lidos = [...lidos, id].slice(-1000);
+  gravar("fl-lidos", lidos);
+}
+
 function post(i, grupo) {
   const salvo = salvos.some(s => s.id === i.id), curtido = curtidos.includes(i.id), lido = lidos.includes(i.id);
   const aberto = resumosAbertos.has(i.id);
@@ -79,22 +108,25 @@ function post(i, grupo) {
       ${lido ? `<span class="selo-lido">lida</span>` : ""}</div>
     ${i.aviso ? `<p class="alerta"><b>Aviso:</b> ${esc(i.aviso)}</p>` : ""}
     ${imagem
-      ? `<a class="midia" href="${esc(link)}" target="_blank" rel="noopener noreferrer" data-ler="${esc(i.id)}" title="Ler na fonte">
+      ? `<a class="midia" href="#/noticia/${esc(i.id)}" data-abrir="${esc(i.id)}" title="Ler aqui, com contexto">
            <img src="${esc(imagem)}" alt="" loading="lazy" referrerpolicy="no-referrer">
            <h2 lang="${esc(i.lang)}">${esc(i.titulo)}</h2></a>`
-      : `<a class="compacto" href="${esc(link)}" target="_blank" rel="noopener noreferrer" data-ler="${esc(i.id)}" title="Ler na fonte">
+      : `<a class="compacto" href="#/noticia/${esc(i.id)}" data-abrir="${esc(i.id)}" title="Ler aqui, com contexto">
            <h2 lang="${esc(i.lang)}">${esc(i.titulo)}</h2></a>`}
+    ${(() => { const d = dossieDaNoticia(i); return d
+      ? `<a class="chip-dossie" href="#/dossie/${esc(d.slug)}" data-dossie="${esc(d.slug)}">📁 Parte do dossiê: ${esc(d.titulo)} →</a>` : ""; })()}
     <div class="acoes">
       <button data-acao="curtir" class="${curtido ? "on" : ""}" aria-label="Curtir" title="Curtir">${ICONES.curtir(curtido)}</button>
       <button data-acao="enviar" aria-label="Compartilhar" title="Compartilhar">${ICONES.enviar}</button>
       <button data-acao="salvar" class="${salvo ? "on" : ""}" aria-label="Salvar" title="Salvar">${ICONES.salvar(salvo)}</button>
-      <a href="${esc(link)}" target="_blank" rel="noopener noreferrer" data-ler="${esc(i.id)}">Ler na fonte ↗</a></div>
+      <a class="ler-aqui" href="#/noticia/${esc(i.id)}" data-abrir="${esc(i.id)}">Ler aqui</a>
+      <a href="${esc(link)}" target="_blank" rel="noopener noreferrer" data-ler="${esc(i.id)}">Fonte ↗</a></div>
     ${i.resumo ? `<p class="legenda ${aberto ? "aberta" : ""}" lang="${esc(i.lang)}">${esc(i.resumo)}</p>
       ${resumoLongo ? `<button class="mostrar" data-resumo="${esc(i.id)}">${aberto ? "mostrar menos" : "mostrar mais"}</button>` : ""}` : ""}
     ${grupo && grupo.length ? `<button class="outras" data-grupo="${esc(i.id)}" aria-expanded="${gruposAbertos.has(i.id)}">
         ${grupo.length + 1} fontes sobre este fato ${gruposAbertos.has(i.id) ? "▾" : "›"}</button>
       ${gruposAbertos.has(i.id) ? `<div class="comparar"><small>A combinação é automática, pelos títulos: confira se é o mesmo fato.</small>
-        ${[i, ...grupo].map(o => `<a href="${esc(urlSegura(o.link) || "#")}" target="_blank" rel="noopener noreferrer" data-ler="${esc(o.id)}" style="--c:${corSegura(o.cor)}">${avatar(o.fonte, o.icone)}
+        ${[i, ...grupo].map(o => `<a href="#/noticia/${esc(o.id)}" data-abrir="${esc(o.id)}" style="--c:${corSegura(o.cor)}">${avatar(o.fonte, o.icone)}
           <span><small>${esc(o.fonte)} · ${esc(o.tipo)} · ${quando(o.data)}</small><b lang="${esc(o.lang)}">${esc(o.titulo)}</b>
           ${o.aviso ? `<em>Aviso: ${esc(o.aviso)}</em>` : ""}</span></a>`).join("")}</div>` : ""}` : ""}
     <time>${quando(i.data)}</time></article>`;
@@ -131,14 +163,16 @@ function limparFiltros() {
 }
 
 function desenhar() {
-  document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.aba === aba));
+  const abaNav = vista?.tipo === "dossie" ? "dossies" : aba;
+  document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.aba === abaNav));
   const badge = $("#badge-salvos");
   badge.hidden = !salvos.length; badge.textContent = salvos.length;
-  const inicio = aba === "inicio";
+  const inicio = aba === "inicio" && !vista;
   $("#lateral").hidden = !inicio;
   // sem a lateral, o layout desktop vira uma coluna só (senão o main cai
   // na coluna de 264px da lateral e os cartões ficam espremidos)
   document.querySelector(".layout").classList.toggle("sem-lateral", !inicio);
+  document.querySelector(".layout").classList.toggle("leitura", !!vista);
   $("#proposta").hidden = !inicio;
   $("#resumo-dia").hidden = !inicio || !dados.itens.length;
   $("#novidades").hidden = true;
@@ -150,6 +184,7 @@ function desenhar() {
     $("#atualizado").textContent = `atualizado às ${h}`;
   }
 
+  if (vista) return desenharVista();
   if (!inicio) return desenharAba();
 
   // stories: todas as fontes ligadas que têm notícia, na ordem da coleta
@@ -185,7 +220,7 @@ function desenhar() {
   // resumo do dia: top 5 Brasil + top 5 mundo (mais recentes, sem repetir fato)
   const top = t => agrupar(dados.itens.filter(i => i.tema === t && !fontesOff.includes(i.fonte))).slice(0, 5);
   const listaResumo = grupo => grupo.map(({ item: i, grupo: g }) =>
-    `<li><a href="${esc(urlSegura(i.link) || "#")}" target="_blank" rel="noopener noreferrer" data-ler="${esc(i.id)}" lang="${esc(i.lang)}">${esc(i.titulo)}</a>
+    `<li><a href="#/noticia/${esc(i.id)}" data-abrir="${esc(i.id)}" lang="${esc(i.lang)}">${esc(i.titulo)}</a>
      <small>${esc(i.fonte)}${g.length ? ` · +${g.length} fontes` : ""}</small></li>`).join("");
   $("#resumo-dia").innerHTML = `<button id="resumo-toggle" aria-expanded="${resumoAberto}">Resumo do dia <span>${resumoAberto ? "▾" : "›"}</span></button>
     ${resumoAberto ? `<div class="resumo-cols"><div><h3>Brasil</h3><ol>${listaResumo(top("brasil"))}</ol></div>
@@ -227,6 +262,24 @@ function avisoDadoVelho() {
 
 function desenharAba() {
   $("#mais").hidden = true;
+  if (aba === "dossies") {
+    $("#cabecalho-aba").innerHTML = `<h2>Dossiês</h2>
+      <p class="sub">Contexto original do FRONTLINE sobre crises que duram: o que aconteceu,
+      como chegamos aqui, quem são os atores e o que observar. Com selo de transparência
+      em cada um — nada aqui finge ser apuração de veículo.</p>`;
+    $("#feed").innerHTML = dossies.length ? `<div class="lista-dossies">` + dossies.map(d => {
+      const n = noticiasDoDossie(d).length;
+      return `<a class="cartao-dossie" href="#/dossie/${esc(d.slug)}" data-dossie="${esc(d.slug)}">
+        <span class="rotulo-dossie">DOSSIÊ</span>
+        <b>${esc(d.titulo)}</b>
+        <span class="dossie-resumo">${esc(d.resumo_curto || "")}</span>
+        ${seloHtml(d.selo)}
+        <small>Atualizado em ${esc(dataCurta(d.atualizado_em))}${n ? ` · ${n} ${n === 1 ? "notícia" : "notícias"} no feed` : ""}</small></a>`;
+    }).join("") + `</div>`
+      : `<div class="vazio"><p>Nenhum dossiê disponível agora.</p><button data-ir-feed>Ver o feed</button></div>`;
+    avisoDadoVelho();
+    return;
+  }
   if (aba === "fontes") {
     const ok = dados.fontes.filter(f => f.estado === "ok" || (!f.estado && !f.erro)).length;
     $("#cabecalho-aba").innerHTML = `<h2>Fontes</h2><p class="sub">Nenhuma fonte é neutra. A lista é uma escolha editorial: compare em temas polêmicos.
@@ -266,14 +319,159 @@ function desenharAba() {
   avisoDadoVelho();
 }
 
+// --- v0.4: página de leitura (3 camadas) e página do dossiê ---
+const dataCurta = iso => iso ? new Date(iso).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit", year: "numeric" }) : "";
+const listaHtml = itens => `<ul>${(itens || []).map(x => `<li>${esc(x)}</li>`).join("")}</ul>`;
+const paresHtml = pares => (pares || []).map(([t, txt]) =>
+  `<div class="par"><b>${esc(t)}</b><p>${esc(txt)}</p></div>`).join("");
+const voltarHtml = `<button class="voltar" data-voltar>← Voltar</button>`;
+
+function desenharVista() {
+  $("#mais").hidden = true;
+  if (vista.tipo === "leitura") {
+    const i = porId(vista.id);
+    $("#feed").innerHTML = i ? leituraHtml(i)
+      : `<div class="vazio"><p>Esta notícia saiu do feed (a coleta gira a cada ~30 min).</p>
+         <button data-voltar>Voltar</button></div>`;
+  } else {
+    const d = dossies.find(x => x.slug === vista.slug);
+    $("#feed").innerHTML = d ? dossieHtml(d)
+      : `<div class="vazio"><p>Dossiê não encontrado.</p><button data-voltar>Voltar</button></div>`;
+  }
+  conferirImagens();
+  avisoDadoVelho();
+  const titulo = $("#feed .pagina h2, #feed .pagina h3");
+  if (titulo) { titulo.setAttribute("tabindex", "-1"); titulo.focus({ preventScroll: true }); }
+}
+
+function leituraHtml(i) {
+  const link = urlSegura(i.link), imagem = urlSegura(i.imagem);
+  const d = dossieDaNoticia(i);
+  const cobertura = outras(i);
+  const salvo = salvos.some(s => s.id === i.id), curtido = curtidos.includes(i.id);
+  const paises = (i.paises || []).map(nomePais).join(", ");
+  return `<article class="pagina" data-id="${esc(i.id)}" style="--c:${corSegura(i.cor)}">
+    ${voltarHtml}
+    <section class="camada" aria-label="A notícia">
+      <p class="rotulo-camada">1 · A notícia</p>
+      <div class="topo">${avatar(i.fonte, i.icone)}<div><b>${esc(i.fonte)}</b>
+        <small>${esc(i.tipo)} · ${i.lang === "pt" ? "PT" : "EN"} · ${i.tema === "brasil" ? "Brasil" : "Mundo"}${paises ? " · " + esc(paises) : ""}${i.categoria ? " · " + esc(i.categoria) : ""}</small></div></div>
+      <h2 class="manchete" lang="${esc(i.lang)}">${esc(i.titulo)}</h2>
+      <time>${quando(i.data)}</time>
+      ${i.aviso ? `<p class="alerta"><b>Aviso:</b> ${esc(i.aviso)}</p>` : ""}
+      ${imagem ? `<figure class="foto"><img src="${esc(imagem)}" alt="" referrerpolicy="no-referrer">
+        <figcaption>Imagem do feed de ${esc(i.fonte)}.</figcaption></figure>` : ""}
+      ${i.resumo ? `<p class="trecho-rotulo">Trecho fornecido pela fonte</p>
+        <p class="trecho" lang="${esc(i.lang)}">${esc(i.resumo)}</p>` : ""}
+      <p class="nota-integral">O FRONTLINE não republica o texto integral de terceiros:
+        acima está só o trecho que o próprio veículo distribui no feed.</p>
+      ${link ? `<a class="botao-fonte" href="${esc(link)}" target="_blank" rel="noopener noreferrer" data-ler="${esc(i.id)}">
+        Ler a matéria completa em ${esc(i.fonte)} ↗</a>` : ""}
+      <div class="acoes">
+        <button data-acao="curtir" class="${curtido ? "on" : ""}" aria-label="Curtir" title="Curtir">${ICONES.curtir(curtido)}</button>
+        <button data-acao="enviar" aria-label="Compartilhar" title="Compartilhar">${ICONES.enviar}</button>
+        <button data-acao="salvar" class="${salvo ? "on" : ""}" aria-label="Salvar" title="Salvar">${ICONES.salvar(salvo)}</button></div>
+    </section>
+    <section class="camada contexto" aria-label="O contexto do FRONTLINE">
+      <p class="rotulo-camada">2 · O contexto FRONTLINE</p>
+      ${d ? `${seloHtml(d.selo)}
+        <h3>Por que importa</h3><p>${esc(d.por_que_importa)}</p>
+        <div class="sabe-nao-sabe">
+          <div><h4>O que se sabe</h4>${listaHtml((d.confirmado || []).slice(0, 3))}</div>
+          <div><h4>O que não se sabe</h4>${listaHtml((d.alegado || []).slice(0, 2))}</div>
+        </div>
+        <p class="fontes-contexto">Fontes do contexto: ${esc((d.fontes || []).join(" "))}</p>
+        <a class="chip-dossie grande" href="#/dossie/${esc(d.slug)}" data-dossie="${esc(d.slug)}">
+          📁 Parte do dossiê: ${esc(d.titulo)} →</a>`
+      : `<p class="sem-contexto">Ainda não há contexto do FRONTLINE para este tema.
+          Quando houver, ele aparece aqui — separado da notícia, com selo de
+          transparência e fontes citadas.</p>
+        <button class="chip-dossie grande" data-ir-dossies>Ver os dossiês →</button>`}
+    </section>
+    <section class="camada" aria-label="A cobertura de outros veículos">
+      <p class="rotulo-camada">3 · A cobertura</p>
+      ${cobertura.length ? `<h3>Como outros veículos cobriram o mesmo fato</h3>
+        <p class="sub-cobertura">Combinação automática pelos títulos: confira se é o mesmo fato.</p>
+        <div class="comparar cobertura">${cobertura.map(o => `
+          <div class="cobertura-item" style="--c:${corSegura(o.cor)}">
+            <a href="#/noticia/${esc(o.id)}" data-abrir="${esc(o.id)}">${avatar(o.fonte, o.icone)}
+              <span><small>${esc(o.fonte)} · ${esc(o.tipo)} · ${quando(o.data)}</small>
+              <b lang="${esc(o.lang)}">${esc(o.titulo)}</b>
+              ${o.aviso ? `<em>Aviso: ${esc(o.aviso)}</em>` : ""}</span></a>
+            ${urlSegura(o.link) ? `<a class="cobertura-fonte" href="${esc(urlSegura(o.link))}" target="_blank" rel="noopener noreferrer" data-ler="${esc(o.id)}" aria-label="Ler em ${esc(o.fonte)}">↗</a>` : ""}
+          </div>`).join("")}</div>`
+      : `<p class="sem-contexto">Nenhum outro veículo do feed cobriu este fato até agora.</p>`}
+    </section>
+  </article>`;
+}
+
+function dossieHtml(d) {
+  const noticias = noticiasDoDossie(d).slice(0, 8);
+  return `<article class="pagina dossie">
+    ${voltarHtml}
+    <p class="rotulo-camada">DOSSIÊ</p>
+    <h2 class="manchete">${esc(d.titulo)}</h2>
+    ${seloHtml(d.selo)}
+    <p class="dossie-meta">Atualizado em ${esc(dataCurta(d.atualizado_em))} · situação em evolução</p>
+    <section class="camada contexto"><h3>Resumo executivo</h3><p>${esc(d.resumo)}</p>
+      <h3>Por que importa</h3><p>${esc(d.por_que_importa)}</p></section>
+    <section class="camada"><h3>O que se sabe e o que não se sabe</h3>
+      <div class="sabe-nao-sabe">
+        <div><h4>Confirmado</h4>${listaHtml(d.confirmado)}</div>
+        <div><h4>Alegado, sem prova pública</h4>${listaHtml(d.alegado)}</div>
+      </div>
+      ${d.incerto ? `<p><b>Incerto:</b> ${esc(d.incerto)}</p>` : ""}</section>
+    <section class="camada"><h3>Como chegamos aqui</h3>
+      <ol class="linha-tempo">${(d.linha_do_tempo || []).map(([quando_, txt]) =>
+        `<li><b>${esc(quando_)}</b><p>${esc(txt)}</p></li>`).join("")}</ol></section>
+    <section class="camada"><h3>Atores e interesses</h3>${paresHtml(d.atores)}</section>
+    <section class="camada"><h3>O que observar</h3>${listaHtml(d.observar)}</section>
+    <section class="camada"><h3>Cenários possíveis <small>(análise, não previsão)</small></h3>${paresHtml(d.cenarios)}</section>
+    <section class="camada"><h3>Glossário rápido</h3>${paresHtml(d.glossario)}</section>
+    ${noticias.length ? `<section class="camada"><h3>No feed agora</h3>
+      <div class="comparar cobertura">${noticias.map(o => `
+        <div class="cobertura-item" style="--c:${corSegura(o.cor)}">
+          <a href="#/noticia/${esc(o.id)}" data-abrir="${esc(o.id)}">${avatar(o.fonte, o.icone)}
+            <span><small>${esc(o.fonte)} · ${quando(o.data)}</small>
+            <b lang="${esc(o.lang)}">${esc(o.titulo)}</b></span></a></div>`).join("")}</div></section>` : ""}
+    <section class="camada"><h3>Fontes consultadas</h3>${listaHtml(d.fontes)}
+      ${d.nota_metodo ? `<p class="nota-metodo">${esc(d.nota_metodo)}</p>` : ""}</section>
+  </article>`;
+}
+
+// Navegação por hash: #/noticia/<id>, #/dossie/<slug>, #/dossies (compartilhável,
+// botão voltar do navegador funciona; voltar interno restaura a rolagem do feed).
+function aplicarHash() {
+  const m = location.hash.match(/^#\/(noticia|dossie)\/(.+)$/);
+  if (m) {
+    if (!vista) rolagemSalva = scrollY;
+    vista = m[1] === "noticia" ? { tipo: "leitura", id: decodeURIComponent(m[2]) }
+                               : { tipo: "dossie", slug: decodeURIComponent(m[2]) };
+    if (vista.tipo === "leitura") marcarLido(vista.id);
+    desenhar(); scrollTo(0, 0);
+  } else if (location.hash === "#/dossies") {
+    vista = null; aba = "dossies"; desenhar(); scrollTo(0, 0);
+  } else if (vista) {
+    vista = null; desenhar(); scrollTo(0, rolagemSalva);
+  }
+}
+addEventListener("hashchange", aplicarHash);
+
 async function carregar(manual) {
   const btn = $("#atualizar");
   btn.classList.add("girando"); btn.disabled = true;
   if (!dados.itens.length) $("#aviso").textContent = "Carregando…";
   try {
-    const r = await fetch("noticias.json", { cache: "no-store" });
+    const [r, rDossies] = await Promise.all([
+      fetch("noticias.json", { cache: "no-store" }),
+      fetch("dossies.json", { cache: "no-store" }).catch(() => null),
+    ]);
     if (!r.ok) throw new Error();
     const bruto = await r.json();
+    // camada editorial é opcional: sem dossies.json o feed segue igual
+    if (rDossies && rDossies.ok) {
+      try { dossies = (await rDossies.json()).dossies || []; } catch { dossies = []; }
+    }
     dados = { schema_version: bruto.schema_version || 1,
               generated_at: bruto.generated_at || bruto.atualizado || null,
               atualizado: bruto.atualizado || bruto.generated_at || null,
@@ -287,6 +485,7 @@ async function carregar(manual) {
     }
     gravar("fl-curtidos-itens", curtidosItens);
     desenhar();
+    if (location.hash.startsWith("#/")) aplicarHash();  // link direto p/ notícia/dossiê
     if (manual) toast(`Atualizado às ${new Date(dados.atualizado).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}`);
     gravar("fl-ultima-visita", new Date().toISOString());
   } catch {
@@ -305,11 +504,18 @@ addEventListener("scroll", () => { $("#topo").hidden = scrollY < 900; }, { passi
 
 document.addEventListener("click", async e => {
   const lerLink = e.target.closest("[data-ler]");
-  if (lerLink && !lidos.includes(lerLink.dataset.ler)) {
-    lidos = [...lidos, lerLink.dataset.ler].slice(-1000);
-    gravar("fl-lidos", lidos);
+  if (lerLink) {
+    marcarLido(lerLink.dataset.ler);
     const art = lerLink.closest("article");
     if (art) art.classList.add("lido");
+  }
+  // abrir leitura/dossiê: o hash muda e aplicarHash desenha; se o hash já é
+  // esse (clique repetido), desenha na mão. Ctrl/cmd/clique do meio = nova aba.
+  const abrir = e.target.closest("[data-abrir], [data-dossie]");
+  if (abrir && !e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
+    const destino = abrir.getAttribute("href");
+    if (location.hash === destino) { e.preventDefault(); aplicarHash(); }
+    return;  // senão o navegador muda o hash e o hashchange cuida
   }
   const b = e.target.closest("button");
   if (!b) return;
@@ -338,7 +544,13 @@ document.addEventListener("click", async e => {
     toast(fontesOff.includes(d.alternarFonte) ? `${d.alternarFonte} desligada` : `${d.alternarFonte} ligada`);
     return desenhar();
   }
-  if (b.hasAttribute("data-ir-feed")) { aba = "inicio"; return desenhar(); }
+  if (b.hasAttribute("data-voltar")) {
+    if (history.length > 1 && location.hash.startsWith("#/")) history.back();
+    else { vista = null; history.replaceState(null, "", location.pathname + location.search); desenhar(); scrollTo(0, rolagemSalva); }
+    return;
+  }
+  if (b.hasAttribute("data-ir-dossies")) { location.hash = "#/dossies"; return; }
+  if (b.hasAttribute("data-ir-feed")) { vista = null; aba = "inicio"; history.replaceState(null, "", location.pathname + location.search); return desenhar(); }
   if (b.hasAttribute("data-limpar-aba")) {
     if (!confirm(aba === "salvos" ? "Apagar todas as notícias salvas?" : "Apagar todas as curtidas?")) return;
     if (aba === "salvos") { salvos = []; gravar("fl-salvos", salvos); }
@@ -347,7 +559,8 @@ document.addEventListener("click", async e => {
     return desenhar();
   }
   if (b.id === "mais") limite += 15;
-  else if (d.aba) { aba = d.aba; limite = 15; scrollTo(0, 0); }
+  else if (d.aba) { vista = null; aba = d.aba; limite = 15;
+    history.replaceState(null, "", location.pathname + location.search); scrollTo(0, 0); }
   else if (d.tema) { tema = d.tema; limite = 15; }
   else if (d.lang) { lang = d.lang; limite = 15; }
   else if (d.categoria !== undefined) { categoria = d.categoria; limite = 15; }
@@ -359,7 +572,10 @@ document.addEventListener("click", async e => {
     if (!item) return;
     if (d.acao === "enviar") {
       try {
-        const url = urlSegura(item.link);
+        // com contexto/dossiê, compartilha a página do FRONTLINE; senão, a fonte
+        const url = dossieDaNoticia(item)
+          ? `${location.origin}${location.pathname}#/noticia/${item.id}`
+          : urlSegura(item.link);
         if (!url) { toast("Link inválido."); return; }
         if (navigator.share) await navigator.share({ title: item.titulo, url });
         else { await navigator.clipboard.writeText(url); toast("Link copiado"); }
