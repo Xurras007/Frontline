@@ -1,5 +1,5 @@
 // Rede primeiro; sem internet, mostra a última versão guardada.
-const CACHE = "frontline-v8";
+const CACHE = "frontline-v9";
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", e => e.waitUntil(
   caches.keys().then(nomes => Promise.all(nomes.filter(n => n !== CACHE).map(n => caches.delete(n))))

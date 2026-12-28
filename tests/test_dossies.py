@@ -76,7 +76,10 @@ class TestDossies(unittest.TestCase):
         "bbc.com", "reuters.com", "noticias.uol.com.br", "cnn.com",
         "theguardian.com", "nexojornal.com.br", "wsj.com",
         "mnd.gov.tw", "peoplesdaily.pdnews.cn", "thefinn.fi", "tass.com",
-        "globalsecurity.org",
+        "globalsecurity.org", "usatoday.com",
+        # republicações identificadas no texto da fonte (original não
+        # indexado): AP via Netscape/Military.com, Reuters via TBS News
+        "wmconnect.com", "military.com", "tbsnews.net",
         "pt.euronews.com", "euronews.com", "g1.globo.com", "dw.com",
         "focustaiwan.tw", "agenciabrasil.ebc.com.br",
     }
