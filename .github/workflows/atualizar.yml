@@ -13,7 +13,21 @@ concurrency:
   group: pages
   cancel-in-progress: false
 jobs:
+  testes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.x"
+      - name: Testes do coletor e dos dossiês (sem rede)
+        run: python -m unittest discover -s tests
+      - name: Sintaxe do front
+        run: node --check site/app.js
+      - name: Smoke do front
+        run: node tests/smoke_front.js
   publicar:
+    needs: testes  # só publica se os testes passarem
     runs-on: ubuntu-latest
     environment:
       name: github-pages
