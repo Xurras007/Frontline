@@ -101,8 +101,11 @@ vm.runInContext(fonte, contexto);
   // selos: revisado verde, em-revisão âmbar, nunca 100% IA em dossiê
   assert.ok(t.seloHtml("revisado").includes("selo-revisado"));
   assert.ok(t.seloHtml("em-revisao").includes("aguardando revisão humana"));
-  const dossieRu = dossiesJson.dossies.find(d => d.slug === "russia-ucrania");
-  assert.ok(t.dossieHtml(dossieRu).includes("aguardando revisão humana"));
+  // os 3 pilotos foram revisados pelo Daniel (28/12/2026): selo verde
+  for (const d of dossiesJson.dossies) {
+    assert.strictEqual(d.selo, "revisado", d.slug);
+    assert.ok(t.dossieHtml(d).includes("selo-revisado"), d.slug);
+  }
 
   // página do dossiê completa
   const pagina = t.dossieHtml(dossiesJson.dossies[0]);
