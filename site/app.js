@@ -136,6 +136,9 @@ function desenhar() {
   badge.hidden = !salvos.length; badge.textContent = salvos.length;
   const inicio = aba === "inicio";
   $("#lateral").hidden = !inicio;
+  // sem a lateral, o layout desktop vira uma coluna só (senão o main cai
+  // na coluna de 264px da lateral e os cartões ficam espremidos)
+  document.querySelector(".layout").classList.toggle("sem-lateral", !inicio);
   $("#proposta").hidden = !inicio;
   $("#resumo-dia").hidden = !inicio || !dados.itens.length;
   $("#novidades").hidden = true;
