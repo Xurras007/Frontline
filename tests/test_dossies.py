@@ -14,9 +14,9 @@ import unittest
 CAMINHO = pathlib.Path(__file__).resolve().parent.parent / "site" / "dossies.json"
 
 CAMPOS = ["slug", "titulo", "resumo_curto", "selo", "atualizado_em", "paises",
-          "palavras_chave", "resumo", "por_que_importa", "confirmado",
-          "alegado", "linha_do_tempo", "atores", "observar", "cenarios",
-          "glossario", "fontes", "nota_metodo"]
+          "palavras_chave", "contexto_chave", "resumo", "por_que_importa",
+          "confirmado", "alegado", "linha_do_tempo", "atores", "observar",
+          "cenarios", "glossario", "fontes", "nota_metodo"]
 
 
 def sem_acento(texto):
@@ -46,11 +46,25 @@ class TestDossies(unittest.TestCase):
             self.assertIn(d["selo"], ("revisado", "em-revisao"), d["slug"])
 
     def test_palavras_chave_normalizadas(self):
+        # central (palavras_chave) + contexto da crise (contexto_chave):
+        # a associação exige os dois, para não ligar notícia genérica
         for d in self.dossies:
-            self.assertTrue(d["palavras_chave"], d["slug"])
-            for palavra in d["palavras_chave"]:
-                self.assertEqual(palavra, sem_acento(palavra),
-                                 f"{d['slug']}: {palavra!r} deveria estar sem acento/minúscula")
+            for campo in ("palavras_chave", "contexto_chave"):
+                self.assertTrue(d[campo], f"{d['slug']}.{campo}")
+                for palavra in d[campo]:
+                    self.assertEqual(palavra, sem_acento(palavra),
+                                     f"{d['slug']}.{campo}: {palavra!r} deveria estar sem acento/minúscula")
+
+    def test_fontes_com_link_conferivel(self):
+        # fonte é {texto, url} clicável; só http/https (nada de javascript:)
+        for d in self.dossies:
+            self.assertTrue(d["fontes"], d["slug"])
+            for fonte in d["fontes"]:
+                self.assertIsInstance(fonte, dict, f"{d['slug']}: {fonte!r}")
+                self.assertTrue(fonte.get("texto"), f"{d['slug']}: fonte sem texto")
+                url = fonte.get("url", "")
+                self.assertTrue(url.startswith(("https://", "http://")),
+                                f"{d['slug']}: url inválida {url!r}")
 
     def test_pares_bem_formados(self):
         for d in self.dossies:

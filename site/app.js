@@ -80,15 +80,28 @@ const SELOS = {
 };
 const seloHtml = tipo => { const s = SELOS[tipo] || SELOS["em-revisao"];
   return `<span class="selo ${s.classe}"><span aria-hidden="true">${s.icone}</span> ${esc(s.texto)}</span>`; };
-// Associação simples e revisável: palavra-chave (sem acento, palavra inteira)
-// no título/resumo. Sem dossiê correspondente, a camada de contexto não aparece.
+// Associação simples e revisável (sem acento, palavra inteira, título/resumo):
+// exige termo central do tema (palavras_chave) E termo de contexto da crise
+// (contexto_chave) — "Cuba" sozinho não liga notícia genérica ao dossiê do
+// ataque. Sem dossiê correspondente, a camada de contexto não aparece.
+const contemTermo = (texto, termos) => (termos || []).some(p => {
+  const termo = semAcento(p).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return new RegExp(`(^|[^a-z0-9])${termo}([^a-z0-9]|$)`).test(texto);
+});
 const dossieDaNoticia = i => {
   const texto = semAcento(`${i.titulo || ""} ${i.resumo || ""}`);
-  return dossies.find(d => (d.palavras_chave || []).some(p => {
-    const termo = semAcento(p).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    return new RegExp(`(^|[^a-z0-9])${termo}([^a-z0-9]|$)`).test(texto);
-  })) || null;
+  return dossies.find(d => contemTermo(texto, d.palavras_chave)
+    && (!(d.contexto_chave || []).length || contemTermo(texto, d.contexto_chave))) || null;
 };
+// Fontes do dossiê: {texto, url} clicável (só http/https, via urlSegura);
+// string pura (formato antigo) continua renderizando como texto.
+const fonteHtml = f => {
+  if (typeof f === "string") return esc(f);
+  const url = urlSegura(f && f.url);
+  const texto = esc((f && f.texto) || "");
+  return url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${texto} ↗</a>` : texto;
+};
+const fontesHtml = fontes => `<ul class="fontes-lista">${(fontes || []).map(f => `<li>${fonteHtml(f)}</li>`).join("")}</ul>`;
 const noticiasDoDossie = d => dados.itens.filter(i => dossieDaNoticia(i)?.slug === d.slug);
 function marcarLido(id) {
   if (lidos.includes(id)) return;
@@ -380,7 +393,7 @@ function leituraHtml(i) {
           <div><h4>O que se sabe</h4>${listaHtml((d.confirmado || []).slice(0, 3))}</div>
           <div><h4>O que não se sabe</h4>${listaHtml((d.alegado || []).slice(0, 2))}</div>
         </div>
-        <p class="fontes-contexto">Fontes do contexto: ${esc((d.fontes || []).join(" "))}</p>
+        <p class="fontes-contexto">Fontes do contexto: ${(d.fontes || []).map(fonteHtml).join(" · ")}</p>
         <a class="chip-dossie grande" href="#/dossie/${esc(d.slug)}" data-dossie="${esc(d.slug)}">
           📁 Parte do dossiê: ${esc(d.titulo)} →</a>`
       : `<p class="sem-contexto">Ainda não há contexto do FRONTLINE para este tema.
@@ -434,7 +447,7 @@ function dossieHtml(d) {
           <a href="#/noticia/${esc(o.id)}" data-abrir="${esc(o.id)}">${avatar(o.fonte, o.icone)}
             <span><small>${esc(o.fonte)} · ${quando(o.data)}</small>
             <b lang="${esc(o.lang)}">${esc(o.titulo)}</b></span></a></div>`).join("")}</div></section>` : ""}
-    <section class="camada"><h3>Fontes consultadas</h3>${listaHtml(d.fontes)}
+    <section class="camada"><h3>Fontes consultadas</h3>${fontesHtml(d.fontes)}
       ${d.nota_metodo ? `<p class="nota-metodo">${esc(d.nota_metodo)}</p>` : ""}</section>
   </article>`;
 }

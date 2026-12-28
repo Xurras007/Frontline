@@ -347,8 +347,10 @@ def interpretar(fonte, xml, agora):
             continue
         brutos = " ".join(texto(n) for n in ("description", "encoded", "content", "summary"))
         resumo = limpar(texto("description", "summary", "encoded", "content"))
-        if len(resumo) > 1200:
-            resumo = resumo[:1200].rsplit(" ", 1)[0] + "…"
+        # Trecho curto do veículo (~300 caracteres): o FRONTLINE é porta de
+        # entrada, não republicação; o texto completo fica na fonte.
+        if len(resumo) > 300:
+            resumo = resumo[:300].rsplit(" ", 1)[0] + "…"
         data = data_de(texto("pubdate", "date", "published", "updated"))
         if data and data < agora - timedelta(days=fonte.get("dias", 4)):
             continue

@@ -216,3 +216,5 @@ nav .on{color:#fff}
 .linha-tempo p{margin:2px 0 0}
 .par{margin:0 0 12px}
 .par p{margin:2px 0 0}
+
+.fontes-lista a,.fontes-contexto a{color:inherit;text-decoration:underline;text-underline-offset:2px}
