@@ -346,29 +346,34 @@ def interpretar(fonte, xml, agora):
         if not link or not titulo:
             continue
         brutos = " ".join(texto(n) for n in ("description", "encoded", "content", "summary"))
-        resumo = limpar(texto("description", "summary", "encoded", "content"))
-        # Trecho curto do veículo (~300 caracteres): o FRONTLINE é porta de
-        # entrada, não republicação; o texto completo fica na fonte.
-        if len(resumo) > 300:
-            resumo = resumo[:300].rsplit(" ", 1)[0] + "…"
+        resumo_completo = limpar(texto("description", "summary", "encoded", "content"))
         data = data_de(texto("pubdate", "date", "published", "updated"))
         if data and data < agora - timedelta(days=fonte.get("dias", 4)):
             continue
-        tema = classificar(fonte, titulo, resumo, link)
+        # Classificar com o resumo COMPLETO: cortar antes fazia notícia
+        # perder marcação de país/tema (ou cair do feed) quando o termo
+        # decisivo só aparecia depois dos 300 caracteres.
+        tema = classificar(fonte, titulo, resumo_completo, link)
         if not tema:
             continue
-        paises = paises_de(titulo, resumo)
+        paises = paises_de(titulo, resumo_completo)
+        # Trecho curto do veículo (~300 caracteres): o FRONTLINE é porta de
+        # entrada, não republicação; o texto completo fica na fonte.
+        # O corte é só do trecho guardado/exibido, depois de classificar.
+        resumo = resumo_completo
+        if len(resumo) > 300:
+            resumo = resumo[:300].rsplit(" ", 1)[0] + "…"
         if fonte["escopo"] == "brasil" and "BR" not in paises:
             paises.insert(0, "BR")  # feed oficial brasileiro: é sobre o Brasil
         itens.append({
             "id": hashlib.sha1(link.encode()).hexdigest()[:14],
             "titulo": titulo, "resumo": resumo, "link": link,
             "imagem": imagem(campos, html.unescape(brutos)),
-            "aviso": aviso(fonte["nome"], titulo, resumo),
+            "aviso": aviso(fonte["nome"], titulo, resumo_completo),
             "data": min(data, agora).astimezone(timezone.utc).isoformat() if data else None,
             "fonte": fonte["nome"], "tipo": fonte["tipo"], "cor": fonte["cor"],
             "lang": fonte["lang"], "tema": tema, "paises": paises,
-            "categoria": categoria_de(titulo, resumo, [el.text or "" for el in no if local(el.tag) == "category"]),
+            "categoria": categoria_de(titulo, resumo_completo, [el.text or "" for el in no if local(el.tag) == "category"]),
         })
     itens.sort(key=lambda i: i["data"] or "", reverse=True)
     return itens[:fonte.get("limite", 25)]
