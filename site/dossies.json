@@ -1,0 +1,437 @@
+{
+  "schema_version": 1,
+  "nota": "Camada editorial do FRONTLINE, separada do feed (noticias.json). Editar via PR, como código. selo: 'revisado' = contexto assistido por IA e revisado por humano; 'em-revisao' = assistido por IA, aguardando revisão humana. Dossiê e contexto geopolítico sensível nunca vão ao ar como 100% IA.",
+  "dossies": [
+    {
+      "slug": "eua-cuba",
+      "titulo": "EUA × Cuba: o ataque de dezembro de 2026",
+      "resumo_curto": "Bombardeio americano em Havana, condenação internacional e risco de espiral no Caribe.",
+      "selo": "revisado",
+      "atualizado_em": "2026-12-28T13:00:00-03:00",
+      "paises": [
+        "US",
+        "CU"
+      ],
+      "palavras_chave": [
+        "cuba",
+        "havana",
+        "guantanamo",
+        "diaz-canel"
+      ],
+      "resumo": "Na madrugada de segunda-feira, 28 de dezembro de 2026, os Estados Unidos bombardearam instalações militares em Havana. O presidente Donald Trump anunciou a operação dizendo que destruiu um programa cubano de drones e mísseis que ameaçaria a segurança americana, e ameaçou um ataque maior se Cuba reagir. O governo cubano confirmou os ataques, chamou a ação de agressão e violação do direito internacional, e afirmou que responderá a novas agressões em legítima defesa. A maioria dos governos que se manifestaram — incluindo Brasil, México, França, China, Rússia e Irã — condenou a operação; Argentina e Colômbia apoiaram Washington. O episódio é o ponto mais grave em décadas de uma hostilidade que dura desde 1959, e o risco imediato é uma espiral de retaliação no Caribe.",
+      "por_que_importa": "É o primeiro ataque direto dos EUA ao território cubano nesta escala em gerações, acontece a ~150 km da Flórida, testa os limites do direito internacional sobre uso da força e pode arrastar aliados dos dois lados — inclusive o Brasil, que já se posicionou oficialmente contra a operação.",
+      "confirmado": [
+        "Houve bombardeio americano a alvos militares em Havana na madrugada de 28/12. Trump anunciou; Cuba confirmou.",
+        "Washington ameaça ampliar a ofensiva se houver reação cubana.",
+        "Havana suspendeu relações diplomáticas e deu prazo para diplomatas americanos deixarem a ilha (segundo a CNN)."
+      ],
+      "alegado": [
+        "Que os alvos faziam parte de um programa de drones/mísseis capaz de ameaçar os EUA. Trump afirmou; nenhuma evidência foi apresentada publicamente nas primeiras horas, e autoridades brasileiras questionaram a plausibilidade da ameaça.",
+        "A extensão exata dos danos: Washington fala em instalação militar e estaleiro naval no porto de Havana destruídos; relatos falam em armazéns de drones aéreos e subaquáticos. O governo cubano disse que o ataque foi localizado e deixou uma pessoa ferida."
+      ],
+      "incerto": "Se haverá novos ataques, se Cuba retaliará, e se o Conselho de Segurança da ONU será acionado (o Brasil ainda avaliava).",
+      "linha_do_tempo": [
+        [
+          "1898–1958",
+          "Após a guerra contra a Espanha, Cuba fica sob forte influência americana; a base de Guantánamo é arrendada aos EUA em 1903 e permanece até hoje, contra a vontade de Havana."
+        ],
+        [
+          "1959",
+          "A Revolução Cubana derruba Batista; o novo governo se aproxima da URSS e nacionaliza bens americanos."
+        ],
+        [
+          "1960–62",
+          "Washington impõe o embargo econômico (o “bloqueio”, na linguagem cubana e brasileira), rompe relações, apoia a invasão fracassada da Baía dos Porcos (1961) e enfrenta a Crise dos Mísseis (1962), o momento mais próximo de uma guerra nuclear na Guerra Fria."
+        ],
+        [
+          "Décadas seguintes",
+          "Embargo mantido, Cuba aliada de URSS e depois Rússia/China; tentativas de aproximação (Obama, 2014–16) revertidas depois."
+        ],
+        [
+          "2026",
+          "Segundo relatos da imprensa, a pressão americana se intensificou ao longo do ano, incluindo bloqueio de combustível à ilha após a intervenção dos EUA na Venezuela cortar o petróleo venezuelano subsidiado a Cuba."
+        ],
+        [
+          "11–12/12/2026",
+          "Imprensa americana relata planos de ação militar e até oferta de exílio a líderes cubanos, com ameaça implícita."
+        ],
+        [
+          "17–22/12/2026",
+          "Planejamento militar relatado; Comando Sul anuncia exercícios marítimos e anfíbios em Guantánamo; centenas de militares enviados à base; voos de reconhecimento ao redor da ilha aumentam."
+        ],
+        [
+          "19–20/12/2026",
+          "Díaz-Canel promete que Cuba será “um inferno na Terra para qualquer invasor” e diz que o país está em prontidão de combate."
+        ],
+        [
+          "23/12/2026",
+          "Brasil alerta, em nota, que manobras americanas perto de Cuba são risco à paz regional."
+        ],
+        [
+          "24/12/2026",
+          "Trump diz que decidirá “nas próximas duas semanas” sobre ação militar e que Cuba não pode ter armas ofensivas."
+        ],
+        [
+          "25–26/12/2026",
+          "Aviões-tanque são deslocados para a Flórida; navio de guerra americano é filmado na costa cubana; Cuba mobiliza defesas."
+        ],
+        [
+          "28/12/2026, madrugada",
+          "Bombardeio a Havana. Trump anuncia sucesso e ameaça mais; Cuba condena e promete legítima defesa; Brasil, México, França, China, Rússia, Irã e outros condenam; Argentina e Colômbia apoiam Washington."
+        ]
+      ],
+      "atores": [
+        [
+          "Estados Unidos (governo Trump)",
+          "Diz buscar neutralizar uma ameaça de drones/mísseis e impedir que Cuba tenha capacidade ofensiva perto da Flórida. Críticos, inclusive dentro dos EUA, questionam a base legal e a evidência da ameaça. O secretário de Estado Marco Rubio, cubano-americano, é historicamente defensor de pressão máxima sobre Havana."
+        ],
+        [
+          "Cuba (governo Díaz-Canel)",
+          "Busca sobreviver como regime, manter soberania e dissuadir novos ataques sem dar pretexto para escalada maior — daí o discurso simultâneo de firmeza e prudência. A economia, já estrangulada pelo embargo e pela crise de combustível, é o ponto mais frágil."
+        ],
+        [
+          "Brasil e México",
+          "Defendem soberania, não intervenção e a América Latina/Caribe como zona de paz; o Brasil também pede o fim do embargo. Ambos tentam evitar um precedente de uso da força na região."
+        ],
+        [
+          "Rússia, China e Irã",
+          "Aliados de Havana; condenam como agressão e violação da Carta da ONU. O apoio tende a ser diplomático e econômico; apoio militar direto seria uma escalada de outra ordem."
+        ],
+        [
+          "Europa",
+          "Dividida no tom, mas França, Bélgica, Noruega e outros chamaram o ataque de violação do direito internacional; Alemanha disse não ver base legal suficiente; Itália pede contenção."
+        ],
+        [
+          "Argentina e Colômbia",
+          "Apoiaram a operação, alinhados a Trump e contrários ao governo cubano."
+        ],
+        [
+          "ONU",
+          "Até o início da tarde de 28/12, sem posição formal do secretário-geral ou do Conselho de Segurança nos relatos reunidos."
+        ]
+      ],
+      "observar": [
+        "Novos ataques americanos ou retaliação cubana (o gatilho da espiral).",
+        "Evidências públicas sobre o alegado programa de drones/mísseis.",
+        "Conselho de Segurança da ONU: quem aciona, e o veto americano esperado se houver resolução condenatória.",
+        "Movimentos navais/aéreos americanos e cubanos no Caribe.",
+        "Efeito humanitário: energia, combustível, alimentos e hospitais em Cuba, já em crise.",
+        "Reação de países latino-americanos ainda silenciosos."
+      ],
+      "cenarios": [
+        [
+          "Contenção",
+          "Ataque único, troca de notas duras, diplomacia e ONU absorvem a crise. É o cenário que a maioria dos governos está tentando produzir ao pedir cessação imediata."
+        ],
+        [
+          "Pressão prolongada",
+          "Sem novos bombardeios, mas com bloqueio de combustível e sanções apertando até forçar negociação ou colapso econômico cubano."
+        ],
+        [
+          "Escalada",
+          "Retaliação cubana ou novo ataque americano gera ciclo de respostas, com risco de confronto direto maior e envolvimento indireto de aliados."
+        ]
+      ],
+      "glossario": [
+        [
+          "Embargo/bloqueio",
+          "Sanções econômicas dos EUA contra Cuba desde 1960–62; “bloqueio” é o termo usado por Cuba e pelo Brasil."
+        ],
+        [
+          "Carta da ONU, art. 2(4)",
+          "Proíbe ameaça ou uso da força contra a integridade territorial de outro Estado."
+        ],
+        [
+          "Legítima defesa (art. 51)",
+          "Direito de responder a um ataque armado; é o fundamento que Havana invoca."
+        ],
+        [
+          "Zona de paz",
+          "Declaração latino-americana/caribenha de resolver disputas sem força militar na região."
+        ],
+        [
+          "Guantánamo",
+          "Base naval americana em território cubano, arrendada em 1903; Havana considera a presença ilegal."
+        ]
+      ],
+      "fontes": [
+        "BBC News Brasil — repercussão e nota do Itamaraty (28/12/2026).",
+        "Reuters — condenação brasileira e reunião de Lula (28/12/2026).",
+        "UOL — anúncio de Trump, confirmação cubana e reunião de emergência.",
+        "CNN — o que se sabe dos ataques e reações internacionais.",
+        "The Guardian (via republicação) — mapa de reações dos governos.",
+        "Relatos de dezembro sobre concentração militar americana perto de Cuba (imprensa americana e brasileira, 11–27/12/2026)."
+      ],
+      "nota_metodo": "Montado a partir de relatos de imprensa das primeiras horas. Números de vítimas, alvos exatos e a existência do programa de drones/mísseis seguem sem confirmação independente e devem ser atualizados conforme surgirem fontes primárias. Correções serão registradas aqui, não apagadas."
+    },
+    {
+      "slug": "russia-ucrania",
+      "titulo": "Rússia × Ucrânia: a guerra e as tréguas de fim de ano",
+      "resumo_curto": "Quase cinco anos de guerra, três tréguas curtas mediadas pelos EUA e impasse territorial.",
+      "selo": "revisado",
+      "atualizado_em": "2026-12-28T13:34:00-03:00",
+      "paises": [
+        "RU",
+        "UA"
+      ],
+      "palavras_chave": [
+        "ucrania",
+        "kiev",
+        "donbas",
+        "zelensky",
+        "kremlin",
+        "crimeia"
+      ],
+      "resumo": "A guerra entre Rússia e Ucrânia, iniciada com a invasão em larga escala em fevereiro de 2022, chega ao fim de 2026 perto de completar cinco anos. Em dezembro, os Estados Unidos mediaram três tréguas curtas de 48 horas para as festas de fim de ano — Natal (24–26/12), Ano Novo (31/12–2/1) e Natal ortodoxo (6–8/1). A primeira trégua entrou em vigor depois de um dia de bombardeios russos intensos sobre cidades ucranianas, foi marcada por acusações mútuas de violação e terminou sem prorrogação: Kiev e aliados europeus pediram uma pausa contínua até janeiro, Moscou recusou. As negociações de paz seguem travadas, sobretudo nas questões territoriais; o avanço concreto mais recente foi a troca de prisioneiros e de corpos.",
+      "por_que_importa": "É a maior guerra na Europa desde 1945, com centenas de milhares de mortos e milhões de deslocados. O desfecho define fronteiras, a relação da Europa com a Rússia por uma geração, o papel da OTAN e o precedente sobre anexar território pela força — e afeta preços globais de energia e alimentos, inclusive no Brasil.",
+      "confirmado": [
+        "Três tréguas de 48 horas foram acordadas com mediação americana, após telefonemas de Trump com Putin e Zelensky em 11/12.",
+        "A trégua de Natal vigorou de 24 a 26/12; frente “principalmente calma” segundo Zelensky, sem ataques de longa distância naquele dia.",
+        "Moscou recusou prorrogar a pausa até janeiro; valem só os três períodos combinados.",
+        "Houve mecanismo de monitoramento pelo Comando Europeu dos EUA, com representantes de inteligência dos dois lados.",
+        "Nas horas anteriores à trégua, bombardeios russos mataram pelo menos 17–20 pessoas em cidades ucranianas (números variam por fonte)."
+      ],
+      "alegado": [
+        "Contagem de violações: a Rússia alegou milhares de violações ucranianas (3.556 no total da pausa, segundo seu Ministério da Defesa); a Ucrânia registrou ataques russos com drones e artilharia durante a trégua. Não há verificação independente publicada.",
+        "Intenções reais de cada lado sobre um acordo maior: os dois falam em paz, mas mantêm posições territoriais incompatíveis."
+      ],
+      "incerto": "Se as tréguas de Ano Novo e Natal ortodoxo serão respeitadas; se as pausas viram negociação séria ou só respiro tático; e quais termos territoriais cada lado aceitaria de fato.",
+      "linha_do_tempo": [
+        [
+          "1991",
+          "Com o fim da URSS, a Ucrânia se torna independente; a Rússia reconhece suas fronteiras, incluindo a Crimeia."
+        ],
+        [
+          "2014",
+          "Após a queda do presidente pró-russo em Kiev, a Rússia anexa a Crimeia e apoia separatistas no Donbas (leste ucraniano). Começa uma guerra de baixa intensidade que dura oito anos."
+        ],
+        [
+          "24/02/2022",
+          "A Rússia invade a Ucrânia em larga escala, chamando de “operação militar especial”. Kiev resiste; o Ocidente impõe sanções pesadas e arma a Ucrânia."
+        ],
+        [
+          "2022–2025",
+          "Guerra de atrito no leste e sul; a Rússia anexa formalmente quatro regiões ucranianas em 2022 (não reconhecido pela ONU); ataques aéreos a cidades e à infraestrutura de energia viram rotina; milhões de ucranianos fogem do país."
+        ],
+        [
+          "2026",
+          "Os EUA, sob Trump, assumem mediação direta com os dois presidentes. Avanços pontuais (trocas de prisioneiros) convivem com impasse territorial."
+        ],
+        [
+          "11/12/2026",
+          "Telefonemas de Trump com Putin e Zelensky destravam as três tréguas de festas."
+        ],
+        [
+          "23/12/2026",
+          "Bombardeio russo massivo na véspera da trégua."
+        ],
+        [
+          "24–26/12/2026",
+          "Trégua de Natal com acusações mútuas; Kiev e aliados pedem pausa contínua até 8/1; Moscou recusa."
+        ],
+        [
+          "Próximas pausas",
+          "31/12–2/1 e 6–8/1."
+        ]
+      ],
+      "atores": [
+        [
+          "Rússia (governo Putin)",
+          "Quer manter os territórios ocupados, impedir a Ucrânia na OTAN e ser tratada como potência com esfera de influência. Aceita tréguas curtas, mas não pausa longa que, na leitura de Moscou, permitiria à Ucrânia se rearmar."
+        ],
+        [
+          "Ucrânia (governo Zelensky)",
+          "Quer recuperar território, garantias de segurança ocidentais e não legitimar anexações. Busca transformar tréguas curtas em cessar-fogo contínuo e depois em negociação."
+        ],
+        [
+          "Estados Unidos (governo Trump)",
+          "Mediador central; quer encerrar a guerra e reduzir o custo do apoio. O enviado Jared Kushner falou em esperança de que as pausas virem “começo de uma longa série”."
+        ],
+        [
+          "Europa (França, Alemanha, Itália, Polônia, Reino Unido, UE)",
+          "Apoia Kiev, pede cessar-fogo completo em terra, ar e mar e teme um acordo imposto que premie a invasão."
+        ],
+        [
+          "China e outros",
+          "Pedem negociação sem condenar Moscou de forma dura; compram energia russa e observam o precedente para Taiwan."
+        ]
+      ],
+      "observar": [
+        "As tréguas de Ano Novo e Natal ortodoxo: respeitadas ou não.",
+        "Qualquer proposta territorial concreta na mesa (mapas, não slogans).",
+        "Garantias de segurança para a Ucrânia: quem assina e com que força.",
+        "Ritmo de armas e dinheiro ocidentais para Kiev em 2027.",
+        "Ataques à infraestrutura de energia no inverno ucraniano."
+      ],
+      "cenarios": [
+        [
+          "Congelamento",
+          "Cessar-fogo longo sem acordo final; fronteiras de fato onde estão, disputa política por anos (modelo Coreia)."
+        ],
+        [
+          "Acordo negociado",
+          "Troca territorial por garantias e sanções aliviadas; difícil porque os dois lados chamam o outro de intransigente."
+        ],
+        [
+          "Guerra longa",
+          "Tréguas acabam, atrito continua em 2027, com custo humano e econômico crescente dos dois lados."
+        ]
+      ],
+      "glossario": [
+        [
+          "Donbas",
+          "Região industrial do leste ucraniano (Donetsk e Luhansk), centro da guerra desde 2014."
+        ],
+        [
+          "Anexação",
+          "Incorporação formal de território de outro país; as anexações russas de 2022 não são reconhecidas pela ONU."
+        ],
+        [
+          "OTAN",
+          "Aliança militar ocidental; a possível entrada da Ucrânia é um dos pontos centrais do conflito."
+        ],
+        [
+          "Cessar-fogo × armistício × paz",
+          "Pausa nos tiros; acordo formal de parar de lutar; tratado que resolve as causas. As tréguas de dezembro são só o primeiro degrau."
+        ]
+      ],
+      "fontes": [
+        "Reuters e AP/CNN — trégua de Natal, monitoramento e bombardeio prévio (23–24/12/2026).",
+        "Euronews e g1 — pedido de prorrogação e recusa de Moscou (24–25/12/2026).",
+        "Declarações dos ministérios da Defesa russo e ucraniano e de Zelensky (24/12/2026), tratadas como alegações de cada lado."
+      ],
+      "nota_metodo": "Contagens de violações e de vítimas vêm das partes e de relatos de imprensa, sem verificação independente neste piloto. Correções serão registradas aqui, não apagadas."
+    },
+    {
+      "slug": "china-taiwan",
+      "titulo": "China × Taiwan: a crise que ainda não virou guerra",
+      "resumo_curto": "Sem exercício militar nomeado em 2026, mas com pressão diária de “zona cinzenta” ao redor da ilha.",
+      "selo": "revisado",
+      "atualizado_em": "2026-12-28T13:34:00-03:00",
+      "paises": [
+        "CN",
+        "TW"
+      ],
+      "palavras_chave": [
+        "taiwan",
+        "taipe",
+        "estreito de taiwan"
+      ],
+      "resumo": "Taiwan vive sob governo próprio desde 1949, mas a China considera a ilha parte do seu território e nunca descartou tomar o controle pela força. Em 2026, Pequim não fez nenhum grande exercício militar com nome ao redor da ilha — diferente de dezembro de 2025 —, mas a pressão mudou de forma: navios da guarda costeira e de órgãos civis chineses passaram a operar de forma contínua também a leste de Taiwan, no Pacífico, e entre 23 e 26/12 fizeram uma “operação especial de fiscalização marítima” inspecionando 205 embarcações. Taipei condenou como assédio e violação do direito internacional. Ao mesmo tempo, um pacote americano de armas de ~US$ 14 bilhões para Taiwan segue congelado há meses, tratado por Washington como moeda de troca com Pequim. Não há guerra — há uma disputa diária por quem manda nas águas ao redor da ilha.",
+      "por_que_importa": "Taiwan produz a maior parte dos chips avançados do mundo; uma guerra ou bloqueio ali pararia fábricas no planeta inteiro, do celular ao carro. É também o ponto onde EUA e China podem se enfrentar diretamente — a crise bélica potencial mais consequente do século.",
+      "confirmado": [
+        "Operação chinesa de “fiscalização marítima” a leste de Taiwan de 23 a 26/12/2026, com 205 embarcações inspecionadas segundo Pequim; navios taiwaneses acompanharam e orientaram mercantes a ignorar ordens chinesas.",
+        "Atividade aérea chinesa ao redor da ilha caiu a zero em 27/12, após pico de 23 surtidas em 24/12 (dados do Ministério da Defesa de Taiwan).",
+        "Nenhum exercício militar chinês nomeado ao redor de Taiwan em 2026.",
+        "Pacote de armas americano de ~US$ 14 bilhões pendente de notificação formal ao Congresso; decisão prometida sem data."
+      ],
+      "alegado": [
+        "Que a operação seja resposta às conversas de fronteira marítima Japão–Filipinas (versão de Pequim) ou ensaio de bloqueio com roupagem civil (leitura de analistas em Taipei). As duas podem ser parte da verdade; intenção não é fato observável.",
+        "Prazos para uma eventual invasão: circulam estimativas de analistas e governos; nenhuma é fato, e este dossiê não as trata como previsão."
+      ],
+      "incerto": "Se Washington libera o pacote de armas (o que pode provocar exercício chinês em resposta); se haverá terceira operação a leste da ilha; e até onde Pequim vai na “zona cinzenta” sem cruzar para ação militar aberta.",
+      "linha_do_tempo": [
+        [
+          "1949",
+          "Derrotado na guerra civil chinesa, o governo nacionalista (Kuomintang) foge para Taiwan; os comunistas fundam a República Popular da China no continente. Os dois lados passam a reivindicar ser “a China”."
+        ],
+        [
+          "1971–79",
+          "A ONU reconhece Pequim como representante da China; os EUA rompem relações formais com Taipei, mas mantêm lei que prevê vender armas defensivas à ilha."
+        ],
+        [
+          "Décadas seguintes",
+          "Taiwan vira democracia e potência de chips; a maioria dos países mantém relações informais com Taipei e formais com Pequim (“Uma Só China”, com interpretações diferentes)."
+        ],
+        [
+          "2022",
+          "Visita de Nancy Pelosi a Taipei provoca o primeiro grande exercício chinês cercando a ilha."
+        ],
+        [
+          "Dez/2025",
+          "Exercício com fogo real “Justice Mission 2025” ao redor de Taiwan."
+        ],
+        [
+          "2026",
+          "Sem exercício nomeado; navios de guerra chineses mantêm ritmo parecido com 2025 (~2.346 detecções jan–nov), mas embarcações governamentais civis mais que triplicam, com presença contínua a leste da ilha desde junho."
+        ],
+        [
+          "23–26/12/2026",
+          "Segunda operação de fiscalização marítima a leste de Taiwan; condenação de Taipei; atividade aérea cai a zero no dia seguinte ao fim da operação."
+        ]
+      ],
+      "atores": [
+        [
+          "China (governo Xi Jinping)",
+          "Quer a “reunificação” e impedir independência formal de Taiwan. A estratégia atual parece ser normalizar presença e jurisdição ao redor da ilha sem pagar o custo de uma guerra — pressão constante abaixo do limiar militar aberto."
+        ],
+        [
+          "Taiwan (governo Lai Ching-te)",
+          "Quer manter o status quo — autogoverno sem declarar independência formal —, dissuadir Pequim e manter apoio americano e de aliados como Japão."
+        ],
+        [
+          "Estados Unidos",
+          "Vende armas a Taiwan e mantém “ambiguidade estratégica” sobre defender a ilha militarmente. Em 2026, o pacote de US$ 14 bilhões virou peça de barganha com Pequim, o que preocupa Taipei e parlamentares americanos."
+        ],
+        [
+          "Japão e Filipinas",
+          "Vizinhos diretamente afetados; conversas de fronteira marítima entre eles foram o pretexto declarado da operação chinesa de dezembro. Japão amplia uso de aeroportos e portos civis para defesa."
+        ],
+        [
+          "G7 e outros",
+          "Reiteram oposição a mudar o status quo pela força ou coerção, sem reconhecer Taiwan como Estado."
+        ]
+      ],
+      "observar": [
+        "Decisão americana sobre o pacote de US$ 14 bilhões.",
+        "Exercício chinês nomeado em resposta a qualquer gatilho (armas, visita oficial, declaração de Taipei).",
+        "Nova operação de fiscalização a leste da ilha — e se mercantes passam a obedecer ordens chinesas.",
+        "Ritmo de surtidas aéreas e cruzamentos da linha mediana do estreito.",
+        "Sinais de preparação logística chinesa (combustível, hospitais, mobilização) — o que separa pressão de invasão de verdade."
+      ],
+      "cenarios": [
+        [
+          "Pressão contínua",
+          "Zona cinzenta vira o novo normal por anos; sem guerra, mas com jurisdição chinesa avançando palmo a palmo."
+        ],
+        [
+          "Quarentena/bloqueio",
+          "“Fiscalização” vira controle de entrada e saída da ilha, estrangulando energia e alimentos sem invasão."
+        ],
+        [
+          "Crise aguda",
+          "Exercício ou incidente escala para confronto, com risco de envolvimento americano e japonês."
+        ]
+      ],
+      "glossario": [
+        [
+          "Status quo",
+          "Situação atual — Taiwan se governa, não declara independência formal, China não controla a ilha."
+        ],
+        [
+          "Zona cinzenta",
+          "Pressão abaixo da guerra aberta (guarda costeira, inspeções, ciberataques) para mudar fatos sem disparar."
+        ],
+        [
+          "Linha mediana",
+          "Linha imaginária no meio do estreito de Taiwan que aviões chineses historicamente evitavam cruzar; hoje cruzam com frequência."
+        ],
+        [
+          "Ambiguidade estratégica",
+          "Política americana de não dizer se defenderia Taiwan militarmente, para dissuadir os dois lados."
+        ],
+        [
+          "ADIZ",
+          "Zona de identificação de defesa aérea; entrar nela não é entrar no espaço aéreo do país, mas é sinal de pressão."
+        ]
+      ],
+      "fontes": [
+        "Ministério da Defesa e Guarda Costeira de Taiwan — surtidas, navios e operação de 23–26/12/2026.",
+        "Xinhua / Ministério dos Transportes da China — versão oficial da operação e das 205 inspeções.",
+        "Análises de imprensa e institutos de defesa de Taiwan sobre a mudança para embarcações civis em 2026.",
+        "Relatos sobre o pacote americano de armas e a lei PORCUPINE (dez/2026)."
+      ],
+      "nota_metodo": "Números de surtidas e navios são os divulgados por Taipei; intenções atribuídas a Pequim são interpretação de analistas, rotulada como tal. Correções serão registradas aqui, não apagadas."
+    }
+  ]
+}

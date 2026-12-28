@@ -34,8 +34,10 @@ Faça os passos no computador (é bem mais fácil que no celular).
     python coletar.py
     python -m http.server -d site 8000
 
-Testes automatizados do coletor (sem rede, só biblioteca padrão; também rodam no CI a cada push/PR):
+Testes automatizados do coletor e dos dossiês (sem rede, só biblioteca padrão; também rodam no CI a cada push/PR):
     python -m unittest discover -s tests -v
+    node --check site/app.js
+    node tests/smoke_front.js
 
 ## O que o app faz
 - Feed de notícias do Brasil e do mundo, só de fontes públicas, oficiais e imprensa confiável — sem
@@ -48,4 +50,16 @@ Testes automatizados do coletor (sem rede, só biblioteca padrão; também rodam
   para comparar as manchetes lado a lado (a combinação é automática, pelos títulos).
 - **Resumo do dia** (top 5 Brasil + top 5 mundo), aviso de notícias novas desde a última visita,
   abas **Salvos** e **Curtidos**, e matérias já lidas aparecem esmaecidas.
+- **Leitura dentro do app (v0.4)**: tocar num cartão abre a página da notícia em três camadas
+  rotuladas — 1) a notícia (manchete, trecho do feed e botão para a matéria completa na fonte;
+  o texto integral de terceiros nunca é republicado), 2) o contexto do FRONTLINE ("Por que
+  importa", o que se sabe/não se sabe, fontes citadas) quando o tema tem dossiê, e 3) como
+  outros veículos cobriram o mesmo fato. O link da fonte continua a um toque, no cartão e na leitura.
+- **Dossiês (v0.4)**: aba com os temas acompanhados (pilotos: EUA–Cuba, Rússia–Ucrânia e
+  China–Taiwan) — resumo executivo, linha do tempo, atores e interesses, cenários rotulados
+  como análise, glossário e fontes. O conteúdo editorial fica em `site/dossies.json`, separado
+  do feed, e é editado via PR como código. Cada dossiê/contexto leva um **selo de transparência**:
+  verde "Contexto assistido por IA · revisado por humano" ou âmbar tracejado quando ainda
+  aguarda revisão humana. Dossiê e contexto geopolítico sensível nunca vão ao ar como 100% IA.
+  Notícias são ligadas ao dossiê por palavras-chave revisáveis no próprio `dossies.json`.
 - No computador, o layout usa barra lateral e 2–3 colunas; no celular, uma coluna.
