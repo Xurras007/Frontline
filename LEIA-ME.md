@@ -17,8 +17,13 @@ Faça os passos no computador (é bem mais fácil que no celular).
    iPhone (Safari) > Compartilhar > **Adicionar à Tela de Início**.
 
 ## Bom saber
-- A aba **Fontes** mostra quais responderam. Se alguma aparecer "fora do ar", o endereço do feed pode
-  ter mudado: veja o erro no log da aba Actions e ajuste a lista `FONTES` em `coletar.py`.
+- A aba **Fontes** mostra a saúde de cada fonte na última coleta (ok, sem notícias recentes ou
+  fora do ar, com o erro resumido e o horário da última coleta boa). Se alguma ficar "fora do ar"
+  por vários dias, o endereço do feed pode ter mudado: veja o log da aba Actions e ajuste a
+  lista `FONTES` em `coletar.py`.
+- Se uma coleta render poucas fontes/matérias, ela é descartada e a versão anterior continua
+  no ar (o job do Actions fica vermelho para avisar). Nunca publica um feed vazio por cima do bom.
+- O app avisa quando os dados têm mais de 2 horas ("podem estar desatualizados").
 - O agendamento do GitHub pode atrasar, e é desativado após 60 dias sem mudanças no repositório
   (basta reativar na aba Actions).
 - O app mostra só título, trecho e foto do feed, com link para a matéria original. Para uso pessoal.
@@ -29,12 +34,16 @@ Faça os passos no computador (é bem mais fácil que no celular).
     python coletar.py
     python -m http.server -d site 8000
 
+Testes automatizados do coletor (sem rede, só biblioteca padrão; também rodam no CI a cada push/PR):
+    python -m unittest discover -s tests -v
+
 ## O que o app faz
 - Feed de notícias do Brasil e do mundo, só de fontes públicas, oficiais e imprensa confiável — sem
   algoritmo. São 27 fontes (a lista completa, com a natureza de cada uma, fica na aba **Fontes**,
   onde também dá para ligar/desligar fontes e tocar numa para ver só ela).
-- Busca por palavra-chave, filtros por região (Brasil/Mundo), idioma e categoria, e chips dos
-  filtros ativos que podem ser removidos um a um.
+- Busca por palavra-chave, filtros por região (Brasil/Mundo), país/região (uma matéria pode ser
+  de vários países ao mesmo tempo), idioma e categoria, e chips dos filtros ativos que podem
+  ser removidos um a um.
 - Quando várias fontes cobrem o mesmo fato, o cartão mostra "N fontes sobre este fato" e expande
   para comparar as manchetes lado a lado (a combinação é automática, pelos títulos).
 - **Resumo do dia** (top 5 Brasil + top 5 mundo), aviso de notícias novas desde a última visita,

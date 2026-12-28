@@ -1,11 +1,28 @@
 #!/usr/bin/env python3
-"""Lê os feeds RSS das fontes e grava site/noticias.json. Só usa a biblioteca padrão."""
+"""Lê os feeds RSS das fontes e grava site/noticias.json. Só usa a biblioteca padrão.
+
+Confiabilidade (v0.3):
+- Cada fonte tem timeout e uma nova tentativa; uma fonte fora do ar nunca
+  derruba a coleta das outras, e o estado de cada uma vai no JSON.
+- Se a coleta render poucas fontes/matérias (abaixo dos limiares), o script
+  falha sem sobrescrever o noticias.json anterior: no GitHub Actions isso
+  mantém no ar a última versão boa publicada.
+- O JSON tem schema_version e generated_at; os campos antigos (atualizado,
+  fontes, itens) continuam existindo para fronts em cache não quebrarem.
+"""
 import concurrent.futures as cf
-import gzip, hashlib, html, json, re, unicodedata, urllib.request
+import gzip, hashlib, html, json, os, re, sys, time, unicodedata, urllib.error, urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
-from urllib.parse import urljoin
+from urllib.parse import parse_qsl, urlencode, urljoin, urlsplit, urlunsplit
+
+SCHEMA_VERSION = 2
+TIMEOUT = 20            # segundos por tentativa de baixar um feed
+TENTATIVAS = 2          # tentativas por endereço (a 2ª só em erro transitório)
+# Limiares anti-publicação-vazia (ajustáveis por variável de ambiente):
+MIN_FONTES_OK = int(os.environ.get("FRONTLINE_MIN_FONTES", "10"))
+MIN_MATERIAS = int(os.environ.get("FRONTLINE_MIN_MATERIAS", "60"))
 
 # Para tirar ou pôr uma fonte, edite esta lista.
 # escopo: "brasil" e "mundo" = feed já temático; "geral" = filtrado por palavras-chave.
@@ -208,6 +225,68 @@ def classificar(fonte, titulo, resumo, link):
         return "brasil" if fonte["lang"] == "pt" else "mundo"
     return None
 
+# Países/regiões por matéria (multi-rótulo: Brasil + China é possível).
+# Regras: termos em PT e EN, sem acento, casados como palavra inteira
+# (com plural simples) para não marcar "Irã" em "irregular" nem "Cuba"
+# dentro de outra palavra. Capitais entram como sinal do país. Nomes de
+# pessoas ficam de fora de propósito (presidente muda, país fica).
+# O front traduz o código para o nome (PAISES_NOMES em site/app.js);
+# ao adicionar um código aqui, adicione lá também.
+PAISES = {
+    "BR": ['brasil', 'brasileiro', 'brasileira', 'brasileiros', 'brasileiras', 'brazil', 'brazilian', 'brasilia'],
+    "US": ['estados unidos', 'eua', 'usa', 'united states', 'washington', 'casa branca', 'white house'],
+    "CN": ['china', 'chines', 'chinesa', 'chineses', 'chinese', 'pequim', 'beijing'],
+    "RU": ['russia', 'russo', 'russa', 'russos', 'russian', 'russians', 'moscou', 'moscow', 'kremlin'],
+    "UA": ['ucrania', 'ucraniano', 'ucraniana', 'ukraine', 'ukrainian', 'kiev', 'kyiv'],
+    "IL": ['israel', 'israelense', 'israelenses', 'israeli', 'israelis', 'jerusalem'],
+    "PS": ['palestina', 'palestino', 'palestina', 'palestinos', 'palestine', 'palestinian', 'palestinians', 'gaza', 'cisjordania', 'west bank'],
+    "IR": ['ira', 'iran', 'iraniano', 'iraniana', 'iranianos', 'iranian', 'teera', 'tehran'],
+    "AR": ['argentina', 'argentino', 'argentina', 'argentinos', 'argentinian', 'buenos', 'aires'],
+    "VE": ['venezuela', 'venezuelano', 'venezuelana', 'venezuelan', 'caracas'],
+    "GB": ['reino unido', 'britanico', 'britanica', 'britanicos', 'britain', 'british', 'londres', 'london', 'inglaterra', 'england'],
+    "DE": ['alemanha', 'alemao', 'alema', 'alemaes', 'germany', 'german', 'germans', 'berlim', 'berlin'],
+    "FR": ['franca', 'frances', 'francesa', 'franceses', 'france', 'french', 'paris'],
+    "ES": ['espanha', 'espanhol', 'espanhola', 'espanhois', 'spain', 'spanish', 'madri', 'madrid'],
+    "IT": ['italia', 'italiano', 'italiana', 'italianos', 'italy', 'italian', 'roma', 'rome'],
+    "PT": ['portugal', 'portugues', 'portuguesa', 'portugueses', 'lisboa', 'lisbon'],
+    "CU": ['cuba', 'cubano', 'cubana', 'cubanos', 'cuban', 'havana'],
+    "CA": ['canada', 'canadense', 'canadenses', 'canadian', 'canadians', 'ottawa'],
+    "AU": ['australia', 'australiano', 'australiana', 'australianos', 'australian', 'canberra'],
+    "JP": ['japao', 'japones', 'japonesa', 'japoneses', 'japan', 'japanese', 'toquio', 'tokyo'],
+    "KR": ['coreia do sul', 'south korea', 'seul', 'seoul'],
+    "KP": ['coreia do norte', 'north korea', 'pyongyang'],
+    "IN": ['india', 'indiano', 'indiana', 'indianos', 'indian', 'nova delhi', 'new delhi'],
+    "MX": ['mexico', 'mexicano', 'mexicana', 'mexicanos', 'mexican'],
+    "CO": ['colombia', 'colombiano', 'colombiana', 'colombian', 'bogota'],
+    "CL": ['chile', 'chileno', 'chilena', 'chilenos', 'chilean'],
+    "PE": ['peru', 'peruano', 'peruana', 'peruanos', 'peruvian'],
+    "ZA": ['africa do sul', 'south africa', 'sul-africano', 'sul-africana', 'pretoria'],
+    "TR": ['turquia', 'turco', 'turca', 'turcos', 'turkey', 'turkish', 'ancara', 'ankara'],
+    "QA": ['catar', 'qatar', 'doha'],
+    "SA": ['arabia saudita', 'saudi arabia', 'riade', 'riyadh'],
+    "EG": ['egito', 'egipcio', 'egipcia', 'egypt', 'egyptian', 'cairo'],
+    "LB": ['libano', 'libanes', 'libanesa', 'lebanon', 'lebanese', 'beirute', 'beirut'],
+    "SY": ['siria', 'sirio', 'siria', 'sirios', 'syria', 'syrian', 'damasco', 'damascus'],
+    "AF": ['afeganistao', 'afegao', 'afega', 'afghanistan', 'afghan', 'cabul', 'kabul'],
+    "PK": ['paquistao', 'paquistanes', 'paquistaneses', 'pakistan', 'pakistani', 'islamabad'],
+    "TW": ['taiwan', 'taiwanes', 'taiwanesa', 'taiwanese', 'taipei'],
+    "UE": ['uniao europeia', 'european union', 'bruxelas', 'brussels'],
+    "OM": ['oriente medio', 'middle east'],
+    "AL": ['america latina', 'latin america', 'latino-americano', 'latino-americana'],
+    "AFR": ['africa', 'africano', 'africana', 'africanos', 'africa', 'african'],
+    "ASI": ['asia', 'asiatico', 'asiatica', 'asiaticos', 'asia', 'asian'],
+    "EUR": ['europa', 'europeu', 'europeia', 'europeus', 'europe', 'european'],
+}
+# Compila cada país uma vez: alternativas mais longas primeiro ("coreia do
+# sul" antes de qualquer termo curto), palavra inteira, plural simples.
+_PAIS_RE = {cod: re.compile(r"\b(?:" + "|".join(
+    re.escape(t) for t in sorted(termos, key=len, reverse=True)) + r")s?\b")
+    for cod, termos in PAISES.items()}
+
+def paises_de(titulo, resumo):
+    texto = normal(f"{titulo} {resumo}")
+    return [cod for cod, rx in _PAIS_RE.items() if rx.search(texto)]
+
 def aviso(nome, titulo, resumo):
     regra = AVISOS.get(nome, {})
     partes = [regra["sempre"]] if "sempre" in regra else []
@@ -276,6 +355,9 @@ def interpretar(fonte, xml, agora):
         tema = classificar(fonte, titulo, resumo, link)
         if not tema:
             continue
+        paises = paises_de(titulo, resumo)
+        if fonte["escopo"] == "brasil" and "BR" not in paises:
+            paises.insert(0, "BR")  # feed oficial brasileiro: é sobre o Brasil
         itens.append({
             "id": hashlib.sha1(link.encode()).hexdigest()[:14],
             "titulo": titulo, "resumo": resumo, "link": link,
@@ -283,19 +365,75 @@ def interpretar(fonte, xml, agora):
             "aviso": aviso(fonte["nome"], titulo, resumo),
             "data": min(data, agora).astimezone(timezone.utc).isoformat() if data else None,
             "fonte": fonte["nome"], "tipo": fonte["tipo"], "cor": fonte["cor"],
-            "lang": fonte["lang"], "tema": tema,
+            "lang": fonte["lang"], "tema": tema, "paises": paises,
             "categoria": categoria_de(titulo, resumo, [el.text or "" for el in no if local(el.tag) == "category"]),
         })
     itens.sort(key=lambda i: i["data"] or "", reverse=True)
     return itens[:fonte.get("limite", 25)]
 
-def baixar(url):
-    pedido = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; FrontlineRSS/1.0)"})
-    with urllib.request.urlopen(pedido, timeout=25) as r:
-        dados = r.read(5_000_000)
+def baixar(url, tentativas=TENTATIVAS):
+    """Baixa com timeout e uma nova tentativa em erro transitório
+    (timeout, rede, HTTP 5xx/429). HTTP 4xx não adianta repetir."""
+    ultimo = None
+    for tentativa in range(tentativas):
+        if tentativa:
+            time.sleep(1)
+        pedido = urllib.request.Request(url, headers={
+            "User-Agent": "Mozilla/5.0 (compatible; FrontlineRSS/1.0)",
+            "Accept": "application/rss+xml, application/atom+xml, application/xml, text/xml, */*"})
+        try:
+            with urllib.request.urlopen(pedido, timeout=TIMEOUT) as r:
+                dados = r.read(5_000_000)
+            break
+        except urllib.error.HTTPError as e:
+            ultimo = e
+            if e.code < 500 and e.code != 429:
+                raise
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
+            ultimo = e
+    else:
+        raise ultimo
     if dados[:2] == b"\x1f\x8b":  # alguns servidores mandam gzip sem avisar
         dados = gzip.decompress(dados)
     return dados
+
+def erro_resumido(e):
+    """Erro curto e legível para o status da fonte e o log do Actions."""
+    if isinstance(e, urllib.error.HTTPError):
+        return f"HTTP {e.code}"
+    if isinstance(e, ET.ParseError):
+        return "feed inválido (XML não parseou)"
+    if isinstance(e, (TimeoutError, ConnectionError)) or "timed out" in str(e).lower():
+        return "timeout"
+    if isinstance(e, urllib.error.URLError):
+        return f"erro de rede ({e.reason})"[:80]
+    return f"{type(e).__name__}: {e}"[:120]
+
+def canonicalizar(url):
+    """URL canônica para deduplicar: sem parâmetros de rastreio, fragmento
+    nem barra final; esquema/host em minúsculas."""
+    p = urlsplit((url or "").strip())
+    if p.scheme not in ("http", "https") or not p.netloc:
+        return (url or "").strip().lower()
+    rastreio = ("utm_", "fbclid", "gclid", "mc_cid", "mc_eid", "ref", "output")
+    query = urlencode([(k, v) for k, v in parse_qsl(p.query)
+                       if not k.lower().startswith(rastreio)])
+    caminho = p.path.rstrip("/") or "/"
+    return urlunsplit((p.scheme.lower(), p.netloc.lower(), caminho, query, ""))
+
+def deduplicar(itens):
+    """Remove duplicatas exatas: mesma URL canônica ou mesmo título na
+    mesma fonte. Cobertura do mesmo fato por fontes diferentes fica
+    (quem agrupa é o relacionar/front). Retorna (únicos, removidas)."""
+    vistos, unicos = set(), []
+    for i in itens:
+        chaves = (canonicalizar(i["link"]),
+                  i["fonte"] + "|" + re.sub(r"\W+", "", normal(i["titulo"])))
+        if any(c in vistos for c in chaves):
+            continue
+        vistos.update(chaves)
+        unicos.append(i)
+    return unicos, len(itens) - len(unicos)
 
 # Página de cada portal, de onde sai o ícone oficial usado na "conta".
 SITES = {
@@ -346,43 +484,81 @@ def icone(site):
     return web(urljoin(site, html.unescape(href)))
 
 def coletar(fonte, agora):
-    erro = "sem notícias recentes"
-    juntos = []
+    """Coleta uma fonte. Nunca levanta: falha vira (estado, erro) no status.
+    Retorna (itens, erro, estado, duracao_ms)."""
+    inicio = time.monotonic()
+    erro, juntos, respondeu = None, [], False
     for url in fonte["urls"]:
         try:
             itens = interpretar(fonte, baixar(url), agora)
+            respondeu = True
             juntos += itens
             if itens and not fonte.get("juntar"):
                 break  # endereços alternativos: basta o primeiro que responder
         except Exception as e:  # uma fonte fora do ar não derruba as outras
-            erro = f"{type(e).__name__}: {e}"[:120]
+            erro = erro_resumido(e)
     juntos.sort(key=lambda i: i["data"] or "", reverse=True)
-    return juntos[:fonte.get("limite", 25)], None if juntos else erro
+    juntos, _ = deduplicar(juntos)
+    juntos = juntos[:fonte.get("limite", 25)]
+    duracao = round((time.monotonic() - inicio) * 1000)
+    if juntos:
+        return juntos, None, "ok", duracao
+    if respondeu:  # feed respondeu, mas nada passou nos filtros/janela
+        return [], None, "sem-noticias", duracao
+    return [], erro or "sem resposta", "erro", duracao
 
-def main(destino="site/noticias.json"):
-    agora = datetime.now(timezone.utc)
-    todos, vistos, status = [], set(), []
+def status_anterior(destino):
+    """Status da coleta anterior (se o arquivo existir), para preservar
+    'última coleta ok' de fontes que falharem agora."""
+    try:
+        with open(destino, encoding="utf-8") as f:
+            return {s["nome"]: s for s in json.load(f).get("fontes", [])}
+    except Exception:
+        return {}
+
+def main(destino="site/noticias.json", fontes=FONTES, agora=None):
+    agora = agora or datetime.now(timezone.utc)
+    gerado = agora.astimezone(timezone.utc).isoformat()
+    anterior = status_anterior(destino)
+    todos, status = [], []
     with cf.ThreadPoolExecutor(6) as pool:
-        icones = dict(zip(SITES, pool.map(icone, SITES.values())))
-        for fonte, (itens, erro) in zip(FONTES, pool.map(lambda f: coletar(f, agora), FONTES)):
-            status.append({"nome": fonte["nome"], "tipo": fonte["tipo"], "lang": fonte["lang"], "escopo": fonte["escopo"],
-                           "quantidade": len(itens), "erro": erro,
-                           "icone": icones.get(fonte["nome"], ""), "cor": fonte["cor"]})
-            print(f"{fonte['nome']}: {len(itens)}" + (f"  ({erro})" if erro else ""))
-            for i in itens:
-                i["icone"] = icones.get(fonte["nome"], "")
-                chave = re.sub(r"\W+", "", normal(i["titulo"]))
-                if i["id"] in vistos or chave in vistos:
-                    continue
-                vistos.update((i["id"], chave))
-                todos.append(i)
-    if not todos:
-        raise SystemExit("Nenhuma fonte respondeu; a versão publicada anterior foi mantida.")
+        nomes = [f["nome"] for f in fontes if f["nome"] in SITES]
+        icones = dict(zip(nomes, pool.map(icone, [SITES[n] for n in nomes])))
+        resultados = list(pool.map(lambda f: coletar(f, agora), fontes))
+    for fonte, (itens, erro, estado, duracao) in zip(fontes, resultados):
+        ultima_ok = gerado if estado == "ok" else anterior.get(fonte["nome"], {}).get("ultima_coleta_ok")
+        status.append({"nome": fonte["nome"], "tipo": fonte["tipo"], "lang": fonte["lang"],
+                       "escopo": fonte["escopo"], "quantidade": len(itens), "erro": erro,
+                       "estado": estado, "ultima_coleta_ok": ultima_ok, "duracao_ms": duracao,
+                       "icone": icones.get(fonte["nome"], ""), "cor": fonte["cor"]})
+        marca = {"ok": "ok", "sem-noticias": "sem notícias recentes", "erro": f"ERRO: {erro}"}[estado]
+        print(f"[{marca}] {fonte['nome']}: {len(itens)} matérias ({duracao} ms)", flush=True)
+        for i in itens:
+            i["icone"] = icones.get(fonte["nome"], "")
+        todos += itens
+    todos, removidas = deduplicar(todos)
+    fontes_ok = sum(1 for s in status if s["estado"] == "ok")
+    print(f"Resumo: {fontes_ok}/{len(fontes)} fontes ok, {len(todos)} matérias, "
+          f"{removidas} duplicatas removidas, gerado em {gerado}", flush=True)
+    # Proteção anti-publicação-vazia: abaixo do limiar, falha sem tocar no
+    # arquivo anterior (no Actions, o deploy nem acontece e o site mantém
+    # a última versão boa; localmente, o noticias.json antigo fica).
+    if fontes_ok < MIN_FONTES_OK or len(todos) < MIN_MATERIAS:
+        raise SystemExit(
+            f"ERRO: coleta fraca demais ({fontes_ok}/{len(fontes)} fontes ok, {len(todos)} matérias; "
+            f"mínimo {MIN_FONTES_OK} fontes e {MIN_MATERIAS} matérias). "
+            "Nada foi sobrescrito; a versão anterior foi mantida.")
     todos.sort(key=lambda i: i["data"] or "", reverse=True)
     relacionar(todos)
-    with open(destino, "w", encoding="utf-8") as f:
-        json.dump({"atualizado": agora.isoformat(), "fontes": status, "itens": todos}, f, ensure_ascii=False)
-    print(f"Total: {len(todos)}")
+    dados = {"schema_version": SCHEMA_VERSION, "generated_at": gerado,
+             "atualizado": gerado,  # compatibilidade com front antigo em cache
+             "fontes": status, "itens": todos}
+    temporario = destino + ".tmp"
+    with open(temporario, "w", encoding="utf-8") as f:
+        json.dump(dados, f, ensure_ascii=False)
+    os.replace(temporario, destino)  # troca atômica: nunca arquivo pela metade
+    print(f"Gravado {destino} (schema v{SCHEMA_VERSION})", flush=True)
+    return dados
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1] if len(sys.argv) > 1 else "site/noticias.json")
