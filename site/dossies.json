@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "nota": "Camada editorial do FRONTLINE, separada do feed (noticias.json). Editar via PR, como código. selo: 'revisado' = contexto assistido por IA e revisado por humano; 'em-revisao' = assistido por IA, aguardando revisão humana. Dossiê e contexto geopolítico sensível nunca vão ao ar como 100% IA.",
+  "nota": "Camada editorial do FRONTLINE, separada do feed (noticias.json). Editar via PR, como código. selo: 'revisado' = contexto assistido por IA e revisado por humano; 'em-revisao' = assistido por IA, aguardando revisão humana. Dossiê e contexto geopolítico sensível nunca vão ao ar como 100% IA. Associação notícia↔dossiê exige termo central (palavras_chave) + termo de contexto da crise (contexto_chave). Fontes são {texto, url} clicáveis para o leitor conferir.",
   "dossies": [
     {
       "slug": "eua-cuba",
       "titulo": "EUA × Cuba: o ataque de dezembro de 2026",
       "resumo_curto": "Bombardeio americano em Havana, condenação internacional e risco de espiral no Caribe.",
       "selo": "revisado",
-      "atualizado_em": "2026-12-28T13:00:00-03:00",
+      "atualizado_em": "2026-12-28T17:40:00-03:00",
       "paises": [
         "US",
         "CU"
@@ -18,18 +18,20 @@
         "guantanamo",
         "diaz-canel"
       ],
-      "resumo": "Na madrugada de segunda-feira, 28 de dezembro de 2026, os Estados Unidos bombardearam instalações militares em Havana. O presidente Donald Trump anunciou a operação dizendo que destruiu um programa cubano de drones e mísseis que ameaçaria a segurança americana, e ameaçou um ataque maior se Cuba reagir. O governo cubano confirmou os ataques, chamou a ação de agressão e violação do direito internacional, e afirmou que responderá a novas agressões em legítima defesa. A maioria dos governos que se manifestaram — incluindo Brasil, México, França, China, Rússia e Irã — condenou a operação; Argentina e Colômbia apoiaram Washington. O episódio é o ponto mais grave em décadas de uma hostilidade que dura desde 1959, e o risco imediato é uma espiral de retaliação no Caribe.",
+      "resumo": "Na madrugada de segunda-feira, 28 de dezembro de 2026, os Estados Unidos bombardearam instalações militares em Havana. O presidente Donald Trump anunciou a operação dizendo que destruiu um programa cubano de drones e mísseis que ameaçaria a segurança americana, e ameaçou um ataque maior se Cuba reagir. Horas depois, em entrevista ao Wall Street Journal, Trump disse que novos ataques não são esperados (“we are not looking for that”), condicionando uma mudança de postura a uma retaliação cubana; em coletiva no mesmo dia, chamou o bombardeio de “phase one” (fase um) do esforço americano para forçar mudanças em Cuba. O governo cubano confirmou os ataques, chamou a ação de agressão e violação do direito internacional, rompeu relações diplomáticas com Washington e afirmou que responderá a novas agressões em legítima defesa. O secretário-geral da ONU, António Guterres, condenou o ataque como violação do direito internacional e da Carta da ONU e pediu contenção e diálogo; Rússia, China e Cuba pediram reunião de emergência do Conselho de Segurança. A maioria dos governos que se manifestaram — incluindo Brasil, México, França, China, Rússia e Irã — condenou a operação; Argentina e Colômbia apoiaram Washington. O episódio é o ponto mais grave em décadas de uma hostilidade que dura desde 1959, e o risco imediato é uma espiral de retaliação no Caribe.",
       "por_que_importa": "É o primeiro ataque direto dos EUA ao território cubano nesta escala em gerações, acontece a ~150 km da Flórida, testa os limites do direito internacional sobre uso da força e pode arrastar aliados dos dois lados — inclusive o Brasil, que já se posicionou oficialmente contra a operação.",
       "confirmado": [
         "Houve bombardeio americano a alvos militares em Havana na madrugada de 28/12. Trump anunciou; Cuba confirmou.",
-        "Washington ameaça ampliar a ofensiva se houver reação cubana.",
-        "Havana suspendeu relações diplomáticas e deu prazo para diplomatas americanos deixarem a ilha (segundo a CNN)."
+        "Trump ameaçou ampliar a ofensiva se houver reação cubana, mas disse ao Wall Street Journal que novos ataques não são esperados (“we are not looking for that”) se Cuba não retaliar; em coletiva, chamou o ataque de “phase one”.",
+        "Havana rompeu/suspendeu relações diplomáticas com Washington e deu prazo para diplomatas americanos deixarem a ilha.",
+        "O secretário-geral da ONU, António Guterres, condenou o ataque como violação do direito internacional e da Carta da ONU e pediu contenção, desescalada e diálogo.",
+        "Rússia, China e Cuba pediram reunião de emergência do Conselho de Segurança da ONU; Cuba também pediu reunião da Assembleia Geral. Na última checagem, sem data confirmada."
       ],
       "alegado": [
         "Que os alvos faziam parte de um programa de drones/mísseis capaz de ameaçar os EUA. Trump afirmou; nenhuma evidência foi apresentada publicamente nas primeiras horas, e autoridades brasileiras questionaram a plausibilidade da ameaça.",
         "A extensão exata dos danos: Washington fala em instalação militar e estaleiro naval no porto de Havana destruídos; relatos falam em armazéns de drones aéreos e subaquáticos. O governo cubano disse que o ataque foi localizado e deixou uma pessoa ferida."
       ],
-      "incerto": "Se haverá novos ataques, se Cuba retaliará, e se o Conselho de Segurança da ONU será acionado (o Brasil ainda avaliava).",
+      "incerto": "Se haverá novos ataques — e o que “phase one” significa na prática —, se Cuba retaliará, quando o Conselho de Segurança se reúne e com que resultado (um veto americano é esperado se houver resolução condenatória).",
       "linha_do_tempo": [
         [
           "1898–1958",
@@ -78,12 +80,16 @@
         [
           "28/12/2026, madrugada",
           "Bombardeio a Havana. Trump anuncia sucesso e ameaça mais; Cuba condena e promete legítima defesa; Brasil, México, França, China, Rússia, Irã e outros condenam; Argentina e Colômbia apoiam Washington."
+        ],
+        [
+          "28/12/2026, tarde",
+          "Trump diz ao Wall Street Journal que novos ataques não são esperados se Cuba não retaliar e chama o bombardeio de “phase one” em coletiva. Guterres (ONU) condena o ataque como violação do direito internacional; Rússia, China e Cuba pedem reunião de emergência do Conselho de Segurança."
         ]
       ],
       "atores": [
         [
           "Estados Unidos (governo Trump)",
-          "Diz buscar neutralizar uma ameaça de drones/mísseis e impedir que Cuba tenha capacidade ofensiva perto da Flórida. Críticos, inclusive dentro dos EUA, questionam a base legal e a evidência da ameaça. O secretário de Estado Marco Rubio, cubano-americano, é historicamente defensor de pressão máxima sobre Havana."
+          "Diz buscar neutralizar uma ameaça de drones/mísseis e impedir que Cuba tenha capacidade ofensiva perto da Flórida. Trump ameaçou ataque maior em caso de retaliação, mas afirmou ao Wall Street Journal que novos ataques não são esperados e chamou o bombardeio de “phase one” do esforço para forçar mudanças em Cuba — o que sugere pressão contínua, não necessariamente novos bombardeios imediatos. Críticos, inclusive dentro dos EUA, questionam a base legal e a evidência da ameaça. O secretário de Estado Marco Rubio, cubano-americano, é historicamente defensor de pressão máxima sobre Havana."
         ],
         [
           "Cuba (governo Díaz-Canel)",
@@ -107,13 +113,13 @@
         ],
         [
           "ONU",
-          "Até o início da tarde de 28/12, sem posição formal do secretário-geral ou do Conselho de Segurança nos relatos reunidos."
+          "O secretário-geral António Guterres condenou o ataque como violação do direito internacional e da Carta da ONU, pediu contenção máxima, desescalada e diálogo entre Havana e Washington. Rússia, China e Cuba pediram reunião de emergência do Conselho de Segurança (Cuba também da Assembleia Geral); na última checagem, sem data confirmada. Uma resolução condenatória esbarraria no veto americano."
         ]
       ],
       "observar": [
-        "Novos ataques americanos ou retaliação cubana (o gatilho da espiral).",
+        "Novos ataques americanos ou retaliação cubana (o gatilho da espiral) — e sinais do que seria a “phase two”.",
         "Evidências públicas sobre o alegado programa de drones/mísseis.",
-        "Conselho de Segurança da ONU: quem aciona, e o veto americano esperado se houver resolução condenatória.",
+        "Reunião de emergência do Conselho de Segurança da ONU: data, discursos e o veto americano esperado se houver resolução condenatória.",
         "Movimentos navais/aéreos americanos e cubanos no Caribe.",
         "Efeito humanitário: energia, combustível, alimentos e hospitais em Cuba, já em crise.",
         "Reação de países latino-americanos ainda silenciosos."
@@ -121,11 +127,11 @@
       "cenarios": [
         [
           "Contenção",
-          "Ataque único, troca de notas duras, diplomacia e ONU absorvem a crise. É o cenário que a maioria dos governos está tentando produzir ao pedir cessação imediata."
+          "Ataque único, troca de notas duras, diplomacia e ONU absorvem a crise. A fala de Trump ao Wall Street Journal — novos ataques não esperados sem retaliação cubana — aponta nessa direção, e é o cenário que a maioria dos governos está tentando produzir ao pedir cessação imediata."
         ],
         [
           "Pressão prolongada",
-          "Sem novos bombardeios, mas com bloqueio de combustível e sanções apertando até forçar negociação ou colapso econômico cubano."
+          "Sem novos bombardeios, mas com bloqueio de combustível e sanções apertando até forçar negociação ou colapso econômico cubano. A expressão “phase one” sugere que Washington enxerga etapas seguintes de pressão, mesmo sem novos ataques imediatos."
         ],
         [
           "Escalada",
@@ -155,14 +161,84 @@
         ]
       ],
       "fontes": [
-        "BBC News Brasil — repercussão e nota do Itamaraty (28/12/2026).",
-        "Reuters — condenação brasileira e reunião de Lula (28/12/2026).",
-        "UOL — anúncio de Trump, confirmação cubana e reunião de emergência.",
-        "CNN — o que se sabe dos ataques e reações internacionais.",
-        "The Guardian (via republicação) — mapa de reações dos governos.",
-        "Relatos de dezembro sobre concentração militar americana perto de Cuba (imprensa americana e brasileira, 11–27/12/2026)."
+        {
+          "texto": "BBC News Brasil — governo Lula condena o ataque e fala em violação do direito internacional (28/12/2026).",
+          "url": "https://www.bbc.com/portuguese/articles/cqx22m7ne741o"
+        },
+        {
+          "texto": "Reuters — Brasil condena o ataque “nos mais veementes termos” e Lula se reúne com futuro chanceler e Amorim (28/12/2026).",
+          "url": "https://www.reuters.com/pt/brasil/56TBVAPA6VOZJP7DVISKWY34YU-2026-12-28/"
+        },
+        {
+          "texto": "UOL — anúncio de Trump, confirmação cubana e reunião de emergência em Brasília (28/12/2026).",
+          "url": "https://noticias.uol.com.br/politica/ultimas-noticias/2026/12/28/lula-ataque-cuba.ghtm"
+        },
+        {
+          "texto": "CNN — o que se sabe dos ataques e das reações internacionais (28/12/2026).",
+          "url": "https://www.cnn.com/2026/12/28/politics/us-strike-cuba-trump-hnk"
+        },
+        {
+          "texto": "The Guardian — Díaz-Canel acusa os EUA de ataque injustificado e líderes mundiais condenam a operação (28/12/2026).",
+          "url": "https://www.theguardian.com/world/2026/dec/28/cuba-president-miguel-diaz-canel-accuses-us-unjustified-attack-world-leaders-condemn-strike"
+        },
+        {
+          "texto": "Nexo Jornal — como os EUA aumentaram a pressão militar sobre Cuba antes do ataque (24/12/2026).",
+          "url": "https://www.nexojornal.com.br/expresso/2026/12/24/trump-eua-pressao-militar-invasao-cuba"
+        },
+        {
+          "texto": "Wall Street Journal — Trump diz que novos ataques não são esperados (“not looking for that”) (28/12/2026).",
+          "url": "https://www.wsj.com/livecoverage/us-cuba-conflict-latest-news/card/trump-says-u-s-not-looking-to-strike-cuba-again-7yiaRY9aZzWHl0dDH1KH"
+        },
+        {
+          "texto": "Reuters — chefe da ONU condena os ataques e pede redução das tensões (28/12/2026).",
+          "url": "https://www.reuters.com/pt/mundo/VGJKYS7SPRJXDMX3JOR7XE7ZVY-2026-12-28/"
+        },
+        {
+          "texto": "O Correio de Hoje — Rússia e China pedem reunião de emergência do Conselho de Segurança da ONU (28/12/2026).",
+          "url": "https://ocorreiodehoje.com.br/russia-china-conselho-seguranca-onu-cuba/"
+        }
       ],
-      "nota_metodo": "Montado a partir de relatos de imprensa das primeiras horas. Números de vítimas, alvos exatos e a existência do programa de drones/mísseis seguem sem confirmação independente e devem ser atualizados conforme surgirem fontes primárias. Correções serão registradas aqui, não apagadas."
+      "nota_metodo": "Montado a partir de relatos de imprensa das primeiras horas e atualizado em 28/12/2026 (tarde) com a entrevista de Trump ao Wall Street Journal, a condenação de Guterres (ONU) e o pedido de reunião de emergência do Conselho de Segurança. Números de vítimas, alvos exatos e a existência do programa de drones/mísseis seguem sem confirmação independente e devem ser atualizados conforme surgirem fontes primárias. Correções e atualizações serão registradas aqui, não apagadas.",
+      "contexto_chave": [
+        "ataque",
+        "ataques",
+        "bombardeio",
+        "bombardearam",
+        "trump",
+        "drones",
+        "misseis",
+        "embargo",
+        "bloqueio",
+        "eua",
+        "estados unidos",
+        "militar",
+        "militares",
+        "military",
+        "retaliacao",
+        "invasao",
+        "sancoes",
+        "strike",
+        "strikes",
+        "attack",
+        "explosoes",
+        "escalada",
+        "escalate",
+        "tensions",
+        "tensoes",
+        "mediate",
+        "mediacao",
+        "peace",
+        "sovereignty",
+        "intervention",
+        "hostility",
+        "siege",
+        "threats",
+        "aggression",
+        "condena",
+        "condenam",
+        "rompe",
+        "rompimento"
+      ]
     },
     {
       "slug": "russia-ucrania",
@@ -296,11 +372,46 @@
         ]
       ],
       "fontes": [
-        "Reuters e AP/CNN — trégua de Natal, monitoramento e bombardeio prévio (23–24/12/2026).",
-        "Euronews e g1 — pedido de prorrogação e recusa de Moscou (24–25/12/2026).",
-        "Declarações dos ministérios da Defesa russo e ucraniano e de Zelensky (24/12/2026), tratadas como alegações de cada lado."
+        {
+          "texto": "Euronews (via republicação) — Ucrânia e aliados pedem que a Rússia prolongue a trégua de Natal até janeiro (24/12/2026).",
+          "url": "https://news-dev.echoharbor.tech/articles/ucrania-e-aliados-pedem-a-russia-que-prolongue-tregua-de-natal-ate-janeiro"
+        },
+        {
+          "texto": "g1 (via republicação) — trégua de Natal chega ao fim com acusações mútuas e recusa de Moscou em prorrogar (25–26/12/2026).",
+          "url": "https://blinknews.org/pt/news/tregua-de-natal-entre-ucrania-e-russia-acaba-periodo-teve-acusacoes-de-ataques"
+        },
+        {
+          "texto": "Deutsche Welle (via republicação) — Ucrânia e Rússia denunciam violações antes do fim da trégua; declarações dos dois lados tratadas como alegações (25/12/2026).",
+          "url": "https://europa-brasil.com/noticias/2026/12/25/ucrania-e-russia-denunciam-violacoes-antes-do-fim-da-tregua-de-natal"
+        }
       ],
-      "nota_metodo": "Contagens de violações e de vítimas vêm das partes e de relatos de imprensa, sem verificação independente neste piloto. Correções serão registradas aqui, não apagadas."
+      "nota_metodo": "Contagens de violações e de vítimas vêm das partes e de relatos de imprensa, sem verificação independente neste piloto. Correções serão registradas aqui, não apagadas.",
+      "contexto_chave": [
+        "guerra",
+        "tregua",
+        "cessar-fogo",
+        "bombardeio",
+        "ataque",
+        "ataques",
+        "misseis",
+        "drones",
+        "negociacao",
+        "negociacoes",
+        "paz",
+        "otan",
+        "invasao",
+        "front",
+        "prisioneiros",
+        "territorio",
+        "russia",
+        "russo",
+        "russa",
+        "moscou",
+        "putin",
+        "war",
+        "ceasefire",
+        "truce"
+      ]
     },
     {
       "slug": "china-taiwan",
@@ -426,12 +537,55 @@
         ]
       ],
       "fontes": [
-        "Ministério da Defesa e Guarda Costeira de Taiwan — surtidas, navios e operação de 23–26/12/2026.",
-        "Xinhua / Ministério dos Transportes da China — versão oficial da operação e das 205 inspeções.",
-        "Análises de imprensa e institutos de defesa de Taiwan sobre a mudança para embarcações civis em 2026.",
-        "Relatos sobre o pacote americano de armas e a lei PORCUPINE (dez/2026)."
+        {
+          "texto": "Ministério da Defesa de Taiwan — boletim diário de atividades do PLA ao redor da ilha, 26–27/12/2026 (nenhuma aeronave; 5 navios de guerra e 3 oficiais).",
+          "url": "https://www.mnd.gov.tw/EN/News/PLAAct/88579"
+        },
+        {
+          "texto": "Xinhua / Ministério dos Transportes da China (via China Military) — versão oficial do fim da operação de fiscalização a leste de Taiwan e das 205 embarcações inspecionadas (26/12/2026).",
+          "url": "http://eng.chinamil.com.cn/2025xb/H_251454/L_251456/16508016.html"
+        },
+        {
+          "texto": "Análise do INDSR (instituto ligado à Defesa de Taiwan), via Taiwan Defence — embarcações oficiais chinesas mais que triplicaram em 2026 (dez/2026).",
+          "url": "https://taiwandefence.com/article/chinese-official-vessel-patrols-around-taiwan-surge-more-than-threefold-defense-think-tank-finds"
+        },
+        {
+          "texto": "Pentagon Defence — lei PORCUPINE aprovada na Câmara dos EUA e o pacote de armas de ~US$ 14 bilhões pendente (18/12/2026).",
+          "url": "https://pentagondefence.com/porcupine-act-what-the-house-vote-means-for-taiwan-arms/"
+        }
       ],
-      "nota_metodo": "Números de surtidas e navios são os divulgados por Taipei; intenções atribuídas a Pequim são interpretação de analistas, rotulada como tal. Correções serão registradas aqui, não apagadas."
+      "nota_metodo": "Números de surtidas e navios são os divulgados por Taipei; intenções atribuídas a Pequim são interpretação de analistas, rotulada como tal. Correções serão registradas aqui, não apagadas.",
+      "contexto_chave": [
+        "china",
+        "chines",
+        "chinesa",
+        "chineses",
+        "chinese",
+        "estreito",
+        "militar",
+        "military",
+        "guarda costeira",
+        "coast guard",
+        "bloqueio",
+        "blockade",
+        "invasao",
+        "invasion",
+        "armas",
+        "arms",
+        "exercicio",
+        "pla",
+        "pequim",
+        "beijing",
+        "zona cinzenta",
+        "grey zone",
+        "gray zone",
+        "fiscalizacao",
+        "navios",
+        "ships",
+        "surtidas",
+        "attack",
+        "defend"
+      ]
     }
   ]
 }

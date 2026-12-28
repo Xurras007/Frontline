@@ -71,6 +71,21 @@ class TestInterpretar(unittest.TestCase):
     def test_esporte_fica_fora(self):
         self.assertEqual(coletar.interpretar(FONTE, fixture("rss_esporte.xml"), AGORA), [])
 
+    def test_trecho_do_veiculo_limitado_a_300(self):
+        # trecho curto (~300 caracteres), corte em palavra inteira
+        longo = ("palavra " * 200).strip()
+        xml = f"""<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel><item>
+<title>China e Brasil fecham acordo</title>
+<link>https://exemplo.com/longo</link>
+<description>{longo}</description>
+<pubDate>Mon, 28 Dec 2026 13:00:00 -0300</pubDate>
+</item></channel></rss>""".encode("utf-8")
+        itens = coletar.interpretar(FONTE, xml, AGORA)
+        self.assertEqual(len(itens), 1)
+        self.assertLessEqual(len(itens[0]["resumo"]), 301)  # 300 + reticências
+        self.assertTrue(itens[0]["resumo"].endswith("…"))
+
     def test_item_antigo_fica_fora(self):
         velho = fixture("rss_normal.xml").replace(b"28 Dec 2026", b"01 Dec 2026")
         self.assertEqual(coletar.interpretar(FONTE, velho, AGORA), [])

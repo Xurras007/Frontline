@@ -65,6 +65,7 @@ vm.createContext(contexto);
 
 const fonte = fs.readFileSync(path.join(raiz, "site/app.js"), "utf8")
   + "\n;globalThis.__t = { post, leituraHtml, dossieHtml, dossieDaNoticia, seloHtml,"
+  + " fonteHtml, fontesHtml,"
   + " desenhar, setVista: v => { vista = v; }, setAba: a => { aba = a; } };";
 vm.runInContext(fonte, contexto);
 
@@ -73,9 +74,27 @@ vm.runInContext(fonte, contexto);
   const t = contexto.__t;
   const feed = () => elementos.get("#feed").innerHTML;
 
-  // associação notícia <-> dossiê por palavra-chave
+  // associação notícia <-> dossiê: termo central + contexto da crise
   assert.strictEqual(t.dossieDaNoticia(itemCuba).slug, "eua-cuba");
   assert.strictEqual(t.dossieDaNoticia(itemSemContexto), null);
+  // "Cuba" genérico, sem contexto da crise, NÃO liga ao dossiê do ataque
+  const itemCubaGenerico = { ...itemCuba, id: "gen1",
+    titulo: "Cuba inaugura centro social em Holguín",
+    resumo: "Autoridades locais participaram da cerimônia de abertura." };
+  assert.strictEqual(t.dossieDaNoticia(itemCubaGenerico), null,
+    "notícia genérica sobre Cuba não pode ligar ao dossiê");
+  assert.ok(!t.post(itemCubaGenerico, []).includes("Parte do dossiê"));
+
+  // fontes dos dossiês: texto + link externo seguro, conferível
+  for (const d of dossiesJson.dossies) {
+    const html = t.fontesHtml(d.fontes);
+    assert.ok(html.includes('target="_blank" rel="noopener noreferrer"'), d.slug);
+    assert.ok(/href="https?:\/\//.test(html), `${d.slug}: fonte sem link`);
+  }
+  assert.ok(t.fonteHtml({ texto: "X", url: "javascript:alert(1)" }).includes("X"));
+  assert.ok(!t.fonteHtml({ texto: "X", url: "javascript:alert(1)" }).includes("href"),
+    "url javascript: não pode virar link de fonte");
+  assert.strictEqual(t.fonteHtml("texto puro <b>"), "texto puro &lt;b&gt;");
 
   // cartão: abre leitura interna, mantém link da fonte, mostra chip do dossiê
   const cartao = t.post(itemCuba, [itemCobertura]);
@@ -107,12 +126,18 @@ vm.runInContext(fonte, contexto);
     assert.ok(t.dossieHtml(d).includes("selo-revisado"), d.slug);
   }
 
-  // página do dossiê completa
+  // página do dossiê completa (EUA-Cuba atualizado em 28/12 à tarde)
   const pagina = t.dossieHtml(dossiesJson.dossies[0]);
   for (const trecho of ["DOSSIÊ", "Resumo executivo", "Como chegamos aqui",
                         "Atores e interesses", "Cenários possíveis", "Glossário rápido",
-                        "Fontes consultadas", "No feed agora"])
+                        "Fontes consultadas", "No feed agora",
+                        "Wall Street Journal", "Guterres", "Conselho de Segurança",
+                        'href="https://www.bbc.com/portuguese/articles/cqx22m7ne741o"'])
     assert.ok(pagina.includes(trecho), `dossiê deveria conter: ${trecho}`);
+  // fontes do contexto na leitura também são links
+  assert.ok(leitura.includes("Fontes do contexto:"));
+  assert.ok(/Fontes do contexto: <a href="https:\/\//.test(leitura),
+    "fontes do contexto deveriam ser clicáveis na leitura");
 
   // aba Dossiês lista os 3 pilotos
   t.setVista(null); t.setAba("dossies"); t.desenhar();
