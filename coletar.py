@@ -20,6 +20,7 @@ FONTES = [
         "https://rss.dw.com/rdf/rss-br-all"]},
     {"nome": "Câmara dos Deputados", "lang": "pt", "tipo": "fonte oficial", "escopo": "brasil", "cor": "#1d6b45", "urls": [
         "https://www.camara.leg.br/noticias/rss/dinamico/POLITICA",
+        "https://www.camara.leg.br/noticias/rss/ultimas-noticias",
         "http://www2.camara.gov.br/agencia-app/agenciaCamaraRSS/POLITICA"]},
     {"nome": "Senado Notícias", "lang": "pt", "tipo": "fonte oficial", "escopo": "brasil", "cor": "#1f4e8c", "urls": [
         "https://www12.senado.leg.br/noticias/feed/todasnoticias/RSS",
