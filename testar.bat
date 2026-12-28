@@ -4,7 +4,15 @@ set PY=py
 where py >nul 2>nul || set PY=python
 %PY% --version >nul 2>nul || (echo Instale o Python em python.org, marcando "Add Python to PATH". & pause & exit /b)
 echo Coletando noticias, aguarde...
-%PY% coletar.py || (echo Falhou. Tire um print desta janela. & pause & exit /b)
+%PY% coletar.py
+if errorlevel 1 (
+  if exist site\noticias.json (
+    echo.
+    echo A coleta falhou ou veio fraca demais; usando as noticias da coleta anterior.
+  ) else (
+    echo Falhou e nao ha coleta anterior. Tire um print desta janela. & pause & exit /b
+  )
+)
 echo.
 echo Deixe esta janela aberta enquanto usa o app.
 start "" http://localhost:8000

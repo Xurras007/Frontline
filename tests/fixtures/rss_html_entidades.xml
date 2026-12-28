@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel><title>Fonte Teste</title>
+<item>
+  <title>&lt;script&gt;alert(1)&lt;/script&gt; Governo anuncia &amp;quot;pacote&amp;quot; econômico</title>
+  <link>https://exemplo.com/html</link>
+  <description>&lt;p&gt;Resumo com &lt;b&gt;HTML&lt;/b&gt; e entidades &amp;amp; acentos: ação, coração.&lt;/p&gt;&lt;script&gt;alert(2)&lt;/script&gt;</description>
+  <pubDate>2026-12-28T11:00:00-03:00</pubDate>
+</item>
+</channel></rss>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom"><title>Fonte Atom</title>
+<entry>
+  <title>Ukraine and Russia agree ceasefire talks</title>
+  <link rel="alternate" href="https://exemplo.com/atom-1"/>
+  <summary>Kyiv and Moscow confirmed talks about the war in Ukraine.</summary>
+  <published>2026-12-28T12:00:00Z</published>
+  <category term="World"/>
+</entry>
+</feed>
