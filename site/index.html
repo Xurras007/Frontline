@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>FRONTLINE</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>FRONTLINE</h1>
+  <button id="atualizar" aria-label="Atualizar">↻</button>
+</header>
+<main>
+  <div id="stories"></div>
+  <div id="filtros"></div>
+  <p id="aviso" role="status">Carregando…</p>
+  <div id="feed"></div>
+  <button id="mais" hidden>Ver mais</button>
+</main>
+<nav>
+  <button data-aba="inicio" class="on">⌂<span>Feed</span></button>
+  <button data-aba="salvos">🔖<span>Salvos</span></button>
+  <button data-aba="fontes">ⓘ<span>Fontes</span></button>
+</nav>
+<script src="app.js"></script>
+</body>
+</html>
