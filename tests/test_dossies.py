@@ -9,6 +9,7 @@ Regras editoriais verificadas:
 import json
 import pathlib
 import unicodedata
+import urllib.parse
 import unittest
 
 CAMINHO = pathlib.Path(__file__).resolve().parent.parent / "site" / "dossies.json"
@@ -65,6 +66,29 @@ class TestDossies(unittest.TestCase):
                 url = fonte.get("url", "")
                 self.assertTrue(url.startswith(("https://", "http://")),
                                 f"{d['slug']}: url inválida {url!r}")
+
+    # Domínios de veículos/órgãos reconhecíveis. Fonte de dossiê com selo
+    # de revisado não pode apontar para republicação em domínio estranho
+    # (ex.: servidor de desenvolvimento): o leitor tem que reconhecer
+    # quem publicou. Para usar um domínio novo, adicione aqui de propósito,
+    # depois de conferir que é o veículo/órgão original.
+    DOMINIOS_FONTES = {
+        "bbc.com", "reuters.com", "noticias.uol.com.br", "cnn.com",
+        "theguardian.com", "nexojornal.com.br", "wsj.com",
+        "mnd.gov.tw", "peoplesdaily.pdnews.cn", "thefinn.fi", "fapa.org",
+        "pt.euronews.com", "euronews.com", "g1.globo.com", "dw.com",
+        "focustaiwan.tw", "agenciabrasil.ebc.com.br",
+    }
+
+    def test_fontes_em_dominios_reconheciveis(self):
+        for d in self.dossies:
+            for fonte in d["fontes"]:
+                host = urllib.parse.urlparse(fonte["url"]).hostname or ""
+                ok = any(host == dom or host.endswith("." + dom)
+                         for dom in self.DOMINIOS_FONTES)
+                self.assertTrue(ok, f"{d['slug']}: domínio não reconhecido "
+                                    f"{host!r} em {fonte['url']!r} — use o "
+                                    f"veículo original ou revise a lista")
 
     def test_pares_bem_formados(self):
         for d in self.dossies:

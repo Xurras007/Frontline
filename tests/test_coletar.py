@@ -86,6 +86,24 @@ class TestInterpretar(unittest.TestCase):
         self.assertLessEqual(len(itens[0]["resumo"]), 301)  # 300 + reticências
         self.assertTrue(itens[0]["resumo"].endswith("…"))
 
+    def test_classifica_antes_de_cortar_o_trecho(self):
+        # termo decisivo (China) só depois dos 300 caracteres: a notícia
+        # continua no feed e marcada, mas o trecho exibido segue ~300
+        longo = ("palavra " * 60).strip() + " China fecha acordo comercial"
+        xml = f"""<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel><item>
+<title>Acordo comercial é fechado</title>
+<link>https://exemplo.com/classifica-antes</link>
+<description>{longo}</description>
+<pubDate>Mon, 28 Dec 2026 13:00:00 -0300</pubDate>
+</item></channel></rss>""".encode("utf-8")
+        itens = coletar.interpretar(FONTE, xml, AGORA)
+        self.assertEqual(len(itens), 1)
+        self.assertEqual(itens[0]["tema"], "mundo")
+        self.assertIn("CN", itens[0]["paises"])
+        self.assertLessEqual(len(itens[0]["resumo"]), 301)
+        self.assertNotIn("China", itens[0]["resumo"])
+
     def test_item_antigo_fica_fora(self):
         velho = fixture("rss_normal.xml").replace(b"28 Dec 2026", b"01 Dec 2026")
         self.assertEqual(coletar.interpretar(FONTE, velho, AGORA), [])
