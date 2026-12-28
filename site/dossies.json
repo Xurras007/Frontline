@@ -7,7 +7,7 @@
       "titulo": "EUA × Cuba: o ataque de dezembro de 2026",
       "resumo_curto": "Bombardeio americano em Havana, condenação internacional e risco de espiral no Caribe.",
       "selo": "revisado",
-      "atualizado_em": "2026-12-28T18:00:00-03:00",
+      "atualizado_em": "2026-12-28T18:15:00-03:00",
       "paises": [
         "US",
         "CU"
@@ -25,13 +25,13 @@
         "Trump ameaçou ampliar a ofensiva se houver reação cubana, mas disse ao Wall Street Journal que novos ataques não são esperados (“we are not looking for that”) se Cuba não retaliar; em coletiva, chamou o ataque de “phase one”.",
         "Havana rompeu/suspendeu relações diplomáticas com Washington e deu prazo para diplomatas americanos deixarem a ilha.",
         "O secretário-geral da ONU, António Guterres, condenou o ataque como violação do direito internacional e da Carta da ONU e pediu contenção, desescalada e diálogo.",
-        "Rússia, China e Cuba pediram reunião de emergência do Conselho de Segurança da ONU; Cuba também pediu reunião da Assembleia Geral. Diplomatas ouvidos pela Reuters disseram que a sessão do Conselho deve ser na terça-feira (29/12), ainda sem horário confirmado."
+        "Rússia, China e Cuba pediram reunião de emergência do Conselho de Segurança da ONU; Cuba também pediu reunião da Assembleia Geral. Diplomatas ouvidos pela Reuters disseram que a sessão do Conselho deve ser na terça-feira (29/12); segundo a missão russa na ONU, via TASS (agência estatal russa), ela está marcada para as 10h de Nova York (meio-dia em Brasília), sem confirmação oficial da ONU até o momento."
       ],
       "alegado": [
         "Que os alvos faziam parte de um programa de drones/mísseis capaz de ameaçar os EUA. Trump afirmou; nenhuma evidência foi apresentada publicamente nas primeiras horas, e autoridades brasileiras questionaram a plausibilidade da ameaça.",
         "A extensão exata dos danos: Washington fala em instalação militar e estaleiro naval no porto de Havana destruídos; relatos falam em armazéns de drones aéreos e subaquáticos. O governo cubano disse que o ataque foi localizado e deixou uma pessoa ferida."
       ],
-      "incerto": "Se haverá novos ataques — e o que “phase one” significa na prática —, se Cuba retaliará e qual será o resultado da sessão do Conselho de Segurança prevista para terça (29), segundo diplomatas ouvidos pela Reuters (um veto americano é esperado se houver resolução condenatória).",
+      "incerto": "Se haverá novos ataques — e o que “phase one” significa na prática —, se Cuba retaliará e qual será o resultado da sessão do Conselho de Segurança marcada para terça (29) às 10h de Nova York (meio-dia em Brasília), segundo a missão russa na ONU via TASS, ainda sem confirmação oficial da ONU (um veto americano é esperado se houver resolução condenatória).",
       "linha_do_tempo": [
         [
           "1898–1958",
@@ -113,13 +113,13 @@
         ],
         [
           "ONU",
-          "O secretário-geral António Guterres condenou o ataque como violação do direito internacional e da Carta da ONU, pediu contenção máxima, desescalada e diálogo entre Havana e Washington. Rússia, China e Cuba pediram reunião de emergência do Conselho de Segurança (Cuba também da Assembleia Geral); diplomatas ouvidos pela Reuters disseram que a sessão deve ser na terça-feira (29/12), ainda sem horário confirmado. Uma resolução condenatória esbarraria no veto americano."
+          "O secretário-geral António Guterres condenou o ataque como violação do direito internacional e da Carta da ONU, pediu contenção máxima, desescalada e diálogo entre Havana e Washington. Rússia, China e Cuba pediram reunião de emergência do Conselho de Segurança (Cuba também da Assembleia Geral); diplomatas ouvidos pela Reuters disseram que a sessão deve ser na terça-feira (29/12) e a missão russa na ONU informou, via TASS, o horário das 10h de Nova York (meio-dia em Brasília), sem confirmação oficial da ONU até o momento. Uma resolução condenatória esbarraria no veto americano."
         ]
       ],
       "observar": [
         "Novos ataques americanos ou retaliação cubana (o gatilho da espiral) — e sinais do que seria a “phase two”.",
         "Evidências públicas sobre o alegado programa de drones/mísseis.",
-        "Sessão de emergência do Conselho de Segurança da ONU prevista para terça (29), segundo diplomatas ouvidos pela Reuters: horário, discursos e o veto americano esperado se houver resolução condenatória.",
+        "Sessão de emergência do Conselho de Segurança da ONU marcada para terça (29) às 10h de Nova York (meio-dia em Brasília), segundo a missão russa via TASS: confirmação oficial da ONU, discursos e o veto americano esperado se houver resolução condenatória.",
         "Movimentos navais/aéreos americanos e cubanos no Caribe.",
         "Efeito humanitário: energia, combustível, alimentos e hospitais em Cuba, já em crise.",
         "Reação de países latino-americanos ainda silenciosos."
@@ -194,11 +194,15 @@
           "url": "https://www.reuters.com/pt/mundo/VGJKYS7SPRJXDMX3JOR7XE7ZVY-2026-12-28/"
         },
         {
-          "texto": "Reuters — Cuba pede reunião de emergência do Conselho de Segurança e da Assembleia Geral da ONU; diplomatas dizem que a sessão deve ser na terça (29), sem horário confirmado (28/12/2026).",
+          "texto": "Reuters — Cuba pede reunião de emergência do Conselho de Segurança e da Assembleia Geral da ONU; diplomatas dizem que a sessão deve ser na terça (29) (28/12/2026).",
           "url": "https://www.reuters.com/world/americas/cuba-calls-emergency-meeting-un-security-council-after-us-strikes-2026-12-28/"
+        },
+        {
+          "texto": "TASS (agência estatal russa), citando a missão russa na ONU — Rússia e China pedem reunião de emergência do Conselho de Segurança sobre o ataque a Cuba, marcada para terça (29) às 10h de Nova York; sem confirmação oficial da ONU até o momento (28/12/2026).",
+          "url": "https://tass.com/politics/2242439"
         }
       ],
-      "nota_metodo": "Montado a partir de relatos de imprensa das primeiras horas e atualizado em 28/12/2026 (tarde/noite) com a entrevista de Trump ao Wall Street Journal, a condenação de Guterres (ONU) e o pedido de reunião de emergência do Conselho de Segurança, com sessão prevista para terça (29) segundo diplomatas ouvidos pela Reuters. Números de vítimas, alvos exatos e a existência do programa de drones/mísseis seguem sem confirmação independente e devem ser atualizados conforme surgirem fontes primárias. Correções e atualizações serão registradas aqui, não apagadas.",
+      "nota_metodo": "Montado a partir de relatos de imprensa das primeiras horas e atualizado em 28/12/2026 (tarde/noite) com a entrevista de Trump ao Wall Street Journal, a condenação de Guterres (ONU) e o pedido de reunião de emergência do Conselho de Segurança, com sessão marcada para terça (29) às 10h de Nova York (meio-dia em Brasília) segundo a missão russa na ONU via TASS, sem confirmação oficial da ONU até o momento. Números de vítimas, alvos exatos e a existência do programa de drones/mísseis seguem sem confirmação independente e devem ser atualizados conforme surgirem fontes primárias. Correções e atualizações serão registradas aqui, não apagadas.",
       "contexto_chave": [
         "ataque",
         "ataques",
@@ -550,8 +554,8 @@
           "url": "https://thefinn.fi/en/news/analysis-china-tightens-grip-on-taiwan-without-a-war-game/"
         },
         {
-          "texto": "FAPA (Formosan Association for Public Affairs, organização de advocacy) — Câmara dos EUA aprova o PORCUPINE Act e pacote de armas de ~US$ 14 bilhões segue pendente (16/12/2026).",
-          "url": "https://fapa.org/congress-passes-landmark-porcupine-act-to-strengthen-taiwans-self-defense-fapa-urges-swift-presidential-action/"
+          "texto": "CNA (agência oficial de Taiwan; mesma cobertura da Focus Taiwan, via GlobalSecurity.org) — Câmara dos EUA aprova o PORCUPINE Act, que acelera vendas de armas a Taiwan, e o texto segue para assinatura de Trump; pacote de ~US$ 14 bilhões segue pendente (17/12/2026).",
+          "url": "https://www.globalsecurity.org/wmd/library/news/taiwan/2026/taiwan-261217-cna04.htm"
         }
       ],
       "nota_metodo": "Números de surtidas e navios são os divulgados por Taipei; intenções atribuídas a Pequim são interpretação de analistas, rotulada como tal. Correções serão registradas aqui, não apagadas.",

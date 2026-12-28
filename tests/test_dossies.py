@@ -75,7 +75,8 @@ class TestDossies(unittest.TestCase):
     DOMINIOS_FONTES = {
         "bbc.com", "reuters.com", "noticias.uol.com.br", "cnn.com",
         "theguardian.com", "nexojornal.com.br", "wsj.com",
-        "mnd.gov.tw", "peoplesdaily.pdnews.cn", "thefinn.fi", "fapa.org",
+        "mnd.gov.tw", "peoplesdaily.pdnews.cn", "thefinn.fi", "tass.com",
+        "globalsecurity.org",
         "pt.euronews.com", "euronews.com", "g1.globo.com", "dw.com",
         "focustaiwan.tw", "agenciabrasil.ebc.com.br",
     }
