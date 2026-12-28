@@ -3,134 +3,335 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ler = (k, padrao) => { try { return JSON.parse(localStorage.getItem(k)) ?? padrao; } catch { return padrao; } };
 const gravar = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+const semAcento = s => String(s || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 
 let dados = { itens: [], fontes: [], atualizado: null };
-let aba = "inicio", tema = "todos", lang = "todos", fonte = "", limite = 15;
+let aba = "inicio", tema = "todos", lang = "todos", fonte = "", categoria = "", busca = "", limite = 15;
 let salvos = ler("fl-salvos", []), curtidos = ler("fl-curtidos", []);
+let curtidosItens = ler("fl-curtidos-itens", []);
+let lidos = ler("fl-lidos", []), fontesOff = ler("fl-fontes-off", []);
+const visitaAnterior = ler("fl-ultima-visita", null);
+let novidadesFechadas = false, resumoAberto = false;
+const gruposAbertos = new Set(), resumosAbertos = new Set();
 
-const sigla = n => ({ "Agência Brasil": "AB", "BBC News Brasil": "BBC", "BBC World": "BBC", "DW Brasil": "DW",
+const SIGLAS = { "Agência Brasil": "AB", "BBC News Brasil": "BBC", "BBC World": "BBC", "DW Brasil": "DW",
   "DW English": "DW", "Câmara dos Deputados": "CD", "Senado Notícias": "SF", "The Guardian": "G",
-  "NPR World": "NPR", "Al Jazeera": "AJ", "Folha de S.Paulo": "FSP", "Prensa Latina": "PL" }[n] || n.slice(0, 2).toUpperCase());
+  "NPR World": "NPR", "Al Jazeera": "AJ", "g1": "g1", "Folha de S.Paulo": "FSP", "Prensa Latina": "PL",
+  "ONU News Português": "ONU", "ONU News English": "UN", "Agência Pública": "AP", "Nexo Jornal": "NX",
+  "Poder360": "P360", "InfoMoney": "IM", "Mongabay Brasil": "MB", "The Conversation Brasil": "TC",
+  "The Conversation": "TC", "Vatican News": "VN", "CBC News": "CBC", "ABC News Austrália": "ABC",
+  "PBS NewsHour": "PBS", "Sky News": "SKY" };
+const sigla = n => SIGLAS[n] || n.split(/\s+/).map(p => p[0]).join("").slice(0, 3).toUpperCase();
 
-// iniciais por baixo, ícone oficial por cima (se não carregar, ficam as iniciais)
 const avatar = (nome, url, tag = "span") => `<${tag} class="av">${esc(sigla(nome))}${
   url ? `<img src="${esc(url)}" alt="" referrerpolicy="no-referrer">` : ""}</${tag}>`;
-const conferirImagens = () => document.querySelectorAll(".midia img, .av img").forEach(img => img.onerror = () => img.remove());
+const conferirImagens = () => document.querySelectorAll(".midia img, .av img").forEach(img => {
+  img.onerror = () => { const caixa = img.closest(".midia"); img.remove(); if (caixa) caixa.classList.add("sem-foto"); };
+});
+
+const ICONES = {
+  curtir: cheio => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.6-9.3-9A5.2 5.2 0 0 1 12 6.4 5.2 5.2 0 0 1 21.3 11C19 15.4 12 20 12 20z" fill="${cheio ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`,
+  enviar: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`,
+  salvar: cheio => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z" fill="${cheio ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`,
+};
+
+let toastTimer;
+function toast(msg) {
+  const t = $("#toast");
+  t.textContent = msg; t.classList.add("on");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("on"), 2400);
+}
 
 function quando(iso) {
   if (!iso) return "data não informada";
   const min = Math.max(0, Math.round((Date.now() - new Date(iso)) / 60000));
-  if (min < 60) return `há ${min} min`;
-  if (min < 1440) return `há ${Math.floor(min / 60)} h`;
-  return `há ${Math.floor(min / 1440)} d`;
+  const rel = min < 1 ? "agora" : min < 60 ? `há ${min} min` : min < 1440 ? `há ${Math.floor(min / 60)} h` : `há ${Math.floor(min / 1440)} d`;
+  const abs = new Date(iso).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }).replace(", ", ", ");
+  return `${rel} · ${abs}`;
 }
 
-const outras = i => (i.relacionadas || []).map(id => dados.itens.find(x => x.id === id)).filter(Boolean);
+const porId = id => [...dados.itens, ...salvos, ...curtidosItens].find(x => x.id === id);
+const outras = i => (i.relacionadas || []).map(porId).filter(Boolean);
 
-function comparar(item) {
-  const caixa = document.createElement("div");
-  caixa.className = "painel";
-  caixa.innerHTML = `<section><button class="fechar" aria-label="Fechar">×</button><h3>Mesmo assunto em outras fontes</h3>
-    <small>A combinação é automática, pelos títulos: confira se é o mesmo fato.</small>${[item, ...outras(item)].map(i => `
-    <a href="${esc(i.link)}" target="_blank" rel="noopener noreferrer" style="--c:${esc(i.cor)}">${avatar(i.fonte, i.icone)}
-      <span><small>${esc(i.fonte)} · ${esc(i.tipo)}</small><b lang="${esc(i.lang)}">${esc(i.titulo)}</b>
-      ${i.aviso ? `<em>⚠ ${esc(i.aviso)}</em>` : ""}</span></a>`).join("")}</section>`;
-  caixa.onclick = e => { if (e.target === caixa || e.target.closest(".fechar")) caixa.remove(); };
-  document.body.append(caixa);
-  conferirImagens();
-}
-
-function post(i) {
-  const salvo = salvos.some(s => s.id === i.id), curtido = curtidos.includes(i.id);
-  return `<article data-id="${esc(i.id)}" style="--c:${esc(i.cor)}">
+function post(i, grupo) {
+  const salvo = salvos.some(s => s.id === i.id), curtido = curtidos.includes(i.id), lido = lidos.includes(i.id);
+  const aberto = resumosAbertos.has(i.id);
+  const resumoLongo = (i.resumo || "").length > 180;
+  return `<article data-id="${esc(i.id)}" class="${lido ? "lido" : ""}" style="--c:${esc(i.cor || "#444")}">
     <div class="topo">${avatar(i.fonte, i.icone)}<div><b>${esc(i.fonte)}</b>
-      <small>${esc(i.tipo)} · ${i.lang === "pt" ? "PT" : "EN"} · ${i.tema === "brasil" ? "Brasil" : "Mundo"}</small></div></div>
-    ${i.aviso ? `<p class="alerta">⚠ ${esc(i.aviso)}</p>` : ""}
-    <div class="midia">${i.imagem ? `<img src="${esc(i.imagem)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ""}
-      <h2 lang="${esc(i.lang)}">${esc(i.titulo)}</h2></div>
+      <small>${esc(i.tipo)} · ${i.lang === "pt" ? "PT" : "EN"} · ${i.tema === "brasil" ? "Brasil" : "Mundo"}${i.categoria ? " · " + esc(i.categoria) : ""}</small></div>
+      ${lido ? `<span class="selo-lido">lida</span>` : ""}</div>
+    ${i.aviso ? `<p class="alerta"><b>Aviso:</b> ${esc(i.aviso)}</p>` : ""}
+    ${i.imagem
+      ? `<a class="midia" href="${esc(i.link)}" target="_blank" rel="noopener noreferrer" data-ler="${esc(i.id)}" title="Ler na fonte">
+           <img src="${esc(i.imagem)}" alt="" loading="lazy" referrerpolicy="no-referrer">
+           <h2 lang="${esc(i.lang)}">${esc(i.titulo)}</h2></a>`
+      : `<a class="compacto" href="${esc(i.link)}" target="_blank" rel="noopener noreferrer" data-ler="${esc(i.id)}" title="Ler na fonte">
+           <h2 lang="${esc(i.lang)}">${esc(i.titulo)}</h2></a>`}
     <div class="acoes">
-      <button data-acao="curtir" class="${curtido ? "on" : ""}" aria-label="Curtir">${curtido ? "♥" : "♡"}</button>
-      <button data-acao="enviar" aria-label="Compartilhar">➤</button>
-      <button data-acao="salvar" class="${salvo ? "on" : ""}" aria-label="Salvar">${salvo ? "★" : "☆"}</button>
-      <a href="${esc(i.link)}" target="_blank" rel="noopener noreferrer">Ler na fonte ↗</a></div>
-    ${i.resumo ? `<p class="legenda" lang="${esc(i.lang)}">${esc(i.resumo)}</p>` : ""}
-    ${outras(i).length ? `<button class="outras" data-outras="${esc(i.id)}">Ver em outras fontes (${outras(i).length}) ›</button>` : ""}
+      <button data-acao="curtir" class="${curtido ? "on" : ""}" aria-label="Curtir" title="Curtir">${ICONES.curtir(curtido)}</button>
+      <button data-acao="enviar" aria-label="Compartilhar" title="Compartilhar">${ICONES.enviar}</button>
+      <button data-acao="salvar" class="${salvo ? "on" : ""}" aria-label="Salvar" title="Salvar">${ICONES.salvar(salvo)}</button>
+      <a href="${esc(i.link)}" target="_blank" rel="noopener noreferrer" data-ler="${esc(i.id)}">Ler na fonte ↗</a></div>
+    ${i.resumo ? `<p class="legenda ${aberto ? "aberta" : ""}" lang="${esc(i.lang)}">${esc(i.resumo)}</p>
+      ${resumoLongo ? `<button class="mostrar" data-resumo="${esc(i.id)}">${aberto ? "mostrar menos" : "mostrar mais"}</button>` : ""}` : ""}
+    ${grupo && grupo.length ? `<button class="outras" data-grupo="${esc(i.id)}" aria-expanded="${gruposAbertos.has(i.id)}">
+        ${grupo.length + 1} fontes sobre este fato ${gruposAbertos.has(i.id) ? "▾" : "›"}</button>
+      ${gruposAbertos.has(i.id) ? `<div class="comparar"><small>A combinação é automática, pelos títulos: confira se é o mesmo fato.</small>
+        ${[i, ...grupo].map(o => `<a href="${esc(o.link)}" target="_blank" rel="noopener noreferrer" data-ler="${esc(o.id)}" style="--c:${esc(o.cor || "#444")}">${avatar(o.fonte, o.icone)}
+          <span><small>${esc(o.fonte)} · ${esc(o.tipo)} · ${quando(o.data)}</small><b lang="${esc(o.lang)}">${esc(o.titulo)}</b>
+          ${o.aviso ? `<em>Aviso: ${esc(o.aviso)}</em>` : ""}</span></a>`).join("")}</div>` : ""}` : ""}
     <time>${quando(i.data)}</time></article>`;
+}
+
+// Agrupa o mesmo fato: a matéria mais recente vira o cartão, as relacionadas
+// presentes na lista atual entram no grupo e não se repetem no feed.
+function agrupar(lista) {
+  const ids = new Set(lista.map(i => i.id)), usados = new Set(), saida = [];
+  for (const i of lista) {
+    if (usados.has(i.id)) continue;
+    const grupo = outras(i).filter(o => ids.has(o.id) && !usados.has(o.id) && o.id !== i.id);
+    grupo.forEach(o => usados.add(o.id));
+    usados.add(i.id);
+    saida.push({ item: i, grupo });
+  }
+  return saida;
+}
+
+function filtrados() {
+  const q = semAcento(busca.trim());
+  return dados.itens.filter(i => !fontesOff.includes(i.fonte)
+    && (tema === "todos" || i.tema === tema)
+    && (lang === "todos" || i.lang === lang)
+    && (!fonte || i.fonte === fonte)
+    && (!categoria || i.categoria === categoria)
+    && (!q || semAcento(`${i.titulo} ${i.resumo} ${i.fonte} ${i.categoria || ""}`).includes(q)));
+}
+
+function limparFiltros() {
+  tema = lang = "todos"; fonte = categoria = busca = ""; limite = 15;
+  $("#busca").value = "";
 }
 
 function desenhar() {
   document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.aba === aba));
+  const badge = $("#badge-salvos");
+  badge.hidden = !salvos.length; badge.textContent = salvos.length;
   const inicio = aba === "inicio";
-  $("#stories").hidden = $("#filtros").hidden = !inicio;
+  $("#lateral").hidden = !inicio;
+  $("#proposta").hidden = !inicio;
+  $("#resumo-dia").hidden = !inicio || !dados.itens.length;
+  $("#novidades").hidden = true;
+  $("#cabecalho-aba").innerHTML = "";
+  $("#chips").innerHTML = "";
+  $("#aviso").textContent = "";
+  if (dados.atualizado) {
+    const h = new Date(dados.atualizado).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+    $("#atualizado").textContent = `atualizado às ${h}`;
+  }
 
-  const nomes = [...new Map(dados.itens.map(i => [i.fonte, i]))];
-  $("#stories").innerHTML = nomes.map(([n, i]) =>
-    `<button data-fonte="${esc(n)}" class="${fonte === n ? "on" : ""}" style="--c:${esc(i.cor)}">${avatar(n, i.icone, "i")}<span>${esc(n)}</span></button>`).join("");
+  if (!inicio) return desenharAba();
+
+  // stories: todas as fontes ligadas que têm notícia, na ordem da coleta
+  const comNoticia = new Map();
+  for (const i of dados.itens) if (!comNoticia.has(i.fonte)) comNoticia.set(i.fonte, i);
+  $("#stories").innerHTML = [...comNoticia.entries()].filter(([n]) => !fontesOff.includes(n)).map(([n, i]) =>
+    `<button data-fonte="${esc(n)}" class="${fonte === n ? "on" : ""}" style="--c:${esc(i.cor || "#444")}" title="${esc(n)}">${avatar(n, i.icone, "i")}<span>${esc(n)}</span></button>`).join("");
+
   const chip = (grupo, v, txt, atual) => `<button data-${grupo}="${v}" class="${atual === v ? "on" : ""}">${txt}</button>`;
-  $("#filtros").innerHTML = chip("tema","todos","Tudo",tema) + chip("tema","brasil","Brasil",tema) + chip("tema","mundo","Mundo",tema)
-    + chip("lang","todos","PT + EN",lang) + chip("lang","pt","Português",lang) + chip("lang","en","English",lang);
+  $("#filtros").innerHTML = `<h2 class="rotulo">Filtrar</h2><div class="linha-chips">`
+    + chip("tema", "todos", "Tudo", tema) + chip("tema", "brasil", "Brasil", tema) + chip("tema", "mundo", "Mundo", tema)
+    + chip("lang", "todos", "PT + EN", lang) + chip("lang", "pt", "Português", lang) + chip("lang", "en", "English", lang) + `</div>`;
+  const cats = [...new Set(dados.itens.map(i => i.categoria).filter(Boolean))].sort();
+  $("#categorias").innerHTML = cats.length ? `<h2 class="rotulo">Categorias</h2><div class="linha-chips">`
+    + chip("categoria", "", "Todas", categoria) + cats.map(c => chip("categoria", esc(c), esc(c), categoria)).join("") + `</div>` : "";
 
-  if (aba === "fontes") {
+  // novidades desde a última visita
+  if (visitaAnterior && !novidadesFechadas && !busca && !fonte && tema === "todos" && lang === "todos" && !categoria) {
+    const novas = dados.itens.filter(i => i.data && new Date(i.data) > new Date(visitaAnterior)).length;
+    if (novas) {
+      $("#novidades").hidden = false;
+      $("#novidades").innerHTML = `<span><b>${novas}</b> ${novas === 1 ? "notícia nova" : "notícias novas"} desde sua última visita.</span>
+        <button data-fechar-novidades aria-label="Fechar">×</button>`;
+    }
+  }
+
+  // resumo do dia: top 5 Brasil + top 5 mundo (mais recentes, sem repetir fato)
+  const top = t => agrupar(dados.itens.filter(i => i.tema === t && !fontesOff.includes(i.fonte))).slice(0, 5);
+  const listaResumo = grupo => grupo.map(({ item: i, grupo: g }) =>
+    `<li><a href="${esc(i.link)}" target="_blank" rel="noopener noreferrer" data-ler="${esc(i.id)}" lang="${esc(i.lang)}">${esc(i.titulo)}</a>
+     <small>${esc(i.fonte)}${g.length ? ` · +${g.length} fontes` : ""}</small></li>`).join("");
+  $("#resumo-dia").innerHTML = `<button id="resumo-toggle" aria-expanded="${resumoAberto}">Resumo do dia <span>${resumoAberto ? "▾" : "›"}</span></button>
+    ${resumoAberto ? `<div class="resumo-cols"><div><h3>Brasil</h3><ol>${listaResumo(top("brasil"))}</ol></div>
+    <div><h3>Mundo</h3><ol>${listaResumo(top("mundo"))}</ol></div></div>` : ""}`;
+
+  const lista = filtrados();
+  const grupos = agrupar(lista);
+
+  // chips dos filtros ativos + contador
+  const ativos = [];
+  if (fonte) ativos.push(["fonte", fonte]);
+  if (tema !== "todos") ativos.push(["tema", tema === "brasil" ? "Brasil" : "Mundo"]);
+  if (lang !== "todos") ativos.push(["lang", lang === "pt" ? "Português" : "English"]);
+  if (categoria) ativos.push(["categoria", categoria]);
+  if (busca.trim()) ativos.push(["busca", `“${busca.trim()}”`]);
+  $("#chips").innerHTML = ativos.map(([k, v]) => `<button class="chip-ativo" data-limpar="${k}" title="Remover filtro">${esc(v)} ×</button>`).join("")
+    + `<span class="contador">${lista.length} ${lista.length === 1 ? "artigo" : "artigos"}</span>`;
+
+  if (!lista.length) {
+    $("#feed").innerHTML = `<div class="vazio"><p>Nenhuma notícia com esses filtros.</p>
+      <button data-limpar-tudo>Limpar filtros</button></div>`;
     $("#mais").hidden = true;
-    $("#aviso").textContent = "Nenhuma fonte é neutra. A lista é uma escolha editorial: compare em temas polêmicos.";
-    $("#feed").innerHTML = dados.fontes.map(f => `<div class="fonte" style="--c:${esc(f.cor || "#444")}">${avatar(f.nome, f.icone)}<div><b>${esc(f.nome)}</b>
-      <small>${esc(f.tipo)} · ${f.lang.toUpperCase()} · ${f.erro ? "fora do ar na última coleta" : f.quantidade + " notícias"}</small></div></div>`).join("");
+  } else {
+    $("#feed").innerHTML = grupos.slice(0, limite).map(({ item, grupo }) => post(item, grupo)).join("");
+    $("#mais").hidden = grupos.length <= limite;
+  }
+  const velho = dados.atualizado && Date.now() - new Date(dados.atualizado) > 6 * 3600e3;
+  if (velho) $("#aviso").textContent = `Atenção: última coleta ${quando(dados.atualizado)}.`;
+  conferirImagens();
+}
+
+function desenharAba() {
+  $("#mais").hidden = true;
+  if (aba === "fontes") {
+    $("#cabecalho-aba").innerHTML = `<h2>Fontes</h2><p class="sub">Nenhuma fonte é neutra. A lista é uma escolha editorial: compare em temas polêmicos.
+      Toque numa fonte para ver só ela; use o interruptor para ligar/desligar.</p>`;
+    $("#feed").innerHTML = `<div class="lista-fontes">` + dados.fontes.map(f => {
+      const off = fontesOff.includes(f.nome);
+      const regiao = f.escopo === "brasil" ? "Brasil" : f.escopo === "mundo" ? "Mundo" : "Brasil e mundo";
+      return `<div class="fonte ${off ? "off" : ""}" style="--c:${esc(f.cor || "#444")}">
+        <button class="fonte-info" data-ver-fonte="${esc(f.nome)}" title="Ver só ${esc(f.nome)}">${avatar(f.nome, f.icone)}
+          <span><b>${esc(f.nome)}</b><small>${esc(f.tipo)} · ${f.lang.toUpperCase()} · ${regiao} · ${
+            f.erro ? "fora do ar na última coleta" : f.quantidade + " notícias"}</small></span></button>
+        <button class="interruptor ${off ? "" : "on"}" data-alternar-fonte="${esc(f.nome)}" role="switch" aria-checked="${!off}"
+          aria-label="${off ? "Ligar" : "Desligar"} ${esc(f.nome)}"><i></i></button></div>`;
+    }).join("") + `</div>`;
     conferirImagens();
     return;
   }
-  const lista = inicio ? dados.itens.filter(i => (tema === "todos" || i.tema === tema)
-    && (lang === "todos" || i.lang === lang) && (!fonte || i.fonte === fonte)) : salvos;
-  $("#feed").innerHTML = lista.slice(0, limite).map(post).join("");
-  // sem foto (ou foto bloqueada): fica o fundo colorido com o título
+  const ehSalvos = aba === "salvos";
+  const lista = ehSalvos ? salvos : curtidosItens;
+  $("#cabecalho-aba").innerHTML = `<h2>${ehSalvos ? "Salvos" : "Curtidos"}</h2>
+    <p class="sub">${lista.length} ${lista.length === 1 ? "notícia" : "notícias"} · ficam só neste aparelho</p>
+    ${lista.length ? `<button class="perigo" data-limpar-aba>Limpar tudo</button>` : ""}`;
+  $("#feed").innerHTML = lista.length ? lista.map(i => post(i, outras(i))).join("")
+    : `<div class="vazio"><p>${ehSalvos ? "Nenhuma notícia salva ainda. Toque no marcador de uma notícia para guardar aqui."
+                                        : "Nenhuma notícia curtida ainda. Toque no coração de uma notícia."}</p>
+       <button data-ir-feed>Ver o feed</button></div>`;
   conferirImagens();
-  $("#mais").hidden = lista.length <= limite;
-  const velho = dados.atualizado && Date.now() - new Date(dados.atualizado) > 6 * 3600e3;
-  $("#aviso").textContent = !lista.length ? (inicio ? "Nada neste filtro agora." : "Toque em ☆ para salvar uma notícia.")
-    : inicio && velho ? `Atenção: última coleta ${quando(dados.atualizado)}.` : "";
 }
 
-async function carregar() {
-  $("#aviso").textContent = "Carregando…";
+async function carregar(manual) {
+  const btn = $("#atualizar");
+  btn.classList.add("girando"); btn.disabled = true;
+  if (!dados.itens.length) $("#aviso").textContent = "Carregando…";
   try {
     const r = await fetch("noticias.json", { cache: "no-store" });
     if (!r.ok) throw new Error();
     dados = await r.json();
+    // completa os curtidos antigos (só ids) com os dados atuais, quando der
+    for (const id of curtidos) {
+      if (!curtidosItens.some(i => i.id === id)) {
+        const item = dados.itens.find(i => i.id === id);
+        if (item) curtidosItens.push(item);
+      }
+    }
+    gravar("fl-curtidos-itens", curtidosItens);
     desenhar();
+    if (manual) toast(`Atualizado às ${new Date(dados.atualizado).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}`);
+    gravar("fl-ultima-visita", new Date().toISOString());
   } catch {
     desenhar();
     $("#aviso").textContent = location.protocol === "file:"
       ? "O app não funciona abrindo o arquivo direto. Use o testar.bat ou publique no GitHub."
-      : "Não consegui carregar as notícias. Confira a internet e toque em ↻.";
+      : "Não consegui carregar as notícias. Confira a internet e toque em atualizar.";
+    if (manual) toast("Não consegui atualizar.");
+  } finally {
+    btn.classList.remove("girando"); btn.disabled = false;
   }
 }
 
+$("#busca").addEventListener("input", e => { busca = e.target.value; limite = 15; desenhar(); });
+addEventListener("scroll", () => { $("#topo").hidden = scrollY < 900; }, { passive: true });
+
 document.addEventListener("click", async e => {
-  const b = e.target.closest("button, .legenda");
+  const lerLink = e.target.closest("[data-ler]");
+  if (lerLink && !lidos.includes(lerLink.dataset.ler)) {
+    lidos = [...lidos, lerLink.dataset.ler].slice(-1000);
+    gravar("fl-lidos", lidos);
+    const art = lerLink.closest("article");
+    if (art) art.classList.add("lido");
+  }
+  const b = e.target.closest("button");
   if (!b) return;
-  if (b.classList.contains("legenda")) return void b.classList.toggle("aberta");
   const d = b.dataset;
-  if (d.outras) return comparar([...dados.itens, ...salvos].find(i => i.id === d.outras));
-  if (b.id === "atualizar") { limite = 15; return carregar(); }
+  if (b.id === "titulo" || b.id === "topo") return scrollTo({ top: 0, behavior: "smooth" });
+  if (b.id === "atualizar") return carregar(true); // mantém o limite já carregado
+  if (b.id === "resumo-toggle") { resumoAberto = !resumoAberto; return desenhar(); }
+  if (d.fecharNovidades !== undefined && b.hasAttribute("data-fechar-novidades")) { novidadesFechadas = true; return desenhar(); }
+  if (b.hasAttribute("data-limpar-tudo")) { limparFiltros(); return desenhar(); }
+  if (d.limpar) {
+    if (d.limpar === "fonte") fonte = "";
+    else if (d.limpar === "tema") tema = "todos";
+    else if (d.limpar === "lang") lang = "todos";
+    else if (d.limpar === "categoria") categoria = "";
+    else if (d.limpar === "busca") { busca = ""; $("#busca").value = ""; }
+    limite = 15; return desenhar();
+  }
+  if (d.grupo) { gruposAbertos.has(d.grupo) ? gruposAbertos.delete(d.grupo) : gruposAbertos.add(d.grupo); return desenhar(); }
+  if (d.resumo) { resumosAbertos.has(d.resumo) ? resumosAbertos.delete(d.resumo) : resumosAbertos.add(d.resumo); return desenhar(); }
+  if (d.verFonte) { fonte = d.verFonte; aba = "inicio"; limite = 15; scrollTo(0, 0); return desenhar(); }
+  if (d.alternarFonte) {
+    fontesOff = fontesOff.includes(d.alternarFonte)
+      ? fontesOff.filter(n => n !== d.alternarFonte) : [...fontesOff, d.alternarFonte];
+    gravar("fl-fontes-off", fontesOff);
+    toast(fontesOff.includes(d.alternarFonte) ? `${d.alternarFonte} desligada` : `${d.alternarFonte} ligada`);
+    return desenhar();
+  }
+  if (b.hasAttribute("data-ir-feed")) { aba = "inicio"; return desenhar(); }
+  if (b.hasAttribute("data-limpar-aba")) {
+    if (!confirm(aba === "salvos" ? "Apagar todas as notícias salvas?" : "Apagar todas as curtidas?")) return;
+    if (aba === "salvos") { salvos = []; gravar("fl-salvos", salvos); }
+    else { curtidos = []; curtidosItens = []; gravar("fl-curtidos", curtidos); gravar("fl-curtidos-itens", curtidosItens); }
+    toast("Tudo limpo.");
+    return desenhar();
+  }
   if (b.id === "mais") limite += 15;
   else if (d.aba) { aba = d.aba; limite = 15; scrollTo(0, 0); }
   else if (d.tema) { tema = d.tema; limite = 15; }
   else if (d.lang) { lang = d.lang; limite = 15; }
+  else if (d.categoria !== undefined) { categoria = d.categoria; limite = 15; }
   else if (d.fonte) { fonte = fonte === d.fonte ? "" : d.fonte; limite = 15; }
   else if (d.acao) {
     const id = b.closest("article").dataset.id;
-    const item = [...dados.itens, ...salvos].find(i => i.id === id);
+    const item = porId(id);
+    if (!item) return;
     if (d.acao === "enviar") {
       try {
         if (navigator.share) await navigator.share({ title: item.titulo, url: item.link });
-        else { await navigator.clipboard.writeText(item.link); $("#aviso").textContent = "Link copiado."; }
-      } catch {}
+        else { await navigator.clipboard.writeText(item.link); toast("Link copiado"); }
+      } catch (err) {
+        if (err && err.name !== "AbortError") {
+          try { await navigator.clipboard.writeText(item.link); toast("Link copiado"); }
+          catch { toast("Não consegui compartilhar."); }
+        }
+      }
       return;
     }
     if (d.acao === "curtir") {
-      curtidos = curtidos.includes(id) ? curtidos.filter(x => x !== id) : [...curtidos, id].slice(-500);
-      gravar("fl-curtidos", curtidos);
+      if (curtidos.includes(id)) {
+        curtidos = curtidos.filter(x => x !== id);
+        curtidosItens = curtidosItens.filter(i => i.id !== id);
+      } else {
+        curtidos = [...curtidos, id].slice(-500);
+        curtidosItens = [item, ...curtidosItens].slice(0, 500);
+        toast("Curtido");
+      }
+      gravar("fl-curtidos", curtidos); gravar("fl-curtidos-itens", curtidosItens);
     } else {
-      salvos = salvos.some(s => s.id === id) ? salvos.filter(s => s.id !== id) : [item, ...salvos];
+      if (salvos.some(s => s.id === id)) { salvos = salvos.filter(s => s.id !== id); toast("Removido dos Salvos"); }
+      else { salvos = [item, ...salvos]; toast("Salvo em Salvos"); }
       gravar("fl-salvos", salvos);
     }
   } else return;

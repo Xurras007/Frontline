@@ -28,3 +28,15 @@ Faça os passos no computador (é bem mais fácil que no celular).
 ## Testar no computador (opcional)
     python coletar.py
     python -m http.server -d site 8000
+
+## O que o app faz
+- Feed de notícias do Brasil e do mundo, só de fontes públicas, oficiais e imprensa confiável — sem
+  algoritmo. São 27 fontes (a lista completa, com a natureza de cada uma, fica na aba **Fontes**,
+  onde também dá para ligar/desligar fontes e tocar numa para ver só ela).
+- Busca por palavra-chave, filtros por região (Brasil/Mundo), idioma e categoria, e chips dos
+  filtros ativos que podem ser removidos um a um.
+- Quando várias fontes cobrem o mesmo fato, o cartão mostra "N fontes sobre este fato" e expande
+  para comparar as manchetes lado a lado (a combinação é automática, pelos títulos).
+- **Resumo do dia** (top 5 Brasil + top 5 mundo), aviso de notícias novas desde a última visita,
+  abas **Salvos** e **Curtidos**, e matérias já lidas aparecem esmaecidas.
+- No computador, o layout usa barra lateral e 2–3 colunas; no celular, uma coluna.

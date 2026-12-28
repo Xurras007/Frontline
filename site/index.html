@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#000000">
+<meta name="description" content="Notícias do Brasil e do mundo, só de fontes públicas, oficiais e imprensa confiável — sem algoritmo.">
 <title>FRONTLINE</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -12,20 +13,43 @@
 </head>
 <body>
 <header>
-  <h1>FRONTLINE</h1>
-  <button id="atualizar" aria-label="Atualizar">↻</button>
+  <button id="titulo" title="Voltar ao topo"><h1>FRONTLINE</h1></button>
+  <span id="atualizado" role="status"></span>
+  <button id="atualizar" aria-label="Atualizar" title="Atualizar">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
 </header>
-<main>
-  <div id="stories"></div>
-  <div id="filtros"></div>
-  <p id="aviso" role="status">Carregando…</p>
-  <div id="feed"></div>
-  <button id="mais" hidden>Ver mais</button>
-</main>
+<p id="proposta">Notícias do Brasil e do mundo, só de fontes públicas, oficiais e imprensa confiável — sem algoritmo.</p>
+<div class="layout">
+  <aside id="lateral">
+    <div id="busca-caixa">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="busca" type="search" placeholder="Buscar notícia, tema ou fonte…" aria-label="Buscar">
+    </div>
+    <div id="stories-caixa">
+      <h2 class="rotulo">Fontes</h2>
+      <div id="stories"></div>
+    </div>
+    <div id="filtros"></div>
+    <div id="categorias"></div>
+  </aside>
+  <main>
+    <div id="novidades" hidden></div>
+    <section id="resumo-dia" hidden></section>
+    <div id="chips"></div>
+    <p id="aviso" role="status">Carregando…</p>
+    <div id="cabecalho-aba"></div>
+    <div id="feed"></div>
+    <button id="mais" hidden>Ver mais</button>
+  </main>
+</div>
+<button id="topo" aria-label="Voltar ao topo" title="Voltar ao topo" hidden>↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
 <nav>
-  <button data-aba="inicio" class="on">⌂<span>Feed</span></button>
-  <button data-aba="salvos">🔖<span>Salvos</span></button>
-  <button data-aba="fontes">ⓘ<span>Fontes</span></button>
+  <button data-aba="inicio" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8M5 10v10h5v-6h4v6h5V10" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Feed</span></button>
+  <button data-aba="salvos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Salvos</span><em id="badge-salvos" hidden></em></button>
+  <button data-aba="curtidos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.6-9.3-9A5.2 5.2 0 0 1 12 6.4 5.2 5.2 0 0 1 21.3 11C19 15.4 12 20 12 20z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Curtidos</span></button>
+  <button data-aba="fontes"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6M12 7.5v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Fontes</span></button>
 </nav>
 <script src="app.js"></script>
 </body>
