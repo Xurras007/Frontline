@@ -35,7 +35,32 @@ FONTES = [
         "https://rss.dw.com/rdf/rss-en-world", "https://rss.dw.com/rdf/rss-en-all"]},
     {"nome": "Al Jazeera", "lang": "en", "tipo": "emissora financiada pelo Catar", "escopo": "mundo", "cor": "#a86f12", "urls": [
         "https://www.aljazeera.com/xml/rss/all.xml"]},
+    {"nome": "g1", "lang": "pt", "tipo": "portal privado (Globo)", "escopo": "geral", "cor": "#c4170c", "juntar": True, "urls": [
+        "https://g1.globo.com/rss/g1/politica/",
+        "https://g1.globo.com/rss/g1/mundo/"]},
+    {"nome": "Folha de S.Paulo", "lang": "pt", "tipo": "jornal privado (Grupo Folha)", "escopo": "geral", "cor": "#444444", "juntar": True, "urls": [
+        "https://feeds.folha.uol.com.br/poder/rss091.xml",
+        "https://feeds.folha.uol.com.br/mundo/rss091.xml"]},
+    {"nome": "Prensa Latina", "lang": "en", "tipo": "agência estatal de Cuba", "escopo": "mundo", "cor": "#1b3a8a", "urls": [
+        "https://www.plenglish.com/feed/",
+        "https://www.plenglish.com/rss/"]},
 ]
+
+# Avisos. "sempre": mostrado em toda notícia da fonte.
+# "casa": mostrado quando o título ou trecho fala de quem controla ou abriga a fonte.
+AVISOS = {
+    "Prensa Latina": {"sempre": "Agência do Estado cubano, sem independência editorial segundo o State Media Monitor. Pode ter viés.",
+                      "casa": (r"cuba|havana", "Fala de Cuba: a fonte é parte interessada.")},
+    "Al Jazeera": {"casa": (r"qatar|catar|doha", "Fala do Catar, que financia a emissora.")},
+    "Agência Brasil": {"casa": (r"lula|planalto|governo federal", "Agência do governo federal falando do próprio governo.")},
+    "Senado Notícias": {"casa": (r"senado|senador", "Canal oficial falando da própria instituição.")},
+    "Câmara dos Deputados": {"casa": (r"camara|deputad", "Canal oficial falando da própria instituição.")},
+    "BBC News Brasil": {"casa": (r"reino unido|britanic", "Emissora pública britânica falando do Reino Unido.")},
+    "BBC World": {"casa": (r"\buk\b|britain|british", "Emissora pública britânica falando do Reino Unido.")},
+    "DW Brasil": {"casa": (r"alemanha|alema[o ]", "Emissora pública alemã falando da Alemanha.")},
+    "DW English": {"casa": (r"german", "Emissora pública alemã falando da Alemanha.")},
+    "NPR World": {"casa": (r"\bu\.?s\.?\b|united states|american|washington|white house", "Rádio dos EUA falando dos EUA.")},
+}
 
 BRASIL = ("lula bolsonaro congresso senado senador deputad camara stf supremo tse planalto ministro ministra ministerio "
           "governo governador prefeit eleicao eleicoes eleitoral partido politica reforma orcamento pec presidente "
@@ -76,6 +101,8 @@ def local(tag):
 def data_de(s):
     if not s:
         return None
+    for pt, en in (("Fev", "Feb"), ("Abr", "Apr"), ("Mai", "May"), ("Ago", "Aug"), ("Set", "Sep"), ("Out", "Oct"), ("Dez", "Dec")):
+        s = re.sub(rf"\b{pt}\b", en, s)
     try:
         d = parsedate_to_datetime(s.strip())
     except (TypeError, ValueError):
@@ -122,6 +149,46 @@ def classificar(fonte, titulo, resumo, link):
         return "brasil"
     return None
 
+def aviso(nome, titulo, resumo):
+    regra = AVISOS.get(nome, {})
+    partes = [regra["sempre"]] if "sempre" in regra else []
+    if "casa" in regra and re.search(regra["casa"][0], normal(f"{titulo} {resumo}")):
+        partes.append(regra["casa"][1])
+    return " ".join(partes)
+
+# Para achar a mesma notícia em outras fontes, palavras equivalentes em PT e EN viram uma só.
+SINONIMOS = {"eua": "us usa estados unidos united states american americano washington trump",
+             "ataque": "ataques attack attacks strike strikes bombardeio bombing bombs bombardeia atacam ataca",
+             "guerra": "war", "russia": "russian russo russa moscow moscou kremlin", "ucrania": "ukraine ukrainian ucraniano",
+             "china": "chinese chines beijing pequim", "cuba": "cuban cubano cubana havana", "israel": "israeli israelense",
+             "gaza": "palestinians palestinos", "ira": "iran iranian iraniano tehran", "eleicao": "eleicoes election elections vote",
+             "condena": "condemns condemn condemnation condenam repudia", "brasil": "brazil brazilian brasileiro",
+             "venezuela": "venezuelan venezuelano", "europa": "europe european europeu", "tarifa": "tarifas tariff tariffs",
+             "acordo": "deal agreement", "paz": "peace", "cessar": "ceasefire", "presidente": "president",
+             "governo": "government", "morte": "mortes mortos killed dead dies morre"}
+CANON = {palavra: chave for chave, lista in SINONIMOS.items() for palavra in lista.split()}
+VAZIAS = set("a o as os de da do das dos em no na nos nas e que um uma para por com sobre apos diz afirma fala mais se ao "
+             "the of in on to and for with after says say is are as at by from new over its it his her will be has have "
+             "estados unidos united".split()) - {"estados", "unidos", "united"}
+
+def chaves(titulo):
+    texto = normal(titulo).replace("estados unidos", "eua").replace("united states", "eua").replace("u.s.", "eua")
+    return {CANON.get(p, p) for p in re.findall(r"[a-z0-9]+", texto) if p not in VAZIAS and len(p) > 1}
+
+def relacionar(itens):
+    marcas = [(i, chaves(i["titulo"]), data_de(i["data"])) for i in itens]
+    for item, a, quando in marcas:
+        achados = {}
+        for outro, b, outra in marcas:
+            if outro["fonte"] == item["fonte"] or (quando and outra and abs(quando - outra) > timedelta(hours=48)):
+                continue
+            comuns = len(a & b)
+            nota = comuns / len(a | b) if a | b else 0
+            if (comuns >= 3 and nota >= 0.18) or (comuns >= 2 and nota >= 0.35):
+                if nota > achados.get(outro["fonte"], (0, ""))[0]:
+                    achados[outro["fonte"]] = (nota, outro["id"])
+        item["relacionadas"] = [i for _, i in sorted(achados.values(), reverse=True)[:6]]
+
 def interpretar(fonte, xml, agora):
     raiz = ET.fromstring(xml)
     itens = []
@@ -154,6 +221,7 @@ def interpretar(fonte, xml, agora):
             "id": hashlib.sha1(link.encode()).hexdigest()[:14],
             "titulo": titulo, "resumo": resumo, "link": link,
             "imagem": imagem(campos, html.unescape(brutos)),
+            "aviso": aviso(fonte["nome"], titulo, resumo),
             "data": min(data, agora).astimezone(timezone.utc).isoformat() if data else None,
             "fonte": fonte["nome"], "tipo": fonte["tipo"], "cor": fonte["cor"],
             "lang": fonte["lang"], "tema": tema,
@@ -178,6 +246,9 @@ SITES = {
     "NPR World": "https://www.npr.org/",
     "DW English": "https://www.dw.com/en/",
     "Al Jazeera": "https://www.aljazeera.com/",
+    "g1": "https://g1.globo.com/",
+    "Folha de S.Paulo": "https://www.folha.uol.com.br/",
+    "Prensa Latina": "https://www.plenglish.com/",
 }
 
 def icone(site):
@@ -199,14 +270,17 @@ def icone(site):
 
 def coletar(fonte, agora):
     erro = "sem notícias recentes"
+    juntos = []
     for url in fonte["urls"]:
         try:
             itens = interpretar(fonte, baixar(url), agora)
-            if itens:
-                return itens, None
+            juntos += itens
+            if itens and not fonte.get("juntar"):
+                break  # endereços alternativos: basta o primeiro que responder
         except Exception as e:  # uma fonte fora do ar não derruba as outras
             erro = f"{type(e).__name__}: {e}"[:120]
-    return [], erro
+    juntos.sort(key=lambda i: i["data"] or "", reverse=True)
+    return juntos[:25], None if juntos else erro
 
 def main(destino="site/noticias.json"):
     agora = datetime.now(timezone.utc)
@@ -228,6 +302,7 @@ def main(destino="site/noticias.json"):
     if not todos:
         raise SystemExit("Nenhuma fonte respondeu; a versão publicada anterior foi mantida.")
     todos.sort(key=lambda i: i["data"] or "", reverse=True)
+    relacionar(todos)
     with open(destino, "w", encoding="utf-8") as f:
         json.dump({"atualizado": agora.isoformat(), "fontes": status, "itens": todos}, f, ensure_ascii=False)
     print(f"Total: {len(todos)}")

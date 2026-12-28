@@ -10,7 +10,7 @@ let salvos = ler("fl-salvos", []), curtidos = ler("fl-curtidos", []);
 
 const sigla = n => ({ "Agência Brasil": "AB", "BBC News Brasil": "BBC", "BBC World": "BBC", "DW Brasil": "DW",
   "DW English": "DW", "Câmara dos Deputados": "CD", "Senado Notícias": "SF", "The Guardian": "G",
-  "NPR World": "NPR", "Al Jazeera": "AJ" }[n] || n.slice(0, 2).toUpperCase());
+  "NPR World": "NPR", "Al Jazeera": "AJ", "Folha de S.Paulo": "FSP", "Prensa Latina": "PL" }[n] || n.slice(0, 2).toUpperCase());
 
 // iniciais por baixo, ícone oficial por cima (se não carregar, ficam as iniciais)
 const avatar = (nome, url, tag = "span") => `<${tag} class="av">${esc(sigla(nome))}${
@@ -25,11 +25,27 @@ function quando(iso) {
   return `há ${Math.floor(min / 1440)} d`;
 }
 
+const outras = i => (i.relacionadas || []).map(id => dados.itens.find(x => x.id === id)).filter(Boolean);
+
+function comparar(item) {
+  const caixa = document.createElement("div");
+  caixa.className = "painel";
+  caixa.innerHTML = `<section><button class="fechar" aria-label="Fechar">×</button><h3>Mesmo assunto em outras fontes</h3>
+    <small>A combinação é automática, pelos títulos: confira se é o mesmo fato.</small>${[item, ...outras(item)].map(i => `
+    <a href="${esc(i.link)}" target="_blank" rel="noopener noreferrer" style="--c:${esc(i.cor)}">${avatar(i.fonte, i.icone)}
+      <span><small>${esc(i.fonte)} · ${esc(i.tipo)}</small><b lang="${esc(i.lang)}">${esc(i.titulo)}</b>
+      ${i.aviso ? `<em>⚠ ${esc(i.aviso)}</em>` : ""}</span></a>`).join("")}</section>`;
+  caixa.onclick = e => { if (e.target === caixa || e.target.closest(".fechar")) caixa.remove(); };
+  document.body.append(caixa);
+  conferirImagens();
+}
+
 function post(i) {
   const salvo = salvos.some(s => s.id === i.id), curtido = curtidos.includes(i.id);
   return `<article data-id="${esc(i.id)}" style="--c:${esc(i.cor)}">
     <div class="topo">${avatar(i.fonte, i.icone)}<div><b>${esc(i.fonte)}</b>
       <small>${esc(i.tipo)} · ${i.lang === "pt" ? "PT" : "EN"} · ${i.tema === "brasil" ? "Brasil" : "Mundo"}</small></div></div>
+    ${i.aviso ? `<p class="alerta">⚠ ${esc(i.aviso)}</p>` : ""}
     <div class="midia">${i.imagem ? `<img src="${esc(i.imagem)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ""}
       <h2 lang="${esc(i.lang)}">${esc(i.titulo)}</h2></div>
     <div class="acoes">
@@ -38,6 +54,7 @@ function post(i) {
       <button data-acao="salvar" class="${salvo ? "on" : ""}" aria-label="Salvar">${salvo ? "★" : "☆"}</button>
       <a href="${esc(i.link)}" target="_blank" rel="noopener noreferrer">Ler na fonte ↗</a></div>
     ${i.resumo ? `<p class="legenda" lang="${esc(i.lang)}">${esc(i.resumo)}</p>` : ""}
+    ${outras(i).length ? `<button class="outras" data-outras="${esc(i.id)}">Ver em outras fontes (${outras(i).length}) ›</button>` : ""}
     <time>${quando(i.data)}</time></article>`;
 }
 
@@ -55,7 +72,7 @@ function desenhar() {
 
   if (aba === "fontes") {
     $("#mais").hidden = true;
-    $("#aviso").textContent = "A lista é uma escolha editorial, não uma garantia: compare fontes em temas polêmicos.";
+    $("#aviso").textContent = "Nenhuma fonte é neutra. A lista é uma escolha editorial: compare em temas polêmicos.";
     $("#feed").innerHTML = dados.fontes.map(f => `<div class="fonte" style="--c:${esc(f.cor || "#444")}">${avatar(f.nome, f.icone)}<div><b>${esc(f.nome)}</b>
       <small>${esc(f.tipo)} · ${f.lang.toUpperCase()} · ${f.erro ? "fora do ar na última coleta" : f.quantidade + " notícias"}</small></div></div>`).join("");
     conferirImagens();
@@ -92,6 +109,7 @@ document.addEventListener("click", async e => {
   if (!b) return;
   if (b.classList.contains("legenda")) return void b.classList.toggle("aberta");
   const d = b.dataset;
+  if (d.outras) return comparar([...dados.itens, ...salvos].find(i => i.id === d.outras));
   if (b.id === "atualizar") { limite = 15; return carregar(); }
   if (b.id === "mais") limite += 15;
   else if (d.aba) { aba = d.aba; limite = 15; scrollTo(0, 0); }
