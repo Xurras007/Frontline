@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Lê os feeds RSS das fontes e grava site/noticias.json. Só usa a biblioteca padrão."""
 import concurrent.futures as cf
-import hashlib, html, json, re, unicodedata, urllib.request
+import gzip, hashlib, html, json, re, unicodedata, urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
@@ -44,6 +44,36 @@ FONTES = [
     {"nome": "Prensa Latina", "lang": "en", "tipo": "agência estatal de Cuba", "escopo": "mundo", "cor": "#1b3a8a", "urls": [
         "https://www.plenglish.com/feed/",
         "https://www.plenglish.com/rss/"]},
+    {"nome": "ONU News Português", "dias": 14, "limite": 12, "lang": "pt", "tipo": "agência oficial da ONU", "escopo": "mundo", "cor": "#009edb", "urls": [
+        "https://news.un.org/feed/subscribe/pt/news/all/rss.xml"]},
+    {"nome": "ONU News English", "dias": 14, "limite": 12, "lang": "en", "tipo": "agência oficial da ONU", "escopo": "mundo", "cor": "#009edb", "urls": [
+        "https://news.un.org/feed/subscribe/en/news/all/rss.xml"]},
+    {"nome": "Agência Pública", "dias": 14, "limite": 12, "lang": "pt", "tipo": "jornalismo investigativo sem fins lucrativos", "escopo": "geral", "amplo": True, "cor": "#e94f37", "urls": [
+        "https://apublica.org/feed/"]},
+    {"nome": "Nexo Jornal", "lang": "pt", "tipo": "jornal digital privado independente", "escopo": "geral", "amplo": True, "cor": "#1a1a2e", "urls": [
+        "https://www.nexojornal.com.br/rss.xml"]},
+    {"nome": "Poder360", "lang": "pt", "tipo": "jornal digital privado", "escopo": "geral", "amplo": True, "cor": "#d32f2f", "urls": [
+        "https://www.poder360.com.br/feed/"]},
+    {"nome": "InfoMoney", "lang": "pt", "tipo": "portal privado de economia (grupo XP)", "escopo": "geral", "amplo": True, "cor": "#0b3d66", "urls": [
+        "https://www.infomoney.com.br/feed/"]},
+    {"nome": "Mongabay Brasil", "dias": 14, "limite": 12, "lang": "pt", "tipo": "jornalismo ambiental sem fins lucrativos", "escopo": "geral", "amplo": True, "cor": "#2e7d32", "urls": [
+        "https://brasil.mongabay.com/feed/"]},
+    {"nome": "The Conversation Brasil", "dias": 14, "limite": 12, "lang": "pt", "tipo": "divulgação acadêmica sem fins lucrativos", "escopo": "geral", "amplo": True, "cor": "#d8352a", "urls": [
+        "https://theconversation.com/br/articles.atom"]},
+    {"nome": "The Conversation", "dias": 14, "limite": 12, "lang": "en", "tipo": "divulgação acadêmica sem fins lucrativos", "escopo": "mundo", "cor": "#d8352a", "urls": [
+        "https://theconversation.com/global/articles.atom"]},
+    {"nome": "Vatican News", "lang": "pt", "tipo": "mídia oficial da Santa Sé (Igreja Católica)", "escopo": "mundo", "cor": "#8a6d1d", "urls": [
+        "https://www.vaticannews.va/pt.rss.xml"]},
+    {"nome": "CBC News", "lang": "en", "tipo": "emissora pública canadense", "escopo": "mundo", "cor": "#c8102e", "urls": [
+        "https://www.cbc.ca/webfeed/rss/rss-world"]},
+    {"nome": "ABC News Austrália", "lang": "en", "tipo": "emissora pública australiana", "escopo": "mundo", "cor": "#0057a8", "urls": [
+        "https://www.abc.net.au/news/feed/45910/rss.xml",
+        "https://www.abc.net.au/news/feed/51120/rss.xml"]},
+    {"nome": "PBS NewsHour", "lang": "en", "tipo": "emissora pública dos EUA", "escopo": "mundo", "cor": "#2638c4", "urls": [
+        "https://www.pbs.org/newshour/feeds/rss/world",
+        "https://www.pbs.org/newshour/feeds/rss/headlines"]},
+    {"nome": "Sky News", "lang": "en", "tipo": "emissora privada britânica (Comcast)", "escopo": "mundo", "cor": "#7b1fa2", "urls": [
+        "https://feeds.skynews.com/feeds/rss/world.xml"]},
 ]
 
 # Avisos. "sempre": mostrado em toda notícia da fonte.
@@ -60,6 +90,15 @@ AVISOS = {
     "DW Brasil": {"casa": (r"alemanha|alema[o ]", "Emissora pública alemã falando da Alemanha.")},
     "DW English": {"casa": (r"german", "Emissora pública alemã falando da Alemanha.")},
     "NPR World": {"casa": (r"\bu\.?s\.?\b|united states|american|washington|white house", "Rádio dos EUA falando dos EUA.")},
+    "Vatican News": {"sempre": "Mídia oficial da Santa Sé: representa a posição da Igreja Católica.",
+                     "casa": (r"papa|vaticano|igreja catolica", "Fala da Igreja Católica: a fonte é parte interessada.")},
+    "ONU News Português": {"casa": (r"\bonu\b|nacoes unidas", "Canal oficial da ONU falando da própria organização.")},
+    "ONU News English": {"casa": (r"\bun\b|united nations", "Canal oficial da ONU falando da própria organização.")},
+    "CBC News": {"casa": (r"canad", "Emissora pública canadense falando do Canadá.")},
+    "ABC News Austrália": {"casa": (r"australi", "Emissora pública australiana falando da Austrália.")},
+    "PBS NewsHour": {"casa": (r"\bu\.?s\.?\b|united states|american|washington|white house", "Emissora dos EUA falando dos EUA.")},
+    "Sky News": {"casa": (r"\buk\b|britain|british", "Emissora britânica falando do Reino Unido.")},
+    "InfoMoney": {"casa": (r"\bxp\b", "Portal do grupo XP falando de empresa do próprio grupo.")},
 }
 
 BRASIL = ("lula bolsonaro congresso senado senador deputad camara stf supremo tse planalto ministro ministra ministerio "
@@ -137,6 +176,23 @@ def imagem(campos, brutos):
     # a BBC manda miniatura de 240px; o mesmo endereço existe maior
     return re.sub(r"(ichef\.bbci\.co\.uk/(?:ace/(?:standard|ws)|news))/240/", r"\1/800/", melhor)
 
+CATEGORIAS = [
+    ("Meio ambiente", "clima ambiental ambiente floresta amazonia desmatamento aquecimento biodiversidade carbono poluicao enchente seca queimada manguezal rio mar oceano"),
+    ("Economia", "economia economico mercado bolsa dolar juros inflacao banco investimento financa fiscal imposto tributo pib emprego salario comercio industria agronegocio petroleo energia preco"),
+    ("Saúde", "saude vacina doenca hospital sus pandemia virus cancer medicamento tratamento"),
+    ("Ciência", "ciencia cientifico pesquisa estudo universidade espaco nasa tecnologia inteligencia artificial"),
+    ("Cultura", "cultura arte livro filme musica teatro museu literatura festival"),
+    ("Política", "politica congresso senado camara deputado eleicao eleicoes governo presidente ministro partido stf supremo democracia"),
+    ("Mundo", "guerra conflito onu china russia ucrania israel gaza iran trump europa venezuela argentina"),
+]
+
+def categoria_de(titulo, resumo, tags):
+    texto = normal(f"{titulo} {resumo} {' '.join(tags)}")
+    for nome, termos in CATEGORIAS:
+        if tem(texto, termos.split()):
+            return nome
+    return "Sociedade"
+
 def classificar(fonte, titulo, resumo, link):
     texto = normal(f"{titulo} {resumo}")
     if FORA.search(texto + " " + link.lower()):
@@ -147,6 +203,9 @@ def classificar(fonte, titulo, resumo, link):
         return "mundo"
     if tem(texto, BRASIL):
         return "brasil"
+    # fontes amplas (economia, ambiente, ciência...): entra, com o tema padrão do idioma
+    if fonte.get("amplo"):
+        return "brasil" if fonte["lang"] == "pt" else "mundo"
     return None
 
 def aviso(nome, titulo, resumo):
@@ -209,10 +268,10 @@ def interpretar(fonte, xml, agora):
             continue
         brutos = " ".join(texto(n) for n in ("description", "encoded", "content", "summary"))
         resumo = limpar(texto("description", "summary", "encoded", "content"))
-        if len(resumo) > 320:
-            resumo = resumo[:320].rsplit(" ", 1)[0] + "…"
+        if len(resumo) > 1200:
+            resumo = resumo[:1200].rsplit(" ", 1)[0] + "…"
         data = data_de(texto("pubdate", "date", "published", "updated"))
-        if data and data < agora - timedelta(days=4):
+        if data and data < agora - timedelta(days=fonte.get("dias", 4)):
             continue
         tema = classificar(fonte, titulo, resumo, link)
         if not tema:
@@ -225,14 +284,18 @@ def interpretar(fonte, xml, agora):
             "data": min(data, agora).astimezone(timezone.utc).isoformat() if data else None,
             "fonte": fonte["nome"], "tipo": fonte["tipo"], "cor": fonte["cor"],
             "lang": fonte["lang"], "tema": tema,
+            "categoria": categoria_de(titulo, resumo, [el.text or "" for el in no if local(el.tag) == "category"]),
         })
     itens.sort(key=lambda i: i["data"] or "", reverse=True)
-    return itens[:25]
+    return itens[:fonte.get("limite", 25)]
 
 def baixar(url):
     pedido = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; FrontlineRSS/1.0)"})
     with urllib.request.urlopen(pedido, timeout=25) as r:
-        return r.read(5_000_000)
+        dados = r.read(5_000_000)
+    if dados[:2] == b"\x1f\x8b":  # alguns servidores mandam gzip sem avisar
+        dados = gzip.decompress(dados)
+    return dados
 
 # Página de cada portal, de onde sai o ícone oficial usado na "conta".
 SITES = {
@@ -249,6 +312,20 @@ SITES = {
     "g1": "https://g1.globo.com/",
     "Folha de S.Paulo": "https://www.folha.uol.com.br/",
     "Prensa Latina": "https://www.plenglish.com/",
+    "ONU News Português": "https://news.un.org/pt/",
+    "ONU News English": "https://news.un.org/en/",
+    "Agência Pública": "https://apublica.org/",
+    "Nexo Jornal": "https://www.nexojornal.com.br/",
+    "Poder360": "https://www.poder360.com.br/",
+    "InfoMoney": "https://www.infomoney.com.br/",
+    "Mongabay Brasil": "https://brasil.mongabay.com/",
+    "The Conversation Brasil": "https://theconversation.com/br",
+    "The Conversation": "https://theconversation.com/global",
+    "Vatican News": "https://www.vaticannews.va/pt.html",
+    "CBC News": "https://www.cbc.ca/news",
+    "ABC News Austrália": "https://www.abc.net.au/news",
+    "PBS NewsHour": "https://www.pbs.org/newshour/",
+    "Sky News": "https://news.sky.com/",
 }
 
 def icone(site):
@@ -280,7 +357,7 @@ def coletar(fonte, agora):
         except Exception as e:  # uma fonte fora do ar não derruba as outras
             erro = f"{type(e).__name__}: {e}"[:120]
     juntos.sort(key=lambda i: i["data"] or "", reverse=True)
-    return juntos[:25], None if juntos else erro
+    return juntos[:fonte.get("limite", 25)], None if juntos else erro
 
 def main(destino="site/noticias.json"):
     agora = datetime.now(timezone.utc)
@@ -288,7 +365,7 @@ def main(destino="site/noticias.json"):
     with cf.ThreadPoolExecutor(6) as pool:
         icones = dict(zip(SITES, pool.map(icone, SITES.values())))
         for fonte, (itens, erro) in zip(FONTES, pool.map(lambda f: coletar(f, agora), FONTES)):
-            status.append({"nome": fonte["nome"], "tipo": fonte["tipo"], "lang": fonte["lang"],
+            status.append({"nome": fonte["nome"], "tipo": fonte["tipo"], "lang": fonte["lang"], "escopo": fonte["escopo"],
                            "quantidade": len(itens), "erro": erro,
                            "icone": icones.get(fonte["nome"], ""), "cor": fonte["cor"]})
             print(f"{fonte['nome']}: {len(itens)}" + (f"  ({erro})" if erro else ""))
