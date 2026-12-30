@@ -1,648 +1,705 @@
 {
-  "schema_version": 1,
-  "nota": "Camada editorial do FRONTLINE, separada do feed (noticias.json). Editar via PR, como código. selo: 'revisado' = contexto assistido por IA e revisado por humano; 'em-revisao' = assistido por IA, aguardando revisão humana. Dossiê e contexto geopolítico sensível nunca vão ao ar como 100% IA. Associação notícia↔dossiê exige termo central (palavras_chave) + termo de contexto da crise (contexto_chave). Fontes são {texto, url} clicáveis para o leitor conferir.",
-  "dossies": [
+ "schema_version": 1,
+ "nota": "Camada editorial do FRONTLINE, separada do feed (noticias.json). Editar via PR, como código. selo: 'revisado' = contexto assistido por IA e revisado por humano; 'em-revisao' = assistido por IA, aguardando revisão humana. Dossiê e contexto geopolítico sensível nunca vão ao ar como 100% IA. Associação notícia↔dossiê exige termo central (palavras_chave) + termo de contexto da crise (contexto_chave). Fontes são {texto, url} clicáveis para o leitor conferir.",
+ "dossies": [
+  {
+   "slug": "eua-cuba",
+   "titulo": "EUA × Cuba: o ataque de dezembro de 2026",
+   "resumo_curto": "Bombardeio americano em Havana, condenação internacional e risco de espiral no Caribe.",
+   "selo": "revisado",
+   "atualizado_em": "2026-12-30T08:05:00-03:00",
+   "paises": [
+    "US",
+    "CU"
+   ],
+   "palavras_chave": [
+    "cuba",
+    "havana",
+    "guantanamo",
+    "diaz-canel"
+   ],
+   "resumo": "Na madrugada de segunda-feira, 28 de dezembro de 2026, os Estados Unidos bombardearam instalações militares em Havana. O presidente Donald Trump anunciou a operação dizendo que destruiu um programa cubano de drones e mísseis que ameaçaria a segurança americana, e ameaçou um ataque maior se Cuba reagir. Horas depois, em entrevista ao Wall Street Journal, Trump disse que novos ataques não são esperados (“we are not looking for that”), condicionando uma mudança de postura a uma retaliação cubana; em coletiva no mesmo dia em Mar-a-Lago, chamou o bombardeio de “phase one” (fase um), disse que pode “go all the way” (“ir até o fim”), que “Cuba will be free” e que novos ataques são possíveis se a liderança cubana não capitular às exigências americanas — não só em caso de retaliação; o secretário de Estado Marco Rubio sugeriu mudança de regime como objetivo final. As falas do mesmo dia estão em tensão: ao Wall Street Journal, Trump disse que novos ataques não são esperados; na coletiva, condicionou a pausa à capitulação de Havana. O governo cubano confirmou os ataques, chamou a ação de agressão e violação do direito internacional, rompeu relações diplomáticas com Washington e afirmou que responderá a novas agressões em legítima defesa. O secretário-geral da ONU, António Guterres, condenou o ataque como violação do direito internacional e da Carta da ONU e pediu contenção e diálogo; Rússia, China e Cuba pediram reunião de emergência do Conselho de Segurança. A maioria dos governos que se manifestaram — incluindo Brasil, México, França, China, Rússia e Irã — condenou a operação; Argentina e Colômbia apoiaram Washington. O episódio é o ponto mais grave em décadas de uma hostilidade que dura desde 1959, e o risco imediato é uma espiral de retaliação no Caribe. A sessão de emergência do Conselho de Segurança, em 29/12, terminou sem nenhuma ação aprovada após cerca de 3,5 horas de críticas e da defesa americana; senadores democratas exigiram que Trump responda até 4/1/2027 sobre base legal, custos e planos futuros.",
+   "por_que_importa": "É o primeiro ataque direto dos EUA ao território cubano nesta escala em gerações, acontece a ~150 km da Flórida, testa os limites do direito internacional sobre uso da força e pode arrastar aliados dos dois lados — inclusive o Brasil, que já se posicionou oficialmente contra a operação.",
+   "confirmado": [
+    "Houve bombardeio americano a alvos militares em Havana na madrugada de 28/12. Trump anunciou; Cuba confirmou.",
+    "Trump ameaçou ampliar a ofensiva se houver reação cubana e disse ao Wall Street Journal que novos ataques não são esperados (“we are not looking for that”) se Cuba não retaliar; na coletiva em Mar-a-Lago, porém, chamou o ataque de “phase one”, disse que pode “go all the way”, que “Cuba will be free” e que novos ataques são possíveis se a liderança cubana não capitular às exigências americanas. Rubio sugeriu mudança de regime como objetivo final.",
+    "Havana rompeu/suspendeu relações diplomáticas com Washington e deu prazo para diplomatas americanos deixarem a ilha.",
+    "O secretário-geral da ONU, António Guterres, condenou o ataque como violação do direito internacional e da Carta da ONU e pediu contenção, desescalada e diálogo.",
+    "Rússia, China e Cuba pediram reunião de emergência do Conselho de Segurança da ONU; Cuba também pediu reunião da Assembleia Geral. A sessão entrou no calendário oficial do Conselho e ocorreu na terça-feira (29/12), às 10h de Nova York (meio-dia em Brasília), sobre ameaças à paz e à segurança internacionais: Guterres repetiu a condenação como violação do direito internacional, Rússia e China condenaram o ataque, o Reino Unido disse não poder apoiá-lo sem evidência e o embaixador americano Mike Waltz defendeu a operação. A sessão terminou sem nenhuma ação aprovada, após cerca de 3,5 horas.",
+    "Democratas, que assumem o controle do Congresso em 3/1/2027, prometeram audiências, votos para barrar ações militares não autorizadas e recusa de financiamento para operações em Cuba; líderes democratas disseram não ter sido consultados antes do ataque (Trump afirmou ter informado o Congresso).",
+    "O Reino Unido disse não poder apoiar o ataque: o chanceler Ed Miliband afirmou não ter visto evidência que justifique a ação no direito internacional, disse que Londres não foi informada antes e que falou com Marco Rubio pedindo desescalada; o primeiro-ministro Andy Burnham repetiu a posição. Miliband parou antes de declarar o ataque ilegal — diferente de Macron, que condenou como violação do direito internacional.",
+    "Segundo o senador Mark Warner, o diretor da CIA, John Ratcliffe, e o chefe de inteligência, Jay Clayton, devem depor em sessões sigilosas ao Comitê de Inteligência do Senado na semana que vem; Warner e Chuck Schumer disseram, após briefing com autoridades do governo Trump, não ter visto inteligência de ameaça iminente cubana.",
+    "Senadores democratas publicaram carta em 29/12 exigindo que Trump pare novas ações militares contra Cuba e responda até segunda-feira, 4/1/2027, sobre base legal, custos e planos futuros.",
+    "Mais de 100 juristas de direito internacional baseados nos EUA assinaram carta, publicada no Just Security, chamando o ataque de “manifestly unlawful” (manifestamente ilegal) e de ato de agressão em violação à Carta da ONU."
+   ],
+   "alegado": [
+    "Que os alvos faziam parte de um programa de drones/mísseis capaz de ameaçar os EUA. Trump afirmou; a evidência pública até agora são poucas imagens divulgadas pelo governo americano, e especialistas em armas que as examinaram duvidam da ameaça: fios expostos, peças comerciais e motores elétricos rudimentares, com alcance provavelmente muito limitado — um especialista europeu chamou o material de “experimento de garagem”, e até Elliott Abrams, ex-enviado de Trump, questionou a justificativa. Autoridades brasileiras também questionaram a plausibilidade da ameaça. A posição britânica de não apoiar sem evidência e as declarações de Warner e Schumer reforçam a dúvida sobre a justificativa, mas não provam a ausência de um programa.",
+    "A extensão exata dos danos: Washington fala em instalação militar e estaleiro naval no porto de Havana destruídos; relatos falam em armazéns de drones aéreos e subaquáticos. O governo cubano disse que o ataque foi localizado e deixou uma pessoa ferida.",
+    "Segundo fontes ouvidas pela Reuters, no verão de 2025 Trump foi informado por inteligência israelense de que o Irã teria entregue drones a Cuba que poderiam atacar os EUA (um alvo cogitado seria Mar-a-Lago). A inteligência americana não corroborou essa informação: indica que Cuba tentou adquirir tecnologia do Irã, mas não confirma entrega de drones nem plano de ataque. É alegação atribuída, não fato confirmado."
+   ],
+   "incerto": "Quais são as exigências concretas a Havana (Trump falou em “a lot of asks”, sem detalhar), se há um canal real de conversa (Trump diz que Rubio falou com líderes cubanos; Havana nega conversas), se haverá novos ataques — e o que “phase one” significa na prática —, se Cuba retaliará, se a sessão do Conselho de Segurança de 29/12 terá desdobramento (resolução, veto americano ou ida à Assembleia Geral) e o que os depoimentos sigilosos ao Senado revelarão.",
+   "linha_do_tempo": [
+    [
+     "1898–1958",
+     "Após a guerra contra a Espanha, Cuba fica sob forte influência americana; a base de Guantánamo é arrendada aos EUA em 1903 e permanece até hoje, contra a vontade de Havana."
+    ],
+    [
+     "1959",
+     "A Revolução Cubana derruba Batista; o novo governo se aproxima da URSS e nacionaliza bens americanos."
+    ],
+    [
+     "1960–62",
+     "Washington impõe o embargo econômico (o “bloqueio”, na linguagem cubana e brasileira), rompe relações, apoia a invasão fracassada da Baía dos Porcos (1961) e enfrenta a Crise dos Mísseis (1962), o momento mais próximo de uma guerra nuclear na Guerra Fria."
+    ],
+    [
+     "Décadas seguintes",
+     "Embargo mantido, Cuba aliada de URSS e depois Rússia/China; tentativas de aproximação (Obama, 2014–16) revertidas depois."
+    ],
+    [
+     "2026",
+     "Segundo relatos da imprensa, a pressão americana se intensificou ao longo do ano, incluindo bloqueio de combustível à ilha após a intervenção dos EUA na Venezuela cortar o petróleo venezuelano subsidiado a Cuba."
+    ],
+    [
+     "11–12/12/2026",
+     "Imprensa americana relata planos de ação militar e até oferta de exílio a líderes cubanos, com ameaça implícita."
+    ],
+    [
+     "17–22/12/2026",
+     "Planejamento militar relatado; Comando Sul anuncia exercícios marítimos e anfíbios em Guantánamo; centenas de militares enviados à base; voos de reconhecimento ao redor da ilha aumentam."
+    ],
+    [
+     "19–20/12/2026",
+     "Díaz-Canel promete que Cuba será “um inferno na Terra para qualquer invasor” e diz que o país está em prontidão de combate."
+    ],
+    [
+     "23/12/2026",
+     "Brasil alerta, em nota, que manobras americanas perto de Cuba são risco à paz regional."
+    ],
+    [
+     "24/12/2026",
+     "Trump diz que decidirá “nas próximas duas semanas” sobre ação militar e que Cuba não pode ter armas ofensivas."
+    ],
+    [
+     "25–26/12/2026",
+     "Aviões-tanque são deslocados para a Flórida; navio de guerra americano é filmado na costa cubana; Cuba mobiliza defesas."
+    ],
+    [
+     "28/12/2026, madrugada",
+     "Bombardeio a Havana. Trump anuncia sucesso e ameaça mais; Cuba condena e promete legítima defesa; Brasil, México, França, China, Rússia, Irã e outros condenam; Argentina e Colômbia apoiam Washington."
+    ],
+    [
+     "28/12/2026, tarde/noite",
+     "Trump diz ao Wall Street Journal que novos ataques não são esperados se Cuba não retaliar, mas na coletiva em Mar-a-Lago chama o bombardeio de “phase one”, diz que pode “go all the way” e condiciona novos ataques à capitulação de Havana; Rubio sugere mudança de regime. Especialistas questionam a ameaça dos drones nas fotos divulgadas. Guterres (ONU) condena o ataque como violação do direito internacional; Rússia, China e Cuba pedem reunião de emergência do Conselho de Segurança. Democratas prometem conter Trump quando assumirem o Congresso em 3/1."
+    ],
+    [
+     "29/12/2026",
+     "Reino Unido diz não poder apoiar o ataque sem evidência e sem ter sido informado antes. Sessão de emergência do Conselho de Segurança ocorre ao meio-dia (Brasília): Guterres, Rússia, China e Reino Unido criticam; EUA defendem a operação. Warner anuncia depoimentos sigilosos da CIA e da inteligência ao Senado na semana que vem. A sessão termina sem ação aprovada; senadores democratas exigem respostas de Trump até 4/1/2027; mais de 100 juristas chamam o ataque de manifestamente ilegal; a Reuters revela a inteligência israelense de 2025 sobre drones iranianos, sem corroboração americana."
+    ]
+   ],
+   "atores": [
+    [
+     "Estados Unidos (governo Trump)",
+     "Diz buscar neutralizar uma ameaça de drones/mísseis e impedir que Cuba tenha capacidade ofensiva perto da Flórida, mas o objetivo declarado se ampliou: na coletiva em Mar-a-Lago, Trump disse que pode “go all the way”, que “Cuba will be free” e condicionou novos ataques à capitulação da liderança cubana às exigências americanas (não detalhadas); Rubio sugeriu mudança de regime como objetivo final. Isso convive, em tensão, com a fala ao Wall Street Journal de que novos ataques não são esperados sem retaliação cubana. Críticos, inclusive dentro dos EUA, questionam a base legal e a evidência da ameaça. O secretário de Estado Marco Rubio, cubano-americano, é historicamente defensor de pressão máxima sobre Havana."
+    ],
+    [
+     "Congresso dos EUA (maioria democrata a partir de 3/1/2027)",
+     "Freio potencial a partir de janeiro: democratas prometeram audiências públicas, votos para impedir ações militares não autorizadas e recusa de financiamento para operações em Cuba, e disseram não ter sido consultados antes do ataque. A capacidade de conter o presidente é incerta, dado o poder de veto dele. Senadores democratas exigiram respostas de Trump até 4/1/2027 sobre base legal, custos e planos."
+    ],
+    [
+     "Cuba (governo Díaz-Canel)",
+     "Busca sobreviver como regime, manter soberania e dissuadir novos ataques sem dar pretexto para escalada maior — daí o discurso simultâneo de firmeza e prudência. A economia, já estrangulada pelo embargo e pela crise de combustível, é o ponto mais frágil."
+    ],
+    [
+     "Brasil e México",
+     "Defendem soberania, não intervenção e a América Latina/Caribe como zona de paz; o Brasil também pede o fim do embargo. Ambos tentam evitar um precedente de uso da força na região."
+    ],
+    [
+     "Rússia, China e Irã",
+     "Aliados de Havana; condenam como agressão e violação da Carta da ONU. O apoio tende a ser diplomático e econômico; apoio militar direto seria uma escalada de outra ordem."
+    ],
+    [
+     "Europa",
+     "Dividida no tom, mas França, Bélgica, Noruega e outros chamaram o ataque de violação do direito internacional; Alemanha disse não ver base legal suficiente; Itália pede contenção. O Reino Unido — aliado próximo dos EUA e membro permanente do Conselho de Segurança — disse não poder apoiar o ataque por não ter visto evidência que o justifique no direito internacional e por não ter sido informado antes; pediu desescalada a Rubio, mas parou antes de declarar a ação ilegal."
+    ],
+    [
+     "Argentina e Colômbia",
+     "Apoiaram a operação, alinhados a Trump e contrários ao governo cubano."
+    ],
+    [
+     "ONU",
+     "O secretário-geral António Guterres condenou o ataque como violação do direito internacional e da Carta da ONU, pediu contenção máxima, desescalada e diálogo. A sessão de emergência do Conselho de Segurança, pedida por Rússia, China e Cuba, ocorreu em 29/12 e terminou sem ação aprovada ao meio-dia (Brasília): condenações de Guterres, Rússia e China, Reino Unido sem apoiar por falta de evidência e defesa americana da operação. Até o fechamento desta atualização, nenhuma resolução aprovada foi relatada; uma resolução condenatória esbarraria no veto americano."
+    ]
+   ],
+   "observar": [
+    "Novos ataques americanos ou retaliação cubana (o gatilho da espiral) — e sinais do que seria a “phase two”.",
+    "As exigências concretas de Washington a Havana e se há canal real de conversa entre os dois governos.",
+    "Evidências públicas sobre o alegado programa de drones/mísseis.",
+    "Movimentos navais/aéreos americanos e cubanos no Caribe.",
+    "Efeito humanitário: energia, combustível, alimentos e hospitais em Cuba, já em crise.",
+    "Reação de países latino-americanos ainda silenciosos.",
+    "Primeiros movimentos do Congresso democrata a partir de 3/1/2027 (audiências, votos sobre poderes de guerra, financiamento).",
+    "Depoimentos sigilosos de Ratcliffe (CIA) e Clayton ao Comitê de Inteligência do Senado na semana que vem.",
+    "Resposta do governo Trump aos senadores até 4/1/2027 e eventual ida do tema à Assembleia Geral da ONU."
+   ],
+   "cenarios": [
+    [
+     "Contenção",
+     "Ataque único, troca de notas duras, diplomacia e ONU absorvem a crise. A fala de Trump ao Wall Street Journal — novos ataques não esperados sem retaliação cubana — aponta nessa direção, mas a coletiva em Mar-a-Lago (“go all the way”, capitulação como condição) deixou esse cenário mais frágil."
+    ],
+    [
+     "Pressão prolongada",
+     "Sem novos bombardeios, mas com bloqueio de combustível e sanções apertando até forçar negociação, capitulação ou colapso econômico cubano. As expressões “phase one” e “go all the way”, somadas à sugestão de mudança de regime, fazem este cenário ganhar peso: Washington enxerga etapas seguintes de pressão, mesmo sem novos ataques imediatos."
+    ],
+    [
+     "Escalada",
+     "Retaliação cubana ou novo ataque americano gera ciclo de respostas, com risco de confronto direto maior e envolvimento indireto de aliados."
+    ]
+   ],
+   "glossario": [
+    [
+     "Embargo/bloqueio",
+     "Sanções econômicas dos EUA contra Cuba desde 1960–62; “bloqueio” é o termo usado por Cuba e pelo Brasil."
+    ],
+    [
+     "Carta da ONU, art. 2(4)",
+     "Proíbe ameaça ou uso da força contra a integridade territorial de outro Estado."
+    ],
+    [
+     "Legítima defesa (art. 51)",
+     "Direito de responder a um ataque armado; é o fundamento que Havana invoca."
+    ],
+    [
+     "Zona de paz",
+     "Declaração latino-americana/caribenha de resolver disputas sem força militar na região."
+    ],
+    [
+     "Guantánamo",
+     "Base naval americana em território cubano, arrendada em 1903; Havana considera a presença ilegal."
+    ]
+   ],
+   "fontes": [
     {
-      "slug": "eua-cuba",
-      "titulo": "EUA × Cuba: o ataque de dezembro de 2026",
-      "resumo_curto": "Bombardeio americano em Havana, condenação internacional e risco de espiral no Caribe.",
-      "selo": "revisado",
-      "atualizado_em": "2026-12-28T19:40:00-03:00",
-      "paises": [
-        "US",
-        "CU"
-      ],
-      "palavras_chave": [
-        "cuba",
-        "havana",
-        "guantanamo",
-        "diaz-canel"
-      ],
-      "resumo": "Na madrugada de segunda-feira, 28 de dezembro de 2026, os Estados Unidos bombardearam instalações militares em Havana. O presidente Donald Trump anunciou a operação dizendo que destruiu um programa cubano de drones e mísseis que ameaçaria a segurança americana, e ameaçou um ataque maior se Cuba reagir. Horas depois, em entrevista ao Wall Street Journal, Trump disse que novos ataques não são esperados (“we are not looking for that”), condicionando uma mudança de postura a uma retaliação cubana; em coletiva no mesmo dia em Mar-a-Lago, chamou o bombardeio de “phase one” (fase um), disse que pode “go all the way” (“ir até o fim”), que “Cuba will be free” e que novos ataques são possíveis se a liderança cubana não capitular às exigências americanas — não só em caso de retaliação; o secretário de Estado Marco Rubio sugeriu mudança de regime como objetivo final. As falas do mesmo dia estão em tensão: ao Wall Street Journal, Trump disse que novos ataques não são esperados; na coletiva, condicionou a pausa à capitulação de Havana. O governo cubano confirmou os ataques, chamou a ação de agressão e violação do direito internacional, rompeu relações diplomáticas com Washington e afirmou que responderá a novas agressões em legítima defesa. O secretário-geral da ONU, António Guterres, condenou o ataque como violação do direito internacional e da Carta da ONU e pediu contenção e diálogo; Rússia, China e Cuba pediram reunião de emergência do Conselho de Segurança. A maioria dos governos que se manifestaram — incluindo Brasil, México, França, China, Rússia e Irã — condenou a operação; Argentina e Colômbia apoiaram Washington. O episódio é o ponto mais grave em décadas de uma hostilidade que dura desde 1959, e o risco imediato é uma espiral de retaliação no Caribe.",
-      "por_que_importa": "É o primeiro ataque direto dos EUA ao território cubano nesta escala em gerações, acontece a ~150 km da Flórida, testa os limites do direito internacional sobre uso da força e pode arrastar aliados dos dois lados — inclusive o Brasil, que já se posicionou oficialmente contra a operação.",
-      "confirmado": [
-        "Houve bombardeio americano a alvos militares em Havana na madrugada de 28/12. Trump anunciou; Cuba confirmou.",
-        "Trump ameaçou ampliar a ofensiva se houver reação cubana e disse ao Wall Street Journal que novos ataques não são esperados (“we are not looking for that”) se Cuba não retaliar; na coletiva em Mar-a-Lago, porém, chamou o ataque de “phase one”, disse que pode “go all the way”, que “Cuba will be free” e que novos ataques são possíveis se a liderança cubana não capitular às exigências americanas. Rubio sugeriu mudança de regime como objetivo final.",
-        "Havana rompeu/suspendeu relações diplomáticas com Washington e deu prazo para diplomatas americanos deixarem a ilha.",
-        "O secretário-geral da ONU, António Guterres, condenou o ataque como violação do direito internacional e da Carta da ONU e pediu contenção, desescalada e diálogo.",
-        "Rússia, China e Cuba pediram reunião de emergência do Conselho de Segurança da ONU; Cuba também pediu reunião da Assembleia Geral. Diplomatas ouvidos pela Reuters disseram que a sessão do Conselho deve ser na terça-feira (29/12); segundo a missão russa na ONU, via TASS (agência estatal russa), ela está marcada para as 10h de Nova York (meio-dia em Brasília), sem confirmação oficial da ONU até o momento.",
-        "Democratas, que assumem o controle do Congresso em 3/1/2027, prometeram audiências, votos para barrar ações militares não autorizadas e recusa de financiamento para operações em Cuba; líderes democratas disseram não ter sido consultados antes do ataque (Trump afirmou ter informado o Congresso)."
-      ],
-      "alegado": [
-        "Que os alvos faziam parte de um programa de drones/mísseis capaz de ameaçar os EUA. Trump afirmou; a evidência pública até agora são poucas imagens divulgadas pelo governo americano, e especialistas em armas que as examinaram duvidam da ameaça: fios expostos, peças comerciais e motores elétricos rudimentares, com alcance provavelmente muito limitado — um especialista europeu chamou o material de “experimento de garagem”, e até Elliott Abrams, ex-enviado de Trump, questionou a justificativa. Autoridades brasileiras também questionaram a plausibilidade da ameaça.",
-        "A extensão exata dos danos: Washington fala em instalação militar e estaleiro naval no porto de Havana destruídos; relatos falam em armazéns de drones aéreos e subaquáticos. O governo cubano disse que o ataque foi localizado e deixou uma pessoa ferida."
-      ],
-      "incerto": "Quais são as exigências concretas a Havana (Trump falou em “a lot of asks”, sem detalhar), se há um canal real de conversa (Trump diz que Rubio falou com líderes cubanos; Havana nega conversas), se haverá novos ataques — e o que “phase one” significa na prática —, se Cuba retaliará e qual será o resultado da sessão do Conselho de Segurança marcada para terça (29) às 10h de Nova York (meio-dia em Brasília), segundo a missão russa na ONU via TASS, ainda sem confirmação oficial da ONU (um veto americano é esperado se houver resolução condenatória).",
-      "linha_do_tempo": [
-        [
-          "1898–1958",
-          "Após a guerra contra a Espanha, Cuba fica sob forte influência americana; a base de Guantánamo é arrendada aos EUA em 1903 e permanece até hoje, contra a vontade de Havana."
-        ],
-        [
-          "1959",
-          "A Revolução Cubana derruba Batista; o novo governo se aproxima da URSS e nacionaliza bens americanos."
-        ],
-        [
-          "1960–62",
-          "Washington impõe o embargo econômico (o “bloqueio”, na linguagem cubana e brasileira), rompe relações, apoia a invasão fracassada da Baía dos Porcos (1961) e enfrenta a Crise dos Mísseis (1962), o momento mais próximo de uma guerra nuclear na Guerra Fria."
-        ],
-        [
-          "Décadas seguintes",
-          "Embargo mantido, Cuba aliada de URSS e depois Rússia/China; tentativas de aproximação (Obama, 2014–16) revertidas depois."
-        ],
-        [
-          "2026",
-          "Segundo relatos da imprensa, a pressão americana se intensificou ao longo do ano, incluindo bloqueio de combustível à ilha após a intervenção dos EUA na Venezuela cortar o petróleo venezuelano subsidiado a Cuba."
-        ],
-        [
-          "11–12/12/2026",
-          "Imprensa americana relata planos de ação militar e até oferta de exílio a líderes cubanos, com ameaça implícita."
-        ],
-        [
-          "17–22/12/2026",
-          "Planejamento militar relatado; Comando Sul anuncia exercícios marítimos e anfíbios em Guantánamo; centenas de militares enviados à base; voos de reconhecimento ao redor da ilha aumentam."
-        ],
-        [
-          "19–20/12/2026",
-          "Díaz-Canel promete que Cuba será “um inferno na Terra para qualquer invasor” e diz que o país está em prontidão de combate."
-        ],
-        [
-          "23/12/2026",
-          "Brasil alerta, em nota, que manobras americanas perto de Cuba são risco à paz regional."
-        ],
-        [
-          "24/12/2026",
-          "Trump diz que decidirá “nas próximas duas semanas” sobre ação militar e que Cuba não pode ter armas ofensivas."
-        ],
-        [
-          "25–26/12/2026",
-          "Aviões-tanque são deslocados para a Flórida; navio de guerra americano é filmado na costa cubana; Cuba mobiliza defesas."
-        ],
-        [
-          "28/12/2026, madrugada",
-          "Bombardeio a Havana. Trump anuncia sucesso e ameaça mais; Cuba condena e promete legítima defesa; Brasil, México, França, China, Rússia, Irã e outros condenam; Argentina e Colômbia apoiam Washington."
-        ],
-        [
-          "28/12/2026, tarde/noite",
-          "Trump diz ao Wall Street Journal que novos ataques não são esperados se Cuba não retaliar, mas na coletiva em Mar-a-Lago chama o bombardeio de “phase one”, diz que pode “go all the way” e condiciona novos ataques à capitulação de Havana; Rubio sugere mudança de regime. Especialistas questionam a ameaça dos drones nas fotos divulgadas. Guterres (ONU) condena o ataque como violação do direito internacional; Rússia, China e Cuba pedem reunião de emergência do Conselho de Segurança. Democratas prometem conter Trump quando assumirem o Congresso em 3/1."
-        ]
-      ],
-      "atores": [
-        [
-          "Estados Unidos (governo Trump)",
-          "Diz buscar neutralizar uma ameaça de drones/mísseis e impedir que Cuba tenha capacidade ofensiva perto da Flórida, mas o objetivo declarado se ampliou: na coletiva em Mar-a-Lago, Trump disse que pode “go all the way”, que “Cuba will be free” e condicionou novos ataques à capitulação da liderança cubana às exigências americanas (não detalhadas); Rubio sugeriu mudança de regime como objetivo final. Isso convive, em tensão, com a fala ao Wall Street Journal de que novos ataques não são esperados sem retaliação cubana. Críticos, inclusive dentro dos EUA, questionam a base legal e a evidência da ameaça. O secretário de Estado Marco Rubio, cubano-americano, é historicamente defensor de pressão máxima sobre Havana."
-        ],
-        [
-          "Congresso dos EUA (maioria democrata a partir de 3/1/2027)",
-          "Freio potencial a partir de janeiro: democratas prometeram audiências públicas, votos para impedir ações militares não autorizadas e recusa de financiamento para operações em Cuba, e disseram não ter sido consultados antes do ataque. A capacidade de conter o presidente é incerta, dado o poder de veto dele."
-        ],
-        [
-          "Cuba (governo Díaz-Canel)",
-          "Busca sobreviver como regime, manter soberania e dissuadir novos ataques sem dar pretexto para escalada maior — daí o discurso simultâneo de firmeza e prudência. A economia, já estrangulada pelo embargo e pela crise de combustível, é o ponto mais frágil."
-        ],
-        [
-          "Brasil e México",
-          "Defendem soberania, não intervenção e a América Latina/Caribe como zona de paz; o Brasil também pede o fim do embargo. Ambos tentam evitar um precedente de uso da força na região."
-        ],
-        [
-          "Rússia, China e Irã",
-          "Aliados de Havana; condenam como agressão e violação da Carta da ONU. O apoio tende a ser diplomático e econômico; apoio militar direto seria uma escalada de outra ordem."
-        ],
-        [
-          "Europa",
-          "Dividida no tom, mas França, Bélgica, Noruega e outros chamaram o ataque de violação do direito internacional; Alemanha disse não ver base legal suficiente; Itália pede contenção."
-        ],
-        [
-          "Argentina e Colômbia",
-          "Apoiaram a operação, alinhados a Trump e contrários ao governo cubano."
-        ],
-        [
-          "ONU",
-          "O secretário-geral António Guterres condenou o ataque como violação do direito internacional e da Carta da ONU, pediu contenção máxima, desescalada e diálogo entre Havana e Washington. Rússia, China e Cuba pediram reunião de emergência do Conselho de Segurança (Cuba também da Assembleia Geral); diplomatas ouvidos pela Reuters disseram que a sessão deve ser na terça-feira (29/12) e a missão russa na ONU informou, via TASS, o horário das 10h de Nova York (meio-dia em Brasília), sem confirmação oficial da ONU até o momento. Uma resolução condenatória esbarraria no veto americano."
-        ]
-      ],
-      "observar": [
-        "Novos ataques americanos ou retaliação cubana (o gatilho da espiral) — e sinais do que seria a “phase two”.",
-        "As exigências concretas de Washington a Havana e se há canal real de conversa entre os dois governos.",
-        "Evidências públicas sobre o alegado programa de drones/mísseis.",
-        "Sessão de emergência do Conselho de Segurança da ONU marcada para terça (29) às 10h de Nova York (meio-dia em Brasília), segundo a missão russa via TASS: confirmação oficial da ONU, discursos e o veto americano esperado se houver resolução condenatória.",
-        "Movimentos navais/aéreos americanos e cubanos no Caribe.",
-        "Efeito humanitário: energia, combustível, alimentos e hospitais em Cuba, já em crise.",
-        "Reação de países latino-americanos ainda silenciosos.",
-        "Primeiros movimentos do Congresso democrata a partir de 3/1/2027 (audiências, votos sobre poderes de guerra, financiamento)."
-      ],
-      "cenarios": [
-        [
-          "Contenção",
-          "Ataque único, troca de notas duras, diplomacia e ONU absorvem a crise. A fala de Trump ao Wall Street Journal — novos ataques não esperados sem retaliação cubana — aponta nessa direção, mas a coletiva em Mar-a-Lago (“go all the way”, capitulação como condição) deixou esse cenário mais frágil."
-        ],
-        [
-          "Pressão prolongada",
-          "Sem novos bombardeios, mas com bloqueio de combustível e sanções apertando até forçar negociação, capitulação ou colapso econômico cubano. As expressões “phase one” e “go all the way”, somadas à sugestão de mudança de regime, fazem este cenário ganhar peso: Washington enxerga etapas seguintes de pressão, mesmo sem novos ataques imediatos."
-        ],
-        [
-          "Escalada",
-          "Retaliação cubana ou novo ataque americano gera ciclo de respostas, com risco de confronto direto maior e envolvimento indireto de aliados."
-        ]
-      ],
-      "glossario": [
-        [
-          "Embargo/bloqueio",
-          "Sanções econômicas dos EUA contra Cuba desde 1960–62; “bloqueio” é o termo usado por Cuba e pelo Brasil."
-        ],
-        [
-          "Carta da ONU, art. 2(4)",
-          "Proíbe ameaça ou uso da força contra a integridade territorial de outro Estado."
-        ],
-        [
-          "Legítima defesa (art. 51)",
-          "Direito de responder a um ataque armado; é o fundamento que Havana invoca."
-        ],
-        [
-          "Zona de paz",
-          "Declaração latino-americana/caribenha de resolver disputas sem força militar na região."
-        ],
-        [
-          "Guantánamo",
-          "Base naval americana em território cubano, arrendada em 1903; Havana considera a presença ilegal."
-        ]
-      ],
-      "fontes": [
-        {
-          "texto": "BBC News Brasil — governo Lula condena o ataque e fala em violação do direito internacional (28/12/2026).",
-          "url": "https://www.bbc.com/portuguese/articles/cqx22m7ne741o"
-        },
-        {
-          "texto": "Reuters — Brasil condena o ataque “nos mais veementes termos” e Lula se reúne com futuro chanceler e Amorim (28/12/2026).",
-          "url": "https://www.reuters.com/pt/brasil/56TBVAPA6VOZJP7DVISKWY34YU-2026-12-28/"
-        },
-        {
-          "texto": "UOL — anúncio de Trump, confirmação cubana e reunião de emergência em Brasília (28/12/2026).",
-          "url": "https://noticias.uol.com.br/politica/ultimas-noticias/2026/12/28/lula-ataque-cuba.ghtm"
-        },
-        {
-          "texto": "CNN — o que se sabe dos ataques e das reações internacionais (28/12/2026).",
-          "url": "https://www.cnn.com/2026/12/28/politics/us-strike-cuba-trump-hnk"
-        },
-        {
-          "texto": "The Guardian — Díaz-Canel acusa os EUA de ataque injustificado e líderes mundiais condenam a operação (28/12/2026).",
-          "url": "https://www.theguardian.com/world/2026/dec/28/cuba-president-miguel-diaz-canel-accuses-us-unjustified-attack-world-leaders-condemn-strike"
-        },
-        {
-          "texto": "Nexo Jornal — como os EUA aumentaram a pressão militar sobre Cuba antes do ataque (24/12/2026).",
-          "url": "https://www.nexojornal.com.br/expresso/2026/12/24/trump-eua-pressao-militar-invasao-cuba"
-        },
-        {
-          "texto": "Wall Street Journal — Trump diz que novos ataques não são esperados (“not looking for that”) (28/12/2026).",
-          "url": "https://www.wsj.com/livecoverage/us-cuba-conflict-latest-news/card/trump-says-u-s-not-looking-to-strike-cuba-again-7yiaRY9aZzWHl0dDH1KH"
-        },
-        {
-          "texto": "Reuters — chefe da ONU condena os ataques e pede redução das tensões (28/12/2026).",
-          "url": "https://www.reuters.com/pt/mundo/VGJKYS7SPRJXDMX3JOR7XE7ZVY-2026-12-28/"
-        },
-        {
-          "texto": "Reuters — Cuba pede reunião de emergência do Conselho de Segurança e da Assembleia Geral da ONU; diplomatas dizem que a sessão deve ser na terça (29) (28/12/2026).",
-          "url": "https://www.reuters.com/world/americas/cuba-calls-emergency-meeting-un-security-council-after-us-strikes-2026-12-28/"
-        },
-        {
-          "texto": "TASS (agência estatal russa), citando a missão russa na ONU — Rússia e China pedem reunião de emergência do Conselho de Segurança sobre o ataque a Cuba, marcada para terça (29) às 10h de Nova York; sem confirmação oficial da ONU até o momento (28/12/2026).",
-          "url": "https://tass.com/politics/2242439"
-        },
-        {
-          "texto": "USA Today — Trump diz que pode “go all the way”, que “Cuba will be free” e que novos ataques são possíveis se a liderança cubana não capitular; Rubio sugere mudança de regime (28/12/2026).",
-          "url": "https://www.usatoday.com/story/news/world/2026/12/28/trump-cuba-attack-more-strikes/93396347007/"
-        },
-        {
-          "texto": "Associated Press (via Netscape News, republicação) — especialistas em armas duvidam da ameaça dos drones nas fotos divulgadas (“experimento de garagem”); Elliott Abrams questiona a justificativa (28/12/2026).",
-          "url": "https://www.wmconnect.com/politics/story/0001/20261228/73cf69a21ae3bad1cfb95375d74a3c40"
-        },
-        {
-          "texto": "Reuters — democratas prometem audiências, votos e corte de financiamento para conter Trump sobre Cuba quando assumirem o Congresso em 3/1; líderes dizem não ter sido consultados (28/12/2026).",
-          "url": "https://www.reuters.com/pt/mundo/IPUNOUHJGBOO7FIF4K27NE5NCY-2026-12-28/"
-        }
-      ],
-      "nota_metodo": "Montado a partir de relatos de imprensa das primeiras horas e atualizado em 28/12/2026 (tarde/noite) com a entrevista de Trump ao Wall Street Journal, a coletiva em Mar-a-Lago (“go all the way”, capitulação como condição, mudança de regime sugerida por Rubio), a análise de especialistas sobre as fotos dos drones (AP), a reação dos democratas no Congresso, a condenação de Guterres (ONU) e o pedido de reunião de emergência do Conselho de Segurança, com sessão marcada para terça (29) às 10h de Nova York (meio-dia em Brasília) segundo a missão russa na ONU via TASS, sem confirmação oficial da ONU até o momento. Números de vítimas, alvos exatos e a existência do programa de drones/mísseis seguem sem confirmação independente e devem ser atualizados conforme surgirem fontes primárias. Correções e atualizações serão registradas aqui, não apagadas.",
-      "contexto_chave": [
-        "ataque",
-        "ataques",
-        "bombardeio",
-        "bombardearam",
-        "trump",
-        "drones",
-        "misseis",
-        "embargo",
-        "bloqueio",
-        "eua",
-        "estados unidos",
-        "militar",
-        "militares",
-        "military",
-        "retaliacao",
-        "invasao",
-        "sancoes",
-        "strike",
-        "strikes",
-        "attack",
-        "explosoes",
-        "escalada",
-        "escalate",
-        "tensions",
-        "tensoes",
-        "mediate",
-        "mediacao",
-        "peace",
-        "sovereignty",
-        "intervention",
-        "hostility",
-        "siege",
-        "threats",
-        "aggression",
-        "condena",
-        "condenam",
-        "rompe",
-        "rompimento"
-      ]
+     "texto": "BBC News Brasil — governo Lula condena o ataque e fala em violação do direito internacional (28/12/2026).",
+     "url": "https://www.bbc.com/portuguese/articles/cqx22m7ne741o"
     },
     {
-      "slug": "russia-ucrania",
-      "titulo": "Rússia × Ucrânia: a guerra e as tréguas de fim de ano",
-      "resumo_curto": "Quase cinco anos de guerra, três tréguas curtas mediadas pelos EUA e impasse territorial.",
-      "selo": "revisado",
-      "atualizado_em": "2026-12-28T19:40:00-03:00",
-      "paises": [
-        "RU",
-        "UA"
-      ],
-      "palavras_chave": [
-        "ucrania",
-        "kiev",
-        "donbas",
-        "zelensky",
-        "kremlin",
-        "crimeia"
-      ],
-      "resumo": "A guerra entre Rússia e Ucrânia, iniciada com a invasão em larga escala em fevereiro de 2022, chega ao fim de 2026 perto de completar cinco anos. Em dezembro, os Estados Unidos mediaram três tréguas curtas de 48 horas para as festas de fim de ano — Natal (noite de 23/12 à noite de 25/12, horário de Kiev), Ano Novo (31/12–2/1) e Natal ortodoxo (6–8/1). A primeira trégua foi marcada por acusações mútuas de violação e terminou sem prorrogação: Kiev e aliados europeus pediram uma pausa contínua até janeiro, Moscou recusou — e em 28/12 o chanceler russo Sergei Lavrov, em entrevista à TASS (agência estatal russa), recusou também um cessar-fogo permanente, dizendo que Kiev usaria a pausa para se reagrupar. No fim de semana após a trégua, os ataques de longa distância voltaram: no domingo (27/12), bombardeios russos mataram 12 pessoas em várias regiões ucranianas, segundo autoridades locais, e a Ucrânia atacou uma fábrica em Bryansk, na Rússia, no que Zelensky afirmou ser o primeiro uso só de mísseis balísticos de fabricação ucraniana. A guerra também transbordou para a OTAN: a Finlândia abateu um míssil de cruzeiro russo Kh-101 em seu território em 23/12, e Putin admitiu o episódio em 28/12, atribuindo-o a falha técnica. As negociações de paz seguem travadas, sobretudo nas questões territoriais.",
-      "por_que_importa": "É a maior guerra na Europa desde 1945, com centenas de milhares de mortos e milhões de deslocados. O desfecho define fronteiras, a relação da Europa com a Rússia por uma geração, o papel da OTAN e o precedente sobre anexar território pela força — e afeta preços globais de energia e alimentos, inclusive no Brasil.",
-      "confirmado": [
-        "Três tréguas de 48 horas foram acordadas com mediação americana, após telefonemas de Trump com Putin e Zelensky em 11/12.",
-        "A trégua de Natal vigorou da noite de 23/12 à noite de 25/12 (horário de Kiev); frente “principalmente calma” segundo Zelensky, sem ataques de longa distância naquele período.",
-        "Moscou recusou prorrogar a pausa até janeiro; valem só os três períodos combinados (31/12–2/1 e 6–8/1, horário de Kiev). Em 28/12, Lavrov disse à TASS (agência estatal russa) que a Rússia não concordará com cessar-fogo permanente, pois Kiev o usaria para se reagrupar e restaurar suas forças.",
-        "Houve mecanismo de monitoramento pelo Comando Europeu dos EUA, com representantes de inteligência dos dois lados.",
-        "Nas horas anteriores à trégua, bombardeios russos mataram pelo menos 17–20 pessoas em cidades ucranianas (números variam por fonte).",
-        "No domingo (27/12), já fora da trégua, ataques russos mataram 12 pessoas em várias regiões ucranianas, segundo autoridades locais citadas pela AP; Zelensky falou em mais de 1.750 drones de ataque e quase 1.000 bombas guiadas lançados pela Rússia na semana. No mesmo dia, a Ucrânia atacou a fábrica Elektrodetal, em Bryansk, e Zelensky afirmou ser o primeiro ataque a alvo em território russo só com capacidade balística de fabricação ucraniana.",
-        "A Finlândia abateu um míssil de cruzeiro Kh-101 em seu espaço aéreo em 23/12 — primeiro caso registrado de abate de míssil de cruzeiro russo por país da OTAN em seu território desde 2022. Em 28/12, Putin ligou para o presidente finlandês Alexander Stubb, admitiu que o míssil era russo, atribuiu o episódio a falha técnica e pediu desculpas, segundo Stubb; também confirmou a entrada de um An-124 russo no espaço aéreo finlandês em 25/12."
-      ],
-      "alegado": [
-        "Contagem de violações: a Rússia alegou milhares de violações ucranianas (3.556 no total da pausa, segundo seu Ministério da Defesa); a Ucrânia registrou ataques russos com drones e artilharia durante a trégua. Não há verificação independente publicada.",
-        "Intenções reais de cada lado sobre um acordo maior: os dois falam em paz, mas mantêm posições territoriais incompatíveis."
-      ],
-      "incerto": "Se as tréguas de Ano Novo e Natal ortodoxo serão respeitadas depois da recusa de Lavrov a um cessar-fogo permanente; se as pausas viram negociação séria ou só respiro tático; quais termos territoriais cada lado aceitaria de fato; e se a “falha técnica” do Kh-101 se confirma na investigação finlandesa, que trata a violação como crime e apura se foi deliberada.",
-      "linha_do_tempo": [
-        [
-          "1991",
-          "Com o fim da URSS, a Ucrânia se torna independente; a Rússia reconhece suas fronteiras, incluindo a Crimeia."
-        ],
-        [
-          "2014",
-          "Após a queda do presidente pró-russo em Kiev, a Rússia anexa a Crimeia e apoia separatistas no Donbas (leste ucraniano). Começa uma guerra de baixa intensidade que dura oito anos."
-        ],
-        [
-          "24/02/2022",
-          "A Rússia invade a Ucrânia em larga escala, chamando de “operação militar especial”. Kiev resiste; o Ocidente impõe sanções pesadas e arma a Ucrânia."
-        ],
-        [
-          "2022–2025",
-          "Guerra de atrito no leste e sul; a Rússia anexa formalmente quatro regiões ucranianas em 2022 (não reconhecido pela ONU); ataques aéreos a cidades e à infraestrutura de energia viram rotina; milhões de ucranianos fogem do país."
-        ],
-        [
-          "2026",
-          "Os EUA, sob Trump, assumem mediação direta com os dois presidentes. Avanços pontuais (trocas de prisioneiros) convivem com impasse territorial."
-        ],
-        [
-          "11/12/2026",
-          "Telefonemas de Trump com Putin e Zelensky destravam as três tréguas de festas."
-        ],
-        [
-          "23/12/2026",
-          "Bombardeio russo massivo na véspera da trégua."
-        ],
-        [
-          "Noite de 23/12–noite de 25/12/2026 (Kiev)",
-          "Trégua de Natal com acusações mútuas; Kiev e aliados pedem pausa contínua até 8/1; Moscou recusa."
-        ],
-        [
-          "27/12/2026",
-          "Fora da trégua, ataques russos matam 12 na Ucrânia (autoridades locais, via AP); Ucrânia ataca a fábrica Elektrodetal, em Bryansk, no que Zelensky afirma ser o primeiro uso só de mísseis balísticos ucranianos."
-        ],
-        [
-          "28/12/2026",
-          "Lavrov, à TASS, recusa cessar-fogo permanente. Putin admite a Stubb o míssil Kh-101 russo abatido na Finlândia em 23/12 (falha técnica, desculpas segundo Stubb) e a entrada do An-124 em 25/12."
-        ],
-        [
-          "Próximas pausas",
-          "31/12–2/1 e 6–8/1 (horário de Kiev)."
-        ]
-      ],
-      "atores": [
-        [
-          "Rússia (governo Putin)",
-          "Quer manter os territórios ocupados, impedir a Ucrânia na OTAN e ser tratada como potência com esfera de influência. Aceita tréguas curtas, mas não pausa longa nem cessar-fogo permanente que, na leitura de Moscou — reafirmada por Lavrov à TASS em 28/12 —, permitiria à Ucrânia se reagrupar e rearmar. O impasse não é só territorial: é sobre a própria pausa longa."
-        ],
-        [
-          "Ucrânia (governo Zelensky)",
-          "Quer recuperar território, garantias de segurança ocidentais e não legitimar anexações. Busca transformar tréguas curtas em cessar-fogo contínuo e depois em negociação."
-        ],
-        [
-          "Estados Unidos (governo Trump)",
-          "Mediador central; quer encerrar a guerra e reduzir o custo do apoio. O enviado Jared Kushner falou em esperança de que as pausas virem “começo de uma longa série”."
-        ],
-        [
-          "Europa (França, Alemanha, Itália, Polônia, Reino Unido, UE)",
-          "Apoia Kiev, pede cessar-fogo completo em terra, ar e mar e teme um acordo imposto que premie a invasão."
-        ],
-        [
-          "China e outros",
-          "Pedem negociação sem condenar Moscou de forma dura; compram energia russa e observam o precedente para Taiwan."
-        ]
-      ],
-      "observar": [
-        "As tréguas de Ano Novo (31/12–2/1) e Natal ortodoxo (6–8/1), horário de Kiev: respeitadas ou não, depois da recusa de Lavrov.",
-        "Investigação finlandesa sobre o Kh-101 e a reunião com autoridades russas marcada para 29/12.",
-        "Qualquer proposta territorial concreta na mesa (mapas, não slogans).",
-        "Garantias de segurança para a Ucrânia: quem assina e com que força.",
-        "Ritmo de armas e dinheiro ocidentais para Kiev em 2027.",
-        "Ataques à infraestrutura de energia no inverno ucraniano."
-      ],
-      "cenarios": [
-        [
-          "Congelamento",
-          "Cessar-fogo longo sem acordo final; fronteiras de fato onde estão, disputa política por anos (modelo Coreia)."
-        ],
-        [
-          "Acordo negociado",
-          "Troca territorial por garantias e sanções aliviadas; difícil porque os dois lados chamam o outro de intransigente."
-        ],
-        [
-          "Guerra longa",
-          "Tréguas acabam, atrito continua em 2027, com custo humano e econômico crescente dos dois lados."
-        ]
-      ],
-      "glossario": [
-        [
-          "Donbas",
-          "Região industrial do leste ucraniano (Donetsk e Luhansk), centro da guerra desde 2014."
-        ],
-        [
-          "Anexação",
-          "Incorporação formal de território de outro país; as anexações russas de 2022 não são reconhecidas pela ONU."
-        ],
-        [
-          "OTAN",
-          "Aliança militar ocidental; a possível entrada da Ucrânia é um dos pontos centrais do conflito."
-        ],
-        [
-          "Cessar-fogo × armistício × paz",
-          "Pausa nos tiros; acordo formal de parar de lutar; tratado que resolve as causas. As tréguas de dezembro são só o primeiro degrau."
-        ]
-      ],
-      "fontes": [
-        {
-          "texto": "UOL — líderes europeus pedem trégua contínua na Ucrânia até 8 de janeiro, unindo as três pausas de 48 horas (24/12/2026).",
-          "url": "https://noticias.uol.com.br/internacional/ultimas-noticias/2026/12/24/lideres-europeus-pedem-tregua-continua-na-ucrania-ate-8-de-janeiro.ghtm"
-        },
-        {
-          "texto": "UOL — Zelensky pede duas semanas de trégua de Natal com a Rússia (24/12/2026).",
-          "url": "https://noticias.uol.com.br/internacional/ultimas-noticias/2026/12/24/zelensky-pede-duas-semanas-de-tregua-de-natal-com-a-russia.ghtm"
-        },
-        {
-          "texto": "UOL — trégua de Natal entre Rússia e Ucrânia chega ao fim com acusações mútuas; declarações dos dois lados tratadas como alegações (25/12/2026).",
-          "url": "https://noticias.uol.com.br/internacional/ultimas-noticias/2026/12/25/tregua-de-natal-entre-russia-e-ucrania-chega-ao-fim-com-acusacoes-mutuas.ghtm"
-        },
-        {
-          "texto": "Reuters (via TBS News, republicação) — Lavrov diz à TASS (agência estatal russa) que a Rússia não concordará com cessar-fogo permanente, pois Kiev usaria a pausa para se reagrupar (28/12/2026).",
-          "url": "https://www.tbsnews.net/worldbiz/europe/russia-wont-agree-permanent-ceasefire-lavrov-tells-tass-1645051"
-        },
-        {
-          "texto": "Associated Press (via Military.com, republicação) — ataques russos matam 12 na Ucrânia no domingo (27/12); Zelensky afirma primeiro ataque só com balísticos ucranianos à fábrica Elektrodetal, em Bryansk; próximas pausas em 31/12–2/1 e 6–8/1 (27/12/2026).",
-          "url": "https://www.military.com/russian-attacks-kill-12-in-ukraine-as-european-nations-report-drone-crashes-and-incursions"
-        },
-        {
-          "texto": "Reuters — Putin admite míssil russo abatido na Finlândia em 23/12, atribui a falha técnica e pede desculpas, segundo Stubb; confirma An-124 em 25/12; investigação finlandesa apura se foi deliberado (28/12/2026).",
-          "url": "https://www.reuters.com/pt/mundo/XJEUOTXTBBLCZCKJKQBLPX2WSQ-2026-12-28/"
-        }
-      ],
-      "nota_metodo": "Contagens de violações e de vítimas vêm das partes e de relatos de imprensa, sem verificação independente neste piloto. Atualizado em 28/12/2026 com a recusa de Lavrov a cessar-fogo permanente (à TASS), a retomada dos ataques no fim de semana, o episódio do míssil na Finlândia e correção de data: a primeira trégua terminou na noite de 25/12 (horário de Kiev), não em 26/12 como constava; fusos explicitados nas próximas pausas. Correções serão registradas aqui, não apagadas.",
-      "contexto_chave": [
-        "guerra",
-        "tregua",
-        "cessar-fogo",
-        "bombardeio",
-        "ataque",
-        "ataques",
-        "misseis",
-        "drones",
-        "negociacao",
-        "negociacoes",
-        "paz",
-        "otan",
-        "invasao",
-        "front",
-        "prisioneiros",
-        "territorio",
-        "russia",
-        "russo",
-        "russa",
-        "moscou",
-        "putin",
-        "war",
-        "ceasefire",
-        "truce"
-      ]
+     "texto": "Reuters — Brasil condena o ataque “nos mais veementes termos” e Lula se reúne com futuro chanceler e Amorim (28/12/2026).",
+     "url": "https://www.reuters.com/pt/brasil/56TBVAPA6VOZJP7DVISKWY34YU-2026-12-28/"
     },
     {
-      "slug": "china-taiwan",
-      "titulo": "China × Taiwan: a crise que ainda não virou guerra",
-      "resumo_curto": "Sem exercício militar nomeado em 2026, mas com pressão diária de “zona cinzenta” ao redor da ilha.",
-      "selo": "revisado",
-      "atualizado_em": "2026-12-28T19:40:00-03:00",
-      "paises": [
-        "CN",
-        "TW"
-      ],
-      "palavras_chave": [
-        "taiwan",
-        "taipe",
-        "estreito de taiwan"
-      ],
-      "resumo": "Taiwan vive sob governo próprio desde 1949, mas a China considera a ilha parte do seu território e nunca descartou tomar o controle pela força. Em 2026, Pequim não fez nenhum grande exercício militar com nome ao redor da ilha — diferente de dezembro de 2025 —, mas a pressão mudou de forma: navios da guarda costeira e de órgãos civis chineses passaram a operar de forma contínua também a leste de Taiwan, no Pacífico, e entre 23 e 26/12 fizeram uma “operação especial de fiscalização marítima” inspecionando 205 embarcações. Taipei condenou como assédio e violação do direito internacional. Ao mesmo tempo, um pacote americano de armas de ~US$ 14 bilhões para Taiwan segue congelado há meses, tratado por Washington como moeda de troca com Pequim. Não há guerra — há uma disputa diária por quem manda nas águas ao redor da ilha. Em 27/12, Trump escreveu na Truth Social que “quase todos os chips são feitos na China (Taiwan!)”, ao anunciar que não assinará a lei que restringe chips avançados de IA para a China; segundo Axios e Wall Street Journal, ele também avisou parlamentares republicanos de que a lei tornaria uma invasão chinesa de Taiwan “inevitável”. Taiwan rebateu em 28/12 (“Taiwan é Taiwan”, os dois lados não são subordinados), Pequim cobrou Washington a respeitar o princípio de “Uma Só China”, e Casa Branca e Departamento de Estado não comentaram — um abalo retórico na ambiguidade estratégica, sem mudança formal de política até aqui.",
-      "por_que_importa": "Taiwan produz a maior parte dos chips avançados do mundo; uma guerra ou bloqueio ali pararia fábricas no planeta inteiro, do celular ao carro. É também o ponto onde EUA e China podem se enfrentar diretamente — a crise bélica potencial mais consequente do século.",
-      "confirmado": [
-        "Operação chinesa de “fiscalização marítima” a leste de Taiwan de 23 a 26/12/2026, com 205 embarcações inspecionadas segundo Pequim; navios taiwaneses acompanharam e orientaram mercantes a ignorar ordens chinesas.",
-        "Atividade aérea chinesa ao redor da ilha caiu a zero em 27/12, após pico de 23 surtidas em 24/12 (dados do Ministério da Defesa de Taiwan).",
-        "Nenhum exercício militar chinês nomeado ao redor de Taiwan em 2026.",
-        "Pacote de armas americano de ~US$ 14 bilhões pendente de notificação formal ao Congresso; decisão prometida sem data.",
-        "Em 27/12/2026, Trump escreveu na Truth Social que “quase todos os chips são feitos na China (Taiwan!)” e anunciou que não assinará a lei que restringe chips avançados de IA para a China (a lei entra em vigor mesmo sem assinatura, após 10 dias). Em 28/12, o Ministério das Relações Exteriores de Taiwan rebateu as declarações e afirmou que Taiwan e China não são subordinados; Pequim cobrou respeito ao princípio de “Uma Só China”; Casa Branca e Departamento de Estado não comentaram."
-      ],
-      "alegado": [
-        "Que a operação seja resposta às conversas de fronteira marítima Japão–Filipinas (versão de Pequim) ou ensaio de bloqueio com roupagem civil (leitura de analistas em Taipei). As duas podem ser parte da verdade; intenção não é fato observável.",
-        "Prazos para uma eventual invasão: circulam estimativas de analistas e governos; nenhuma é fato, e este dossiê não as trata como previsão.",
-        "Que a fala de Trump sobre Taiwan seja mudança de política americana: até aqui não houve mudança formal anunciada, e Washington não esclareceu; também é relato de imprensa (Axios/WSJ) que ele teria avisado republicanos de que a lei de chips tornaria uma invasão chinesa “inevitável”."
-      ],
-      "incerto": "Se Washington corrige ou sustenta a fala de Trump sobre Taiwan e se Pequim usa o episódio para pressionar mais; se Washington libera o pacote de armas de ~US$ 14 bilhões, que segue sem decisão (o que pode provocar exercício chinês em resposta); se haverá terceira operação a leste da ilha; e até onde Pequim vai na “zona cinzenta” sem cruzar para ação militar aberta.",
-      "linha_do_tempo": [
-        [
-          "1949",
-          "Derrotado na guerra civil chinesa, o governo nacionalista (Kuomintang) foge para Taiwan; os comunistas fundam a República Popular da China no continente. Os dois lados passam a reivindicar ser “a China”."
-        ],
-        [
-          "1971–79",
-          "A ONU reconhece Pequim como representante da China; os EUA rompem relações formais com Taipei, mas mantêm lei que prevê vender armas defensivas à ilha."
-        ],
-        [
-          "Décadas seguintes",
-          "Taiwan vira democracia e potência de chips; a maioria dos países mantém relações informais com Taipei e formais com Pequim (“Uma Só China”, com interpretações diferentes)."
-        ],
-        [
-          "2022",
-          "Visita de Nancy Pelosi a Taipei provoca o primeiro grande exercício chinês cercando a ilha."
-        ],
-        [
-          "Dez/2025",
-          "Exercício com fogo real “Justice Mission 2025” ao redor de Taiwan."
-        ],
-        [
-          "2026",
-          "Sem exercício nomeado; navios de guerra chineses mantêm ritmo parecido com 2025 (~2.346 detecções jan–nov), mas embarcações governamentais civis mais que triplicam, com presença contínua a leste da ilha desde junho."
-        ],
-        [
-          "23–26/12/2026",
-          "Segunda operação de fiscalização marítima a leste de Taiwan; condenação de Taipei; atividade aérea cai a zero no dia seguinte ao fim da operação."
-        ],
-        [
-          "27–28/12/2026",
-          "Trump escreve na Truth Social que “quase todos os chips são feitos na China (Taiwan!)” e anuncia que não assinará a lei de chips de IA; Taiwan rebate, Pequim cobra “Uma Só China”, Washington não comenta."
-        ]
-      ],
-      "atores": [
-        [
-          "China (governo Xi Jinping)",
-          "Quer a “reunificação” e impedir independência formal de Taiwan. A estratégia atual parece ser normalizar presença e jurisdição ao redor da ilha sem pagar o custo de uma guerra — pressão constante abaixo do limiar militar aberto."
-        ],
-        [
-          "Taiwan (governo Lai Ching-te)",
-          "Quer manter o status quo — autogoverno sem declarar independência formal —, dissuadir Pequim e manter apoio americano e de aliados como Japão."
-        ],
-        [
-          "Estados Unidos",
-          "Vende armas a Taiwan e mantém “ambiguidade estratégica” sobre defender a ilha militarmente. Em 2026, o pacote de US$ 14 bilhões virou peça de barganha com Pequim, o que preocupa Taipei e parlamentares americanos. Em 27/12, Trump se referiu a Taiwan como parte da China numa postagem sobre chips — fala em desacordo aparente com a política americana de longa data, sem esclarecimento de Washington até o momento e sem mudança formal anunciada."
-        ],
-        [
-          "Japão e Filipinas",
-          "Vizinhos diretamente afetados; conversas de fronteira marítima entre eles foram o pretexto declarado da operação chinesa de dezembro. Japão amplia uso de aeroportos e portos civis para defesa."
-        ],
-        [
-          "G7 e outros",
-          "Reiteram oposição a mudar o status quo pela força ou coerção, sem reconhecer Taiwan como Estado."
-        ]
-      ],
-      "observar": [
-        "Esclarecimento oficial de Washington sobre a fala de Trump a respeito de Taiwan — e se a lei de chips de IA entra em vigor sem assinatura (prazo de 10 dias).",
-        "Decisão americana sobre o pacote de US$ 14 bilhões.",
-        "Exercício chinês nomeado em resposta a qualquer gatilho (armas, visita oficial, declaração de Taipei).",
-        "Nova operação de fiscalização a leste da ilha — e se mercantes passam a obedecer ordens chinesas.",
-        "Ritmo de surtidas aéreas e cruzamentos da linha mediana do estreito.",
-        "Sinais de preparação logística chinesa (combustível, hospitais, mobilização) — o que separa pressão de invasão de verdade."
-      ],
-      "cenarios": [
-        [
-          "Pressão contínua",
-          "Zona cinzenta vira o novo normal por anos; sem guerra, mas com jurisdição chinesa avançando palmo a palmo."
-        ],
-        [
-          "Quarentena/bloqueio",
-          "“Fiscalização” vira controle de entrada e saída da ilha, estrangulando energia e alimentos sem invasão."
-        ],
-        [
-          "Crise aguda",
-          "Exercício ou incidente escala para confronto, com risco de envolvimento americano e japonês."
-        ]
-      ],
-      "glossario": [
-        [
-          "Status quo",
-          "Situação atual — Taiwan se governa, não declara independência formal, China não controla a ilha."
-        ],
-        [
-          "Zona cinzenta",
-          "Pressão abaixo da guerra aberta (guarda costeira, inspeções, ciberataques) para mudar fatos sem disparar."
-        ],
-        [
-          "Linha mediana",
-          "Linha imaginária no meio do estreito de Taiwan que aviões chineses historicamente evitavam cruzar; hoje cruzam com frequência."
-        ],
-        [
-          "Ambiguidade estratégica",
-          "Política americana de não dizer se defenderia Taiwan militarmente, para dissuadir os dois lados."
-        ],
-        [
-          "ADIZ",
-          "Zona de identificação de defesa aérea; entrar nela não é entrar no espaço aéreo do país, mas é sinal de pressão."
-        ]
-      ],
-      "fontes": [
-        {
-          "texto": "Ministério da Defesa de Taiwan — boletim diário de atividades do PLA ao redor da ilha, 26–27/12/2026 (nenhuma aeronave; 5 navios de guerra e 3 oficiais).",
-          "url": "https://www.mnd.gov.tw/EN/News/PLAAct/88579"
-        },
-        {
-          "texto": "Xinhua via People’s Daily — Ministério dos Transportes da China conclui a segunda operação de fiscalização marítima a leste de Taiwan; 205 embarcações inspecionadas segundo Pequim (26/12/2026).",
-          "url": "https://peoplesdaily.pdnews.cn/china/er/30053857732"
-        },
-        {
-          "texto": "The Finn (análise) — pressão chinesa muda de forma: embarcações oficiais mais que triplicaram em 2026, segundo dados do INDSR, instituto ligado à Defesa de Taiwan (28/12/2026).",
-          "url": "https://thefinn.fi/en/news/analysis-china-tightens-grip-on-taiwan-without-a-war-game/"
-        },
-        {
-          "texto": "CNA (agência oficial de Taiwan; mesma cobertura da Focus Taiwan, via GlobalSecurity.org) — Câmara dos EUA aprova o PORCUPINE Act, que acelera vendas de armas a Taiwan, e o texto segue para assinatura de Trump; pacote de ~US$ 14 bilhões segue pendente (17/12/2026).",
-          "url": "https://www.globalsecurity.org/wmd/library/news/taiwan/2026/taiwan-261217-cna04.htm"
-        },
-        {
-          "texto": "Reuters (via TBS News, republicação) — Trump chama Taiwan de parte da China em postagem sobre chips e anuncia que não assinará a lei; Taiwan rebate, Pequim cobra “Uma Só China”, Washington não comenta (28/12/2026).",
-          "url": "https://www.tbsnews.net/worldbiz/usa/trump-calls-taiwan-part-china-social-media-post-1645581"
-        }
-      ],
-      "nota_metodo": "Números de surtidas e navios são os divulgados por Taipei; intenções atribuídas a Pequim são interpretação de analistas, rotulada como tal. Atualizado em 28/12/2026 com a postagem de Trump sobre chips/Taiwan e as reações de Taipei e Pequim. Correções serão registradas aqui, não apagadas.",
-      "contexto_chave": [
-        "china",
-        "chines",
-        "chinesa",
-        "chineses",
-        "chinese",
-        "estreito",
-        "militar",
-        "military",
-        "guarda costeira",
-        "coast guard",
-        "bloqueio",
-        "blockade",
-        "invasao",
-        "invasion",
-        "armas",
-        "arms",
-        "exercicio",
-        "pla",
-        "pequim",
-        "beijing",
-        "zona cinzenta",
-        "grey zone",
-        "gray zone",
-        "fiscalizacao",
-        "navios",
-        "ships",
-        "surtidas",
-        "attack",
-        "defend"
-      ]
+     "texto": "UOL — anúncio de Trump, confirmação cubana e reunião de emergência em Brasília (28/12/2026).",
+     "url": "https://noticias.uol.com.br/politica/ultimas-noticias/2026/12/28/lula-ataque-cuba.ghtm"
+    },
+    {
+     "texto": "CNN — o que se sabe dos ataques e das reações internacionais (28/12/2026).",
+     "url": "https://www.cnn.com/2026/12/28/politics/us-strike-cuba-trump-hnk"
+    },
+    {
+     "texto": "The Guardian — Díaz-Canel acusa os EUA de ataque injustificado e líderes mundiais condenam a operação (28/12/2026).",
+     "url": "https://www.theguardian.com/world/2026/dec/28/cuba-president-miguel-diaz-canel-accuses-us-unjustified-attack-world-leaders-condemn-strike"
+    },
+    {
+     "texto": "Nexo Jornal — como os EUA aumentaram a pressão militar sobre Cuba antes do ataque (24/12/2026).",
+     "url": "https://www.nexojornal.com.br/expresso/2026/12/24/trump-eua-pressao-militar-invasao-cuba"
+    },
+    {
+     "texto": "Wall Street Journal — Trump diz que novos ataques não são esperados (“not looking for that”) (28/12/2026).",
+     "url": "https://www.wsj.com/livecoverage/us-cuba-conflict-latest-news/card/trump-says-u-s-not-looking-to-strike-cuba-again-7yiaRY9aZzWHl0dDH1KH"
+    },
+    {
+     "texto": "Reuters — chefe da ONU condena os ataques e pede redução das tensões (28/12/2026).",
+     "url": "https://www.reuters.com/pt/mundo/VGJKYS7SPRJXDMX3JOR7XE7ZVY-2026-12-28/"
+    },
+    {
+     "texto": "Reuters — Cuba pede reunião de emergência do Conselho de Segurança e da Assembleia Geral da ONU; diplomatas dizem que a sessão deve ser na terça (29) (28/12/2026).",
+     "url": "https://www.reuters.com/world/americas/cuba-calls-emergency-meeting-un-security-council-after-us-strikes-2026-12-28/"
+    },
+    {
+     "texto": "TASS (agência estatal russa), citando a missão russa na ONU — Rússia e China pedem reunião de emergência do Conselho de Segurança sobre o ataque a Cuba, marcada para terça (29) às 10h de Nova York; sem confirmação oficial da ONU até o momento (28/12/2026).",
+     "url": "https://tass.com/politics/2242439"
+    },
+    {
+     "texto": "USA Today — Trump diz que pode “go all the way”, que “Cuba will be free” e que novos ataques são possíveis se a liderança cubana não capitular; Rubio sugere mudança de regime (28/12/2026).",
+     "url": "https://www.usatoday.com/story/news/world/2026/12/28/trump-cuba-attack-more-strikes/93396347007/"
+    },
+    {
+     "texto": "Associated Press (via Netscape News, republicação) — especialistas em armas duvidam da ameaça dos drones nas fotos divulgadas (“experimento de garagem”); Elliott Abrams questiona a justificativa (28/12/2026).",
+     "url": "https://www.wmconnect.com/politics/story/0001/20261228/73cf69a21ae3bad1cfb95375d74a3c40"
+    },
+    {
+     "texto": "Reuters — democratas prometem audiências, votos e corte de financiamento para conter Trump sobre Cuba quando assumirem o Congresso em 3/1; líderes dizem não ter sido consultados (28/12/2026).",
+     "url": "https://www.reuters.com/pt/mundo/IPUNOUHJGBOO7FIF4K27NE5NCY-2026-12-28/"
+    },
+    {
+     "texto": "Reuters — Reino Unido diz não poder apoiar o ataque a Cuba por não ter visto evidência que o justifique no direito internacional; não foi informado antes; Miliband falou com Rubio pedindo desescalada (29/12/2026).",
+     "url": "https://www.reuters.com/world/uk/britain-says-it-cannot-support-us-strike-cuba-citing-lack-evidence-2026-12-29/"
+    },
+    {
+     "texto": "USA Today (cobertura ao vivo) — sessão de emergência do Conselho de Segurança em 29/12, posição britânica, defesa americana, depoimentos sigilosos da CIA/inteligência ao Senado e Warner/Schumer sem inteligência de ameaça iminente (29/12/2026).",
+     "url": "https://www.usatoday.com/story/news/world/2026/12/29/cuba-us-strikes-trump-updates--live/93403082007/"
+    },
+    {
+     "texto": "Reuters — mais de 100 juristas de direito internacional chamam o ataque a Cuba de “manifestly unlawful” em carta publicada no Just Security (29/12/2026).",
+     "url": "https://www.reuters.com/legal/government/more-than-100-law-experts-say-letter-us-attack-cuba-was-manifestly-unlawful-2026-12-29/"
+    },
+    {
+     "texto": "Reuters — Trump foi informado em 2025 por inteligência israelense de que o Irã teria entregue drones a Cuba; inteligência americana não corroborou a entrega nem plano de ataque (29/12/2026).",
+     "url": "https://www.reuters.com/world/trump-was-briefed-israeli-intelligence-asserting-cuba-drone-threat-sources-say-2026-12-29/"
     }
-  ]
+   ],
+   "nota_metodo": "Montado a partir de relatos de imprensa das primeiras horas e atualizado em 28/12/2026 (tarde/noite) com a entrevista de Trump ao Wall Street Journal, a coletiva em Mar-a-Lago (“go all the way”, capitulação como condição, mudança de regime sugerida por Rubio), a análise de especialistas sobre as fotos dos drones (AP), a reação dos democratas no Congresso, a condenação de Guterres (ONU) e o pedido de reunião de emergência do Conselho de Segurança, com sessão marcada para terça (29) às 10h de Nova York (meio-dia em Brasília) segundo a missão russa na ONU via TASS, sem confirmação oficial da ONU até o momento. Números de vítimas, alvos exatos e a existência do programa de drones/mísseis seguem sem confirmação independente e devem ser atualizados conforme surgirem fontes primárias. Correções e atualizações serão registradas aqui, não apagadas. Atualizado em 29/12/2026 com a posição britânica de não apoiar sem evidência (Reuters), a sessão do Conselho de Segurança já realizada ao meio-dia de Brasília e os depoimentos sigilosos anunciados ao Senado (USA Today). O horário da sessão, antes atribuído à missão russa via TASS sem confirmação oficial, foi confirmado pelo calendário do Conselho e pela realização da sessão. Atualizado em 29/12/2026 (tarde) e consolidado em 30/12/2026 com o fim da sessão do Conselho sem ação, a carta dos senadores com prazo de 4/1/2027, a carta dos juristas e a inteligência israelense de 2025 sem corroboração americana (alegação atribuída).",
+   "contexto_chave": [
+    "ataque",
+    "ataques",
+    "bombardeio",
+    "bombardearam",
+    "trump",
+    "drones",
+    "misseis",
+    "embargo",
+    "bloqueio",
+    "eua",
+    "estados unidos",
+    "militar",
+    "militares",
+    "military",
+    "retaliacao",
+    "invasao",
+    "sancoes",
+    "strike",
+    "strikes",
+    "attack",
+    "explosoes",
+    "escalada",
+    "escalate",
+    "tensions",
+    "tensoes",
+    "mediate",
+    "mediacao",
+    "peace",
+    "sovereignty",
+    "intervention",
+    "hostility",
+    "siege",
+    "threats",
+    "aggression",
+    "condena",
+    "condenam",
+    "rompe",
+    "rompimento"
+   ]
+  },
+  {
+   "slug": "russia-ucrania",
+   "titulo": "Rússia × Ucrânia: a guerra e as tréguas de fim de ano",
+   "resumo_curto": "Quase cinco anos de guerra, três tréguas curtas mediadas pelos EUA e impasse territorial.",
+   "selo": "revisado",
+   "atualizado_em": "2026-12-30T08:05:00-03:00",
+   "paises": [
+    "RU",
+    "UA"
+   ],
+   "palavras_chave": [
+    "ucrania",
+    "kiev",
+    "donbas",
+    "zelensky",
+    "kremlin",
+    "crimeia"
+   ],
+   "resumo": "A guerra entre Rússia e Ucrânia, iniciada com a invasão em larga escala em fevereiro de 2022, chega ao fim de 2026 perto de completar cinco anos. Em dezembro, os Estados Unidos mediaram três tréguas curtas de 48 horas para as festas de fim de ano — Natal (noite de 23/12 à noite de 25/12, horário de Kiev), Ano Novo (31/12–2/1) e Natal ortodoxo (6–8/1). A primeira trégua foi marcada por acusações mútuas de violação e terminou sem prorrogação: Kiev e aliados europeus pediram uma pausa contínua até janeiro, Moscou recusou — e em 28/12 o chanceler russo Sergei Lavrov, em entrevista à TASS (agência estatal russa), recusou também um cessar-fogo permanente, dizendo que Kiev usaria a pausa para se reagrupar. No fim de semana após a trégua, os ataques de longa distância voltaram: no domingo (27/12), bombardeios russos mataram 12 pessoas em várias regiões ucranianas, segundo autoridades locais, e a Ucrânia atacou uma fábrica em Bryansk, na Rússia, no que Zelensky afirmou ser o primeiro uso só de mísseis balísticos de fabricação ucraniana. A guerra também transbordou para a OTAN: a Finlândia abateu um míssil de cruzeiro russo Kh-101 em seu território em 23/12, e Putin admitiu o episódio em 28/12, atribuindo-o a falha técnica. As negociações de paz seguem travadas, sobretudo nas questões territoriais. A troca de prisioneiros foi confirmada pelos dois lados em 700 de cada lado, para 30–31/12 em Belarus, completando a maior troca da guerra (mais de 3.400 no mês); a Polônia afirmou que um drone russo com ogiva caiu em seu território no fim de semana.",
+   "por_que_importa": "É a maior guerra na Europa desde 1945, com centenas de milhares de mortos e milhões de deslocados. O desfecho define fronteiras, a relação da Europa com a Rússia por uma geração, o papel da OTAN e o precedente sobre anexar território pela força — e afeta preços globais de energia e alimentos, inclusive no Brasil.",
+   "confirmado": [
+    "Três tréguas de 48 horas foram acordadas com mediação americana, após telefonemas de Trump com Putin e Zelensky em 11/12.",
+    "A trégua de Natal vigorou da noite de 23/12 à noite de 25/12 (horário de Kiev); frente “principalmente calma” segundo Zelensky, sem ataques de longa distância naquele período.",
+    "Moscou recusou prorrogar a pausa até janeiro; valem só os três períodos combinados (31/12–2/1 e 6–8/1, horário de Kiev). Em 28/12, Lavrov disse à TASS (agência estatal russa) que a Rússia não concordará com cessar-fogo permanente, pois Kiev o usaria para se reagrupar e restaurar suas forças.",
+    "Houve mecanismo de monitoramento pelo Comando Europeu dos EUA, com representantes de inteligência dos dois lados.",
+    "Nas horas anteriores à trégua, bombardeios russos mataram pelo menos 17–20 pessoas em cidades ucranianas (números variam por fonte).",
+    "No domingo (27/12), já fora da trégua, ataques russos mataram 12 pessoas em várias regiões ucranianas, segundo autoridades locais citadas pela AP; Zelensky falou em mais de 1.750 drones de ataque e quase 1.000 bombas guiadas lançados pela Rússia na semana. No mesmo dia, a Ucrânia atacou a fábrica Elektrodetal, em Bryansk, e Zelensky afirmou ser o primeiro ataque a alvo em território russo só com capacidade balística de fabricação ucraniana.",
+    "A Finlândia abateu um míssil de cruzeiro Kh-101 em seu espaço aéreo em 23/12 — primeiro caso registrado de abate de míssil de cruzeiro russo por país da OTAN em seu território desde 2022. Em 28/12, Putin ligou para o presidente finlandês Alexander Stubb, admitiu que o míssil era russo, atribuiu o episódio a falha técnica e pediu desculpas, segundo Stubb; também confirmou a entrada de um An-124 russo no espaço aéreo finlandês em 25/12.",
+    "Entre 28 e 29/12, ataques russos mataram ao menos 7 pessoas e feriram 14 na Ucrânia, segundo autoridades regionais; a Força Aérea ucraniana relatou 169 drones de ataque lançados desde as 18h de segunda, 130 derrubados ou suprimidos até as 7h30 de terça (números ucranianos, sem verificação independente).",
+    "Zelensky e o Estado-Maior ucraniano alertaram que a Rússia prepara um ataque massivo nesta semana, com até cerca de 70 mísseis, contra infraestrutura — avaliação de inteligência ucraniana, não lançamento confirmado.",
+    "Rússia e Ucrânia confirmaram troca de 700 prisioneiros de cada lado para quarta e quinta-feira (30–31/12), em Belarus, completando a maior troca da guerra (mais de 3.400 detidos no mês); confirmação russa via negociador Vladimir Medinsky.",
+    "A Polônia afirmou, segundo o primeiro-ministro Donald Tusk, que um drone que caiu em território polonês no fim de semana era russo (Geran-5K, com ogiva, fabricado recentemente) — segundo transbordamento para país da OTAN em uma semana, depois do míssil na Finlândia."
+   ],
+   "alegado": [
+    "Contagem de violações: a Rússia alegou milhares de violações ucranianas (3.556 no total da pausa, segundo seu Ministério da Defesa); a Ucrânia registrou 7.383 violações russas da trégua de Natal (contagem do Ministério da Defesa ucraniano). Não há verificação independente publicada.",
+    "Intenções reais de cada lado sobre um acordo maior: os dois falam em paz, mas mantêm posições territoriais incompatíveis."
+   ],
+   "incerto": "Se o ataque massivo de cerca de 70 mísseis alertado por Kiev se materializa antes da trégua de Ano Novo; se a troca de 700 prisioneiros de 30/12 acontece no prazo; se as tréguas de Ano Novo e Natal ortodoxo serão respeitadas depois da recusa de Lavrov a um cessar-fogo permanente; quais termos territoriais cada lado aceitaria de fato; e se a “falha técnica” do Kh-101 se confirma na investigação finlandesa.",
+   "linha_do_tempo": [
+    [
+     "1991",
+     "Com o fim da URSS, a Ucrânia se torna independente; a Rússia reconhece suas fronteiras, incluindo a Crimeia."
+    ],
+    [
+     "2014",
+     "Após a queda do presidente pró-russo em Kiev, a Rússia anexa a Crimeia e apoia separatistas no Donbas (leste ucraniano). Começa uma guerra de baixa intensidade que dura oito anos."
+    ],
+    [
+     "24/02/2022",
+     "A Rússia invade a Ucrânia em larga escala, chamando de “operação militar especial”. Kiev resiste; o Ocidente impõe sanções pesadas e arma a Ucrânia."
+    ],
+    [
+     "2022–2025",
+     "Guerra de atrito no leste e sul; a Rússia anexa formalmente quatro regiões ucranianas em 2022 (não reconhecido pela ONU); ataques aéreos a cidades e à infraestrutura de energia viram rotina; milhões de ucranianos fogem do país."
+    ],
+    [
+     "2026",
+     "Os EUA, sob Trump, assumem mediação direta com os dois presidentes. Avanços pontuais (trocas de prisioneiros) convivem com impasse territorial."
+    ],
+    [
+     "11/12/2026",
+     "Telefonemas de Trump com Putin e Zelensky destravam as três tréguas de festas."
+    ],
+    [
+     "23/12/2026",
+     "Bombardeio russo massivo na véspera da trégua."
+    ],
+    [
+     "Noite de 23/12–noite de 25/12/2026 (Kiev)",
+     "Trégua de Natal com acusações mútuas; Kiev e aliados pedem pausa contínua até 8/1; Moscou recusa."
+    ],
+    [
+     "27/12/2026",
+     "Fora da trégua, ataques russos matam 12 na Ucrânia (autoridades locais, via AP); Ucrânia ataca a fábrica Elektrodetal, em Bryansk, no que Zelensky afirma ser o primeiro uso só de mísseis balísticos ucranianos."
+    ],
+    [
+     "28/12/2026",
+     "Lavrov, à TASS, recusa cessar-fogo permanente. Putin admite a Stubb o míssil Kh-101 russo abatido na Finlândia em 23/12 (falha técnica, desculpas segundo Stubb) e a entrada do An-124 em 25/12."
+    ],
+    [
+     "28–29/12/2026",
+     "Ataques russos matam ao menos 7 e ferem 14 (autoridades regionais); 169 drones lançados, 130 neutralizados segundo a Força Aérea ucraniana. Kiev alerta para possível ataque massivo com cerca de 70 mísseis nesta semana. Troca de 700×700 prisioneiros confirmada para 30–31/12 em Belarus; Polônia identifica drone russo Geran-5K caído em seu território."
+    ],
+    [
+     "Próximas pausas",
+     "31/12–2/1 e 6–8/1 (horário de Kiev)."
+    ]
+   ],
+   "atores": [
+    [
+     "Rússia (governo Putin)",
+     "Quer manter os territórios ocupados, impedir a Ucrânia na OTAN e ser tratada como potência com esfera de influência. Aceita tréguas curtas, mas não pausa longa nem cessar-fogo permanente que, na leitura de Moscou — reafirmada por Lavrov à TASS em 28/12 —, permitiria à Ucrânia se reagrupar e rearmar. O impasse não é só territorial: é sobre a própria pausa longa."
+    ],
+    [
+     "Ucrânia (governo Zelensky)",
+     "Quer recuperar território, garantias de segurança ocidentais e não legitimar anexações. Busca transformar tréguas curtas em cessar-fogo contínuo e depois em negociação."
+    ],
+    [
+     "Estados Unidos (governo Trump)",
+     "Mediador central; quer encerrar a guerra e reduzir o custo do apoio. O enviado Jared Kushner falou em esperança de que as pausas virem “começo de uma longa série”."
+    ],
+    [
+     "Europa (França, Alemanha, Itália, Polônia, Reino Unido, UE)",
+     "Apoia Kiev, pede cessar-fogo completo em terra, ar e mar e teme um acordo imposto que premie a invasão. A Polônia identificou um drone russo com ogiva caído em seu território no fim de semana de 27–28/12."
+    ],
+    [
+     "China e outros",
+     "Pedem negociação sem condenar Moscou de forma dura; compram energia russa e observam o precedente para Taiwan."
+    ]
+   ],
+   "observar": [
+    "Se o ataque massivo alertado por Kiev (cerca de 70 mísseis) ocorre antes da trégua de Ano Novo, e se a troca de 700 prisioneiros de 30/12 se realiza.",
+    "As tréguas de Ano Novo (31/12–2/1) e Natal ortodoxo (6–8/1), horário de Kiev: respeitadas ou não, depois da recusa de Lavrov.",
+    "Investigação finlandesa sobre o Kh-101 e a reunião com autoridades russas marcada para 29/12.",
+    "Qualquer proposta territorial concreta na mesa (mapas, não slogans).",
+    "Garantias de segurança para a Ucrânia: quem assina e com que força.",
+    "Ritmo de armas e dinheiro ocidentais para Kiev em 2027.",
+    "Ataques à infraestrutura de energia no inverno ucraniano.",
+    "Investigação polonesa sobre o drone Geran-5K e reação da OTAN."
+   ],
+   "cenarios": [
+    [
+     "Congelamento",
+     "Cessar-fogo longo sem acordo final; fronteiras de fato onde estão, disputa política por anos (modelo Coreia)."
+    ],
+    [
+     "Acordo negociado",
+     "Troca territorial por garantias e sanções aliviadas; difícil porque os dois lados chamam o outro de intransigente."
+    ],
+    [
+     "Guerra longa",
+     "Tréguas acabam, atrito continua em 2027, com custo humano e econômico crescente dos dois lados."
+    ]
+   ],
+   "glossario": [
+    [
+     "Donbas",
+     "Região industrial do leste ucraniano (Donetsk e Luhansk), centro da guerra desde 2014."
+    ],
+    [
+     "Anexação",
+     "Incorporação formal de território de outro país; as anexações russas de 2022 não são reconhecidas pela ONU."
+    ],
+    [
+     "OTAN",
+     "Aliança militar ocidental; a possível entrada da Ucrânia é um dos pontos centrais do conflito."
+    ],
+    [
+     "Cessar-fogo × armistício × paz",
+     "Pausa nos tiros; acordo formal de parar de lutar; tratado que resolve as causas. As tréguas de dezembro são só o primeiro degrau."
+    ]
+   ],
+   "fontes": [
+    {
+     "texto": "UOL — líderes europeus pedem trégua contínua na Ucrânia até 8 de janeiro, unindo as três pausas de 48 horas (24/12/2026).",
+     "url": "https://noticias.uol.com.br/internacional/ultimas-noticias/2026/12/24/lideres-europeus-pedem-tregua-continua-na-ucrania-ate-8-de-janeiro.ghtm"
+    },
+    {
+     "texto": "UOL — Zelensky pede duas semanas de trégua de Natal com a Rússia (24/12/2026).",
+     "url": "https://noticias.uol.com.br/internacional/ultimas-noticias/2026/12/24/zelensky-pede-duas-semanas-de-tregua-de-natal-com-a-russia.ghtm"
+    },
+    {
+     "texto": "UOL — trégua de Natal entre Rússia e Ucrânia chega ao fim com acusações mútuas; declarações dos dois lados tratadas como alegações (25/12/2026).",
+     "url": "https://noticias.uol.com.br/internacional/ultimas-noticias/2026/12/25/tregua-de-natal-entre-russia-e-ucrania-chega-ao-fim-com-acusacoes-mutuas.ghtm"
+    },
+    {
+     "texto": "Reuters (via TBS News, republicação) — Lavrov diz à TASS (agência estatal russa) que a Rússia não concordará com cessar-fogo permanente, pois Kiev usaria a pausa para se reagrupar (28/12/2026).",
+     "url": "https://www.tbsnews.net/worldbiz/europe/russia-wont-agree-permanent-ceasefire-lavrov-tells-tass-1645051"
+    },
+    {
+     "texto": "Associated Press (via Military.com, republicação) — ataques russos matam 12 na Ucrânia no domingo (27/12); Zelensky afirma primeiro ataque só com balísticos ucranianos à fábrica Elektrodetal, em Bryansk; próximas pausas em 31/12–2/1 e 6–8/1 (27/12/2026).",
+     "url": "https://www.military.com/russian-attacks-kill-12-in-ukraine-as-european-nations-report-drone-crashes-and-incursions"
+    },
+    {
+     "texto": "Reuters — Putin admite míssil russo abatido na Finlândia em 23/12, atribui a falha técnica e pede desculpas, segundo Stubb; confirma An-124 em 25/12; investigação finlandesa apura se foi deliberado (28/12/2026).",
+     "url": "https://www.reuters.com/pt/mundo/XJEUOTXTBBLCZCKJKQBLPX2WSQ-2026-12-28/"
+    },
+    {
+     "texto": "my.ua (portal ucraniano, citando autoridades regionais e a Força Aérea ucraniana) — ao menos 7 mortos e 14 feridos entre 28–29/12; 169 drones lançados e 130 neutralizados; alerta de ataque massivo com cerca de 70 mísseis (29/12/2026).",
+     "url": "https://my.ua/en/news/cluster/2026-12-29-russian-strikes-kill-at-least-7-as-military-warns-of-massive-missile-attack"
+    },
+    {
+     "texto": "TBS News — Rússia e Ucrânia preparam troca de 700 prisioneiros na quarta (30/12), segundo Arakhamia; Kiev alerta para ataque massivo apesar das tréguas de festas (29/12/2026).",
+     "url": "https://www.tbsnews.net/world/russia-ukraine-exchange-700-prisoners-war-kyiv-warns-major-missile-attack-1646406"
+    },
+    {
+     "texto": "Associated Press (via Military.com, republicação) — troca de 700×700 prisioneiros confirmada para 30–31/12 em Belarus; Ucrânia registra 7.383 violações russas da trégua; Polônia identifica drone russo Geran-5K com ogiva (29/12/2026).",
+     "url": "https://www.military.com/russia-and-ukraine-will-swap-more-pows-as-kyiv-warns-of-a-major-missile-strike-before-ceasefire"
+    }
+   ],
+   "nota_metodo": "Contagens de violações e de vítimas vêm das partes e de relatos de imprensa, sem verificação independente neste piloto. Atualizado em 28/12/2026 com a recusa de Lavrov a cessar-fogo permanente (à TASS), a retomada dos ataques no fim de semana, o episódio do míssil na Finlândia e correção de data: a primeira trégua terminou na noite de 25/12 (horário de Kiev), não em 26/12 como constava; fusos explicitados nas próximas pausas. Correções serão registradas aqui, não apagadas. Atualizado em 29/12/2026 com os ataques de 28–29/12, o alerta ucraniano de ataque massivo e a troca de prisioneiros anunciada para 30/12; contagens de vítimas e drones são de autoridades ucranianas, sem verificação independente. Atualizado em 29/12/2026 (tarde) e consolidado em 30/12/2026 com a troca 700×700 confirmada, o drone russo na Polônia e a contagem ucraniana de 7.383 violações.",
+   "contexto_chave": [
+    "guerra",
+    "tregua",
+    "cessar-fogo",
+    "bombardeio",
+    "ataque",
+    "ataques",
+    "misseis",
+    "drones",
+    "negociacao",
+    "negociacoes",
+    "paz",
+    "otan",
+    "invasao",
+    "front",
+    "prisioneiros",
+    "territorio",
+    "russia",
+    "russo",
+    "russa",
+    "moscou",
+    "putin",
+    "war",
+    "ceasefire",
+    "truce"
+   ]
+  },
+  {
+   "slug": "china-taiwan",
+   "titulo": "China × Taiwan: a crise que ainda não virou guerra",
+   "resumo_curto": "Sem exercício militar nomeado em 2026, mas com pressão diária de “zona cinzenta” ao redor da ilha.",
+   "selo": "revisado",
+   "atualizado_em": "2026-12-30T08:05:00-03:00",
+   "paises": [
+    "CN",
+    "TW"
+   ],
+   "palavras_chave": [
+    "taiwan",
+    "taipe",
+    "estreito de taiwan"
+   ],
+   "resumo": "Taiwan vive sob governo próprio desde 1949, mas a China considera a ilha parte do seu território e nunca descartou tomar o controle pela força. Em 2026, Pequim não fez nenhum grande exercício militar com nome ao redor da ilha — diferente de dezembro de 2025 —, mas a pressão mudou de forma: navios da guarda costeira e de órgãos civis chineses passaram a operar de forma contínua também a leste de Taiwan, no Pacífico, e entre 23 e 26/12 fizeram uma “operação especial de fiscalização marítima” inspecionando 205 embarcações. Taipei condenou como assédio e violação do direito internacional. Ao mesmo tempo, um pacote americano de armas de ~US$ 14 bilhões para Taiwan segue congelado há meses, tratado por Washington como moeda de troca com Pequim. Não há guerra — há uma disputa diária por quem manda nas águas ao redor da ilha. Em 27/12, Trump escreveu na Truth Social que “quase todos os chips são feitos na China (Taiwan!)”, ao anunciar que não assinará a lei que restringe chips avançados de IA para a China; segundo Axios e Wall Street Journal, ele também avisou parlamentares republicanos de que a lei tornaria uma invasão chinesa de Taiwan “inevitável”. Taiwan rebateu em 28/12 (“Taiwan é Taiwan”, os dois lados não são subordinados), Pequim cobrou Washington a respeitar o princípio de “Uma Só China”, e Casa Branca e Departamento de Estado não comentaram — um abalo retórico na ambiguidade estratégica, sem mudança formal de política até aqui. Em 29/12, o presidente Lai Ching-te disse “Taiwan is Taiwan” ao receber a deputada americana Young Kim, e a chancelaria taiwanesa chamou as falas de Trump de “wrongful remarks” (declarações equivocadas); Washington segue sem esclarecer se houve mudança de política.",
+   "por_que_importa": "Taiwan produz a maior parte dos chips avançados do mundo; uma guerra ou bloqueio ali pararia fábricas no planeta inteiro, do celular ao carro. É também o ponto onde EUA e China podem se enfrentar diretamente — a crise bélica potencial mais consequente do século.",
+   "confirmado": [
+    "Operação chinesa de “fiscalização marítima” a leste de Taiwan de 23 a 26/12/2026, com 205 embarcações inspecionadas segundo Pequim; navios taiwaneses acompanharam e orientaram mercantes a ignorar ordens chinesas.",
+    "Atividade aérea chinesa ao redor da ilha caiu a zero em 27/12, após pico de 23 surtidas em 24/12 (dados do Ministério da Defesa de Taiwan).",
+    "Nenhum exercício militar chinês nomeado ao redor de Taiwan em 2026.",
+    "Pacote de armas americano de ~US$ 14 bilhões pendente de notificação formal ao Congresso; decisão prometida sem data.",
+    "Em 27/12/2026, Trump escreveu na Truth Social que “quase todos os chips são feitos na China (Taiwan!)” e anunciou que não assinará a lei que restringe chips avançados de IA para a China (a lei entra em vigor mesmo sem assinatura, após 10 dias). Em 28/12, o Ministério das Relações Exteriores de Taiwan rebateu as declarações e afirmou que Taiwan e China não são subordinados; Pequim cobrou respeito ao princípio de “Uma Só China”; Casa Branca e Departamento de Estado não comentaram.",
+    "Em 29/12/2026, Lai Ching-te disse “Taiwan is Taiwan” ao receber a deputada americana Young Kim; a chancelaria de Taiwan chamou as falas de Trump de “wrongful remarks” que não ajudam a liderança em semicondutores. Washington não esclareceu se houve mudança de política."
+   ],
+   "alegado": [
+    "Que a operação seja resposta às conversas de fronteira marítima Japão–Filipinas (versão de Pequim) ou ensaio de bloqueio com roupagem civil (leitura de analistas em Taipei). As duas podem ser parte da verdade; intenção não é fato observável.",
+    "Prazos para uma eventual invasão: circulam estimativas de analistas e governos; nenhuma é fato, e este dossiê não as trata como previsão.",
+    "Que a fala de Trump sobre Taiwan seja mudança de política americana: até aqui não houve mudança formal anunciada, e Washington não esclareceu; também é relato de imprensa (Axios/WSJ) que ele teria avisado republicanos de que a lei de chips tornaria uma invasão chinesa “inevitável”."
+   ],
+   "incerto": "Se Washington corrige ou sustenta a fala de Trump sobre Taiwan e se Pequim usa o episódio para pressionar mais; se Washington libera o pacote de armas de ~US$ 14 bilhões, que segue sem decisão (o que pode provocar exercício chinês em resposta); se haverá terceira operação a leste da ilha; e até onde Pequim vai na “zona cinzenta” sem cruzar para ação militar aberta.",
+   "linha_do_tempo": [
+    [
+     "1949",
+     "Derrotado na guerra civil chinesa, o governo nacionalista (Kuomintang) foge para Taiwan; os comunistas fundam a República Popular da China no continente. Os dois lados passam a reivindicar ser “a China”."
+    ],
+    [
+     "1971–79",
+     "A ONU reconhece Pequim como representante da China; os EUA rompem relações formais com Taipei, mas mantêm lei que prevê vender armas defensivas à ilha."
+    ],
+    [
+     "Décadas seguintes",
+     "Taiwan vira democracia e potência de chips; a maioria dos países mantém relações informais com Taipei e formais com Pequim (“Uma Só China”, com interpretações diferentes)."
+    ],
+    [
+     "2022",
+     "Visita de Nancy Pelosi a Taipei provoca o primeiro grande exercício chinês cercando a ilha."
+    ],
+    [
+     "Dez/2025",
+     "Exercício com fogo real “Justice Mission 2025” ao redor de Taiwan."
+    ],
+    [
+     "2026",
+     "Sem exercício nomeado; navios de guerra chineses mantêm ritmo parecido com 2025 (~2.346 detecções jan–nov), mas embarcações governamentais civis mais que triplicam, com presença contínua a leste da ilha desde junho."
+    ],
+    [
+     "23–26/12/2026",
+     "Segunda operação de fiscalização marítima a leste de Taiwan; condenação de Taipei; atividade aérea cai a zero no dia seguinte ao fim da operação."
+    ],
+    [
+     "27–28/12/2026",
+     "Trump escreve na Truth Social que “quase todos os chips são feitos na China (Taiwan!)” e anuncia que não assinará a lei de chips de IA; Taiwan rebate, Pequim cobra “Uma Só China”, Washington não comenta."
+    ],
+    [
+     "29/12/2026",
+     "Lai Ching-te diz “Taiwan is Taiwan” ao receber Young Kim; chancelaria taiwanesa critica as falas de Trump; Washington sem esclarecimento."
+    ]
+   ],
+   "atores": [
+    [
+     "China (governo Xi Jinping)",
+     "Quer a “reunificação” e impedir independência formal de Taiwan. A estratégia atual parece ser normalizar presença e jurisdição ao redor da ilha sem pagar o custo de uma guerra — pressão constante abaixo do limiar militar aberto."
+    ],
+    [
+     "Taiwan (governo Lai Ching-te)",
+     "Quer manter o status quo — autogoverno sem declarar independência formal —, dissuadir Pequim e manter apoio americano e de aliados como Japão. Lai reforçou em 29/12 que “Taiwan is Taiwan”."
+    ],
+    [
+     "Estados Unidos",
+     "Vende armas a Taiwan e mantém “ambiguidade estratégica” sobre defender a ilha militarmente. Em 2026, o pacote de US$ 14 bilhões virou peça de barganha com Pequim, o que preocupa Taipei e parlamentares americanos. Em 27/12, Trump se referiu a Taiwan como parte da China numa postagem sobre chips — fala em desacordo aparente com a política americana de longa data, sem esclarecimento de Washington até o momento e sem mudança formal anunciada. Washington não esclareceu as falas de Trump sobre Taiwan."
+    ],
+    [
+     "Japão e Filipinas",
+     "Vizinhos diretamente afetados; conversas de fronteira marítima entre eles foram o pretexto declarado da operação chinesa de dezembro. Japão amplia uso de aeroportos e portos civis para defesa."
+    ],
+    [
+     "G7 e outros",
+     "Reiteram oposição a mudar o status quo pela força ou coerção, sem reconhecer Taiwan como Estado."
+    ]
+   ],
+   "observar": [
+    "Esclarecimento oficial de Washington sobre a fala de Trump a respeito de Taiwan — e se a lei de chips de IA entra em vigor sem assinatura (prazo de 10 dias).",
+    "Decisão americana sobre o pacote de US$ 14 bilhões.",
+    "Exercício chinês nomeado em resposta a qualquer gatilho (armas, visita oficial, declaração de Taipei).",
+    "Nova operação de fiscalização a leste da ilha — e se mercantes passam a obedecer ordens chinesas.",
+    "Ritmo de surtidas aéreas e cruzamentos da linha mediana do estreito.",
+    "Sinais de preparação logística chinesa (combustível, hospitais, mobilização) — o que separa pressão de invasão de verdade."
+   ],
+   "cenarios": [
+    [
+     "Pressão contínua",
+     "Zona cinzenta vira o novo normal por anos; sem guerra, mas com jurisdição chinesa avançando palmo a palmo."
+    ],
+    [
+     "Quarentena/bloqueio",
+     "“Fiscalização” vira controle de entrada e saída da ilha, estrangulando energia e alimentos sem invasão."
+    ],
+    [
+     "Crise aguda",
+     "Exercício ou incidente escala para confronto, com risco de envolvimento americano e japonês."
+    ]
+   ],
+   "glossario": [
+    [
+     "Status quo",
+     "Situação atual — Taiwan se governa, não declara independência formal, China não controla a ilha."
+    ],
+    [
+     "Zona cinzenta",
+     "Pressão abaixo da guerra aberta (guarda costeira, inspeções, ciberataques) para mudar fatos sem disparar."
+    ],
+    [
+     "Linha mediana",
+     "Linha imaginária no meio do estreito de Taiwan que aviões chineses historicamente evitavam cruzar; hoje cruzam com frequência."
+    ],
+    [
+     "Ambiguidade estratégica",
+     "Política americana de não dizer se defenderia Taiwan militarmente, para dissuadir os dois lados."
+    ],
+    [
+     "ADIZ",
+     "Zona de identificação de defesa aérea; entrar nela não é entrar no espaço aéreo do país, mas é sinal de pressão."
+    ]
+   ],
+   "fontes": [
+    {
+     "texto": "Ministério da Defesa de Taiwan — boletim diário de atividades do PLA ao redor da ilha, 26–27/12/2026 (nenhuma aeronave; 5 navios de guerra e 3 oficiais).",
+     "url": "https://www.mnd.gov.tw/EN/News/PLAAct/88579"
+    },
+    {
+     "texto": "Xinhua via People’s Daily — Ministério dos Transportes da China conclui a segunda operação de fiscalização marítima a leste de Taiwan; 205 embarcações inspecionadas segundo Pequim (26/12/2026).",
+     "url": "https://peoplesdaily.pdnews.cn/china/er/30053857732"
+    },
+    {
+     "texto": "The Finn (análise) — pressão chinesa muda de forma: embarcações oficiais mais que triplicaram em 2026, segundo dados do INDSR, instituto ligado à Defesa de Taiwan (28/12/2026).",
+     "url": "https://thefinn.fi/en/news/analysis-china-tightens-grip-on-taiwan-without-a-war-game/"
+    },
+    {
+     "texto": "CNA (agência oficial de Taiwan; mesma cobertura da Focus Taiwan, via GlobalSecurity.org) — Câmara dos EUA aprova o PORCUPINE Act, que acelera vendas de armas a Taiwan, e o texto segue para assinatura de Trump; pacote de ~US$ 14 bilhões segue pendente (17/12/2026).",
+     "url": "https://www.globalsecurity.org/wmd/library/news/taiwan/2026/taiwan-261217-cna04.htm"
+    },
+    {
+     "texto": "Reuters (via TBS News, republicação) — Trump chama Taiwan de parte da China em postagem sobre chips e anuncia que não assinará a lei; Taiwan rebate, Pequim cobra “Uma Só China”, Washington não comenta (28/12/2026).",
+     "url": "https://www.tbsnews.net/worldbiz/usa/trump-calls-taiwan-part-china-social-media-post-1645581"
+    },
+    {
+     "texto": "Associated Press (via Netscape News, republicação) — Taiwan reage às falas de Trump: Lai diz “Taiwan is Taiwan”, chancelaria chama as declarações de “wrongful remarks” (29/12/2026).",
+     "url": "https://isp.netscape.com/news/world/story/0001/20261229/473b93072343e4cb53fab243d1a4800e"
+    }
+   ],
+   "nota_metodo": "Números de surtidas e navios são os divulgados por Taipei; intenções atribuídas a Pequim são interpretação de analistas, rotulada como tal. Atualizado em 28/12/2026 com a postagem de Trump sobre chips/Taiwan e as reações de Taipei e Pequim. Correções serão registradas aqui, não apagadas. Atualizado em 29/12/2026 (tarde) e consolidado em 30/12/2026 com a reação de Lai Ching-te e da chancelaria taiwanesa; fonte da AP via republicação identificada.",
+   "contexto_chave": [
+    "china",
+    "chines",
+    "chinesa",
+    "chineses",
+    "chinese",
+    "estreito",
+    "militar",
+    "military",
+    "guarda costeira",
+    "coast guard",
+    "bloqueio",
+    "blockade",
+    "invasao",
+    "invasion",
+    "armas",
+    "arms",
+    "exercicio",
+    "pla",
+    "pequim",
+    "beijing",
+    "zona cinzenta",
+    "grey zone",
+    "gray zone",
+    "fiscalizacao",
+    "navios",
+    "ships",
+    "surtidas",
+    "attack",
+    "defend"
+   ]
+  }
+ ]
 }
