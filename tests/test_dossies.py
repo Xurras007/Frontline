@@ -79,7 +79,9 @@ class TestDossies(unittest.TestCase):
         "globalsecurity.org", "usatoday.com",
         # republicações identificadas no texto da fonte (original não
         # indexado): AP via Netscape/Military.com, Reuters via TBS News
-        "wmconnect.com", "military.com", "tbsnews.net",
+        "wmconnect.com", "military.com", "tbsnews.net", "isp.netscape.com",
+        # portal ucraniano citando autoridades regionais/Força Aérea
+        "my.ua",
         "pt.euronews.com", "euronews.com", "g1.globo.com", "dw.com",
         "focustaiwan.tw", "agenciabrasil.ebc.com.br",
     }
