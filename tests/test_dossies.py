@@ -79,6 +79,11 @@ class TestDossies(unittest.TestCase):
         "globalsecurity.org", "usatoday.com",
         # El País: veículo original espanhol (apelo do Papa, 30/12/2026)
         "elpais.com",
+        # The Times: veículo original britânico (trégua/troca, 31/12/2026);
+        # Korea JoongAng Daily: veículo original sul-coreano (PORCUPINE Act,
+        # 31/12/2026); gov.cn: site oficial do governo chinês, rotulado
+        # como fonte oficial de Pequim no texto da fonte (discurso de Xi)
+        "thetimes.com", "koreajoongangdaily.com", "gov.cn",
         # republicações identificadas no texto da fonte (original não
         # indexado): AP via Netscape/Military.com, Reuters via TBS News
         "wmconnect.com", "military.com", "tbsnews.net", "isp.netscape.com",
