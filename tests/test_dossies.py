@@ -77,6 +77,8 @@ class TestDossies(unittest.TestCase):
         "theguardian.com", "nexojornal.com.br", "wsj.com",
         "mnd.gov.tw", "peoplesdaily.pdnews.cn", "thefinn.fi", "tass.com",
         "globalsecurity.org", "usatoday.com",
+        # El País: veículo original espanhol (apelo do Papa, 30/12/2026)
+        "elpais.com",
         # republicações identificadas no texto da fonte (original não
         # indexado): AP via Netscape/Military.com, Reuters via TBS News
         "wmconnect.com", "military.com", "tbsnews.net", "isp.netscape.com",
